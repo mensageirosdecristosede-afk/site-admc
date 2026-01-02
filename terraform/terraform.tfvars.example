@@ -1,0 +1,74 @@
+# ========================================
+# PONTO ÚNICO DE CONFIGURAÇÃO
+# ========================================
+# Altere apenas este arquivo para configurar todo o projeto
+# ========================================
+
+# ========================================
+# CREDENCIAIS AWS
+# ========================================
+aws_access_key = "SUA_AWS_ACCESS_KEY"
+aws_secret_key = "I9KYdxlscWCQc4Mbr9//pG+yobicu/M5x5Stx7vt"
+aws_region     = "us-east-1"
+
+# ========================================
+# CONFIGURAÇÕES DO PROJETO
+# ========================================
+project_name = "site-admc"
+environment  = "prod"
+
+# Deixe vazio se ainda não tiver domínio
+# Exemplo: "admcvgbrasil.com.br"
+domain_name = ""
+
+# ========================================
+# INFORMAÇÕES DA IGREJA
+# ========================================
+church_name    = "Assembleia de Deus Mensageiros de Cristo"
+church_city    = "Valparaíso de Goiás"
+church_state   = "Goiás"
+church_phone   = "+55 (62) XXXX-XXXX"  # Atualize com o telefone real
+church_email   = "contato@admc.org.br"  # Atualize com o email real
+church_address = "Endereço completo da ADMC Sede"  # Atualize com o endereço completo
+
+# ========================================
+# REDES SOCIAIS E INTEGRAÇÕES
+# ========================================
+# Instagram: apenas o username (sem @)
+instagram_username = "admcvg"  # Atualize com o username real
+
+# Facebook: URL completa da página
+facebook_page_url = "https://www.facebook.com/admcvg"  # Atualize
+
+# YouTube: ID do canal
+# Para encontrar: vá ao canal > Ver código-fonte > procure por "channelId"
+youtube_channel_id = ""  # Atualize
+
+# WhatsApp: número no formato internacional (5562999999999)
+whatsapp_number = "5562999999999"  # Atualize com número real
+
+# Google Photos: ID do álbum compartilhado
+# Para obter: Compartilhe o álbum > copie o ID da URL
+google_photos_album_id = ""  # Atualize quando criar o álbum
+
+# Igreja Digital: URL do iframe público
+igreja_digital_iframe_url = ""  # Atualize com a URL do sistema
+
+# ========================================
+# CONFIGURAÇÕES DE SEGURANÇA E PERFORMANCE
+# ========================================
+enable_waf           = true
+rate_limit_requests  = 2000  # Requisições por IP a cada 5 minutos
+
+# CloudFront - Mantenha PriceClass_100 para menor custo
+cloudfront_price_class  = "PriceClass_100"
+cloudfront_default_ttl  = 86400    # 24 horas
+cloudfront_max_ttl      = 31536000 # 1 ano
+
+# ========================================
+# TAGS ADICIONAIS (OPCIONAL)
+# ========================================
+additional_tags = {
+  Responsavel = "TI ADMC"
+  Cidade      = "Valparaiso"
+}

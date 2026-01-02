@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entre em contato com a ADMC - Assembleia de Deus Mensageiros de Cristo">
+    <title>Contato - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 0.875rem; border: 2px solid #e8e8e8;
+            border-radius: 8px; font-size: 1rem; font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none; border-color: #0066cc;
+        }
+        .form-group textarea { resize: vertical; min-height: 150px; }
+        .contact-info { padding: 2rem; background: #f5f5f5; border-radius: 12px; }
+        .contact-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+        .contact-icon { width: 50px; height: 50px; background: linear-gradient(135deg, #0066cc, #3385d6);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; }
+        .contact-icon i { color: white; font-size: 1.25rem; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">Departamento Infantil</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                            </div>
+                        </li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="contato.html" class="active">Contato</a></li>
+                        <li><a href="oracao.html" class="btn-oracao">Pedido de Oração</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 50vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">Fale Conosco</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Estamos aqui para ajudar você</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                <div>
+                    <h2 style="font-family: 'Poppins', sans-serif; font-size: 2rem; margin-bottom: 1.5rem;">
+                        Entre em Contato
+                    </h2>
+                    <p style="color: #5a5a6e; margin-bottom: 1.5rem;">
+                        Preencha o formulário abaixo e entraremos em contato com você em breve.
+                    </p>
+                    
+                    <!-- Google Forms Embed -->
+                    <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                        <iframe 
+                            src="https://docs.google.com/forms/d/e/1FAIpQLSdl4BZUl6h3otmaQqAtXuEcjY0aOVmbcwP0sa6jUaVZszE25Q/viewform?embedded=true" 
+                            width="100%" 
+                            height="1460" 
+                            frameborder="0" 
+                            marginheight="0" 
+                            marginwidth="0"
+                            style="border: none;">
+                            Carregando…
+                        </iframe>
+                    </div>
+                    
+                    <!-- Botão alternativo caso iframe não carregue -->
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                            Problemas para visualizar? 
+                        </p>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdl4BZUl6h3otmaQqAtXuEcjY0aOVmbcwP0sa6jUaVZszE25Q/viewform" 
+                           target="_blank" 
+                           style="color: #14538e; text-decoration: underline; font-weight: 500;">
+                            <i class="fas fa-external-link-alt"></i> Abrir formulário em nova aba
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 style="font-family: 'Poppins', sans-serif; font-size: 2rem; margin-bottom: 1.5rem;">
+                        Informações
+                    </h2>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #14538e, #153f41);">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 0.25rem;">Endereço</h3>
+                                <p style="color: #5a5a6e;">
+                                    Quadra 11 Lote 11 - Parque Rio Branco<br>
+                                    Valparaíso de Goiás - GO<br>
+                                    CEP: 72.870-083
+                                </p>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-16.075392429940667,-47.99449092306151" target="_blank" style="color: #14538e; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 0.5rem;">
+                                    <i class="fas fa-directions"></i> Ver no Google Maps
+                                </a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #153f41, #0d2a2c);">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 0.25rem;">CNPJ</h3>
+                                <p style="color: #5a5a6e;">
+                                    08.606.222/0001-64<br>
+                                    <span style="font-size: 0.8rem;">Igreja Evangélica Assembleia de Deus<br>Ministério Mensageiros de Cristo</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #14538e, #153f41);">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 0.25rem;">Telefone</h3>
+                                <p style="color: #5a5a6e;">
+                                    <a href="tel:+556132056711" style="color: #5a5a6e;">(61) 3205-6711</a>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #25d366, #128c7e);">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 0.25rem;">WhatsApp</h3>
+                                <p style="color: #5a5a6e;">
+                                    <a href="https://wa.me/556132056711" target="_blank" style="color: #25d366; font-weight: 500;">
+                                        (61) 3205-6711
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #e29d2d, #d4891a);">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 0.25rem;">E-mail</h3>
+                                <p style="color: #5a5a6e;">
+                                    <a href="mailto:admc.secretaria@gmail.com" style="color: #5a5a6e;">admc.secretaria@gmail.com</a>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #14538e, #153f41);">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h3 style="margin-bottom: 0.25rem;">Horários de Culto</h3>
+                                <p style="color: #5a5a6e;">
+                                    <strong>Domingo:</strong> 9h e 18h<br>
+                                    <strong>Terça:</strong> 19:30h - Culto de Ensino<br>
+                                    <strong>Quarta:</strong> 20h - GSAM<br>
+                                    <strong>Quinta:</strong> 20h - Culto da Vitória<br>
+                                    <strong>3º Sábado:</strong> 18h - Santa Ceia
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 1rem;">Redes Sociais</h3>
+                        <div class="social-links">
+                            <a href="https://instagram.com/admcsede" target="_blank" style="background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/admcsedeface" target="_blank" style="background: #1877f2;"><i class="fab fa-facebook"></i></a>
+                            <a href="https://youtube.com/@ADMCSede" target="_blank" style="background: #ff0000;"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/5562999999999?text=Olá!%20Vim%20pelo%20site%20da%20ADMC" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ADMC</h4>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                    <p>Valparaíso de Goiás - GO</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Domingo: 09:00 e 18:00</li>
+                        <li>Terça: 19:30</li>
+                        <li>Quinta: 19:30</li>
+                        <li>Sábado: 19:00</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.youtube.com/c/ADMCSede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+                <p>Desenvolvido com ❤️ pela Equipe de TI ADMC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Construir mensagem para WhatsApp
+            const whatsappMessage = `*Contato pelo Site ADMC*%0A%0A` +
+                `*Nome:* ${name}%0A` +
+                `*Email:* ${email}%0A` +
+                `*Telefone:* ${phone}%0A` +
+                `*Assunto:* ${subject}%0A%0A` +
+                `*Mensagem:*%0A${message}`;
+            
+            // Redirecionar para WhatsApp
+            window.open(`https://wa.me/5562999999999?text=${whatsappMessage}`, '_blank');
+            
+            // Limpar formulário
+            document.getElementById('contactForm').reset();
+            showToast('Redirecionando para WhatsApp...', 'success');
+        }
+    </script>
+</body>
+</html>

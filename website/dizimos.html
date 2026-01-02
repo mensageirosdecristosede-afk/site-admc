@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dízimos e Ofertas - ADMC">
+    <title>Dízimos e Ofertas - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">Departamento Infantil</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                            </div>
+                        </li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html" class="active">Dízimos e Ofertas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="oracao.html" class="btn-oracao">Pedido de Oração</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 50vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">Dízimos e Ofertas</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Contribua com a obra de Deus</p>
+            <p class="hero-verse animate-fade-in-delay-2">"Trazei todos os dízimos à casa do tesouro" - Malaquias 3:10</p>
+        </div>
+    </section>
+
+    <!-- Sobre Dízimos e Ofertas -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-book-bible" style="color: #14538e;"></i> O Dízimo na Igreja</h2>
+                <p>Entenda a importância da sua contribuição</p>
+            </div>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); padding: 2.5rem; border-radius: 16px; margin-bottom: 2rem;">
+                    <p style="font-size: 1.1rem; line-height: 1.9; color: #333; margin-bottom: 1.5rem;">
+                        O <strong>dízimo</strong> é um ato de adoração e gratidão a Deus. Através dele, reconhecemos que tudo o que temos vem do Senhor e demonstramos nossa fé e compromisso com a obra do Reino. As <strong>ofertas</strong> são contribuições voluntárias que expressam nosso amor e generosidade.
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.9; color: #333; margin: 0;">
+                        Na ADMC, os recursos arrecadados são utilizados para manter a <strong>Sede</strong> e nossas <strong>11 congregações</strong>, sustentar o trabalho missionário, realizar ações sociais em comunidades carentes nos estados da <strong>Bahia</strong> e <strong>Minas Gerais</strong>, com distribuição de cestas básicas, além de apoiar todos os ministérios da igreja.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Cards informativos -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto;">
+                
+                <!-- Cartão de Dizimista -->
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #14538e;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #14538e, #153f41); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-id-card" style="font-size: 1.5rem; color: white;"></i>
+                        </div>
+                        <h3 style="font-family: 'Poppins', sans-serif; color: #14538e; margin: 0;">Cartão de Dizimista</h3>
+                    </div>
+                    <p style="color: #5a5a6e; line-height: 1.7; font-size: 0.95rem;">
+                        Você pode utilizar o <strong>cartão de dizimista</strong> e entregá-lo durante o momento ofertório dos cultos. A Tesouraria mantém toda a descrição e devolve o envelope em mãos, garantindo o controle de suas contribuições.
+                    </p>
+                </div>
+
+                <!-- Transferência Bancária -->
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #e29d2d;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #e29d2d, #d4891a); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-university" style="font-size: 1.5rem; color: white;"></i>
+                        </div>
+                        <h3 style="font-family: 'Poppins', sans-serif; color: #e29d2d; margin: 0;">Transferência Bancária</h3>
+                    </div>
+                    <p style="color: #5a5a6e; line-height: 1.7; font-size: 0.95rem;">
+                        Além do PIX, você também pode contribuir por <strong>transferência bancária</strong>. Temos conta no <strong>SICOOB</strong>. Para mais informações sobre dados bancários, procure a <strong>Tesouraria</strong> da igreja.
+                    </p>
+                </div>
+
+                <!-- Transparência -->
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #10b981;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-shield-alt" style="font-size: 1.5rem; color: white;"></i>
+                        </div>
+                        <h3 style="font-family: 'Poppins', sans-serif; color: #10b981; margin: 0;">Transparência Total</h3>
+                    </div>
+                    <p style="color: #5a5a6e; line-height: 1.7; font-size: 0.95rem;">
+                        A <strong>Comissão Fiscal</strong> apoia a diretoria com todo o fluxo de entradas e saídas. Tudo é <strong>auditado e conferido</strong> por uma empresa externa de contabilidade, com livro e controles mensais, incluindo repasse das congregações.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- QR Codes Section -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-qrcode" style="color: #14538e;"></i> Contribua via PIX</h2>
+                <p>Escaneie o QR Code ou copie a chave para fazer sua contribuição</p>
+            </div>
+            
+            <!-- PIX PRINCIPAL - ADMC Sede em Destaque -->
+            <div style="max-width: 500px; margin: 2rem auto 3rem;">
+                <div style="background: linear-gradient(135deg, #14538e 0%, #153f41 100%); padding: 2.5rem; border-radius: 20px; box-shadow: 0 8px 40px rgba(20, 83, 142, 0.3); text-align: center; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+                    <div style="position: absolute; bottom: -30px; left: -30px; width: 120px; height: 120px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+                    
+                    <div style="position: relative; z-index: 1;">
+                        <div style="display: inline-block; background: rgba(255,255,255,0.15); padding: 0.5rem 1.5rem; border-radius: 50px; margin-bottom: 1rem;">
+                            <span style="color: #e29d2d; font-weight: 600; font-size: 0.85rem;">⭐ PIX PRINCIPAL</span>
+                        </div>
+                        <div style="width: 90px; height: 90px; margin: 0 auto 1rem; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                            <i class="fas fa-church" style="font-size: 2.5rem; color: #14538e;"></i>
+                        </div>
+                        <h3 style="font-family: 'Poppins', sans-serif; margin-bottom: 0.5rem; color: white; font-size: 1.75rem;">ADMC Sede</h3>
+                        <p style="font-size: 1rem; color: rgba(255,255,255,0.85); margin-bottom: 1.5rem;">Dízimos e Ofertas da Igreja</p>
+                        
+                        <div style="background: white; padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem; display: inline-block;">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=08606222000164" alt="QR Code PIX ADMC Sede" style="width: 220px; height: 220px;">
+                        </div>
+                        
+                        <div style="background: rgba(255,255,255,0.1); padding: 1.25rem; border-radius: 12px; backdrop-filter: blur(10px);">
+                            <p style="font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-bottom: 0.5rem;">Chave PIX (CNPJ)</p>
+                            <p style="font-family: monospace; font-size: 1.2rem; color: white; font-weight: 700; margin: 0; word-break: break-all;">08.606.222/0001-64</p>
+                            <button onclick="navigator.clipboard.writeText('08606222000164'); this.innerHTML='<i class=\'fas fa-check\'></i> Copiado!'; setTimeout(() => this.innerHTML='<i class=\'fas fa-copy\'></i> Copiar Chave PIX', 2000);" style="margin-top: 1rem; background: #e29d2d; color: white; border: none; padding: 0.75rem 2rem; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                                <i class="fas fa-copy"></i> Copiar Chave PIX
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Separador -->
+            <div style="text-align: center; margin: 2rem 0;">
+                <p style="color: #5a5a6e; font-size: 1rem;"><i class="fas fa-hand-holding-heart" style="color: #e29d2d; margin-right: 0.5rem;"></i> Outros Ministérios e Departamentos</p>
+            </div>
+            
+            <!-- PIX Secundários - Cards Menores -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-top: 1.5rem;">
+                
+                <!-- Assistência Social -->
+                <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 50px; height: 50px; margin: 0 auto 0.75rem; background: linear-gradient(135deg, #e29d2d, #d4891a); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-hands-helping" style="font-size: 1.25rem; color: white;"></i>
+                    </div>
+                    <h4 style="font-family: 'Poppins', sans-serif; margin-bottom: 0.25rem; color: #e29d2d; font-size: 0.95rem;">Assistência Social</h4>
+                    <p style="font-size: 0.7rem; color: #888; margin-bottom: 0.75rem;">Departamento Social</p>
+                    <div style="background: white; padding: 0.5rem; border-radius: 8px; border: 1px solid #e9ecef; margin-bottom: 0.75rem;">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=fernandavmoreira15@gmail.com" alt="QR Code PIX Assistência Social" style="width: 120px; height: 120px;">
+                    </div>
+                    <div style="background: #fdf6e9; padding: 0.6rem; border-radius: 6px;">
+                        <p style="font-size: 0.6rem; color: #888; margin-bottom: 0.2rem;">Chave PIX (E-mail)</p>
+                        <p style="font-family: monospace; font-size: 0.65rem; color: #e29d2d; font-weight: 600; margin: 0; word-break: break-all;">fernandavmoreira15@gmail.com</p>
+                        <button onclick="navigator.clipboard.writeText('fernandavmoreira15@gmail.com'); this.innerHTML='<i class=\'fas fa-check\'></i> Copiado!'; setTimeout(() => this.innerHTML='<i class=\'fas fa-copy\'></i> Copiar', 2000);" style="margin-top: 0.5rem; background: #e29d2d; color: white; border: none; padding: 0.35rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.7rem;">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Equipe de Mídia -->
+                <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 50px; height: 50px; margin: 0 auto 0.75rem; background: linear-gradient(135deg, #8b5cf6, #6366f1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-video" style="font-size: 1.25rem; color: white;"></i>
+                    </div>
+                    <h4 style="font-family: 'Poppins', sans-serif; margin-bottom: 0.25rem; color: #8b5cf6; font-size: 0.95rem;">Equipe de Mídia</h4>
+                    <p style="font-size: 0.7rem; color: #888; margin-bottom: 0.75rem;">Transmissões</p>
+                    <div style="background: white; padding: 0.5rem; border-radius: 8px; border: 1px solid #e9ecef; margin-bottom: 0.75rem;">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=mensageirosdecristo.sede@gmail.com" alt="QR Code PIX Mídia" style="width: 120px; height: 120px;">
+                    </div>
+                    <div style="background: #f5f3ff; padding: 0.6rem; border-radius: 6px;">
+                        <p style="font-size: 0.6rem; color: #888; margin-bottom: 0.2rem;">Chave PIX (E-mail)</p>
+                        <p style="font-family: monospace; font-size: 0.6rem; color: #8b5cf6; font-weight: 600; margin: 0; word-break: break-all;">mensageirosdecristo.sede@gmail.com</p>
+                        <button onclick="navigator.clipboard.writeText('mensageirosdecristo.sede@gmail.com'); this.innerHTML='<i class=\'fas fa-check\'></i> Copiado!'; setTimeout(() => this.innerHTML='<i class=\'fas fa-copy\'></i> Copiar', 2000);" style="margin-top: 0.5rem; background: #8b5cf6; color: white; border: none; padding: 0.35rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.7rem;">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Missões e Secretaria -->
+                <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 50px; height: 50px; margin: 0 auto 0.75rem; background: linear-gradient(135deg, #ff6b35, #e55a28); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-globe-americas" style="font-size: 1.25rem; color: white;"></i>
+                    </div>
+                    <h4 style="font-family: 'Poppins', sans-serif; margin-bottom: 0.25rem; color: #ff6b35; font-size: 0.95rem;">Missões e Secretaria</h4>
+                    <p style="font-size: 0.7rem; color: #888; margin-bottom: 0.75rem;">Secretaria ADMC</p>
+                    <div style="background: white; padding: 0.5rem; border-radius: 8px; border: 1px solid #e9ecef; margin-bottom: 0.75rem;">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=admmc.secretaria@gmail.com" alt="QR Code PIX Missões" style="width: 120px; height: 120px;">
+                    </div>
+                    <div style="background: #fff5f0; padding: 0.6rem; border-radius: 6px;">
+                        <p style="font-size: 0.6rem; color: #888; margin-bottom: 0.2rem;">Chave PIX (E-mail)</p>
+                        <p style="font-family: monospace; font-size: 0.7rem; color: #ff6b35; font-weight: 600; margin: 0; word-break: break-all;">admmc.secretaria@gmail.com</p>
+                        <button onclick="navigator.clipboard.writeText('admmc.secretaria@gmail.com'); this.innerHTML='<i class=\'fas fa-check\'></i> Copiado!'; setTimeout(() => this.innerHTML='<i class=\'fas fa-copy\'></i> Copiar', 2000);" style="margin-top: 0.5rem; background: #ff6b35; color: white; border: none; padding: 0.35rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.7rem;">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ADMC Eventos -->
+                <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 50px; height: 50px; margin: 0 auto 0.75rem; background: linear-gradient(135deg, #10b981, #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-calendar-check" style="font-size: 1.25rem; color: white;"></i>
+                    </div>
+                    <h4 style="font-family: 'Poppins', sans-serif; margin-bottom: 0.25rem; color: #10b981; font-size: 0.95rem;">ADMC Eventos</h4>
+                    <p style="font-size: 0.7rem; color: #888; margin-bottom: 0.75rem;">Secretaria Eventos</p>
+                    <div style="background: white; padding: 0.5rem; border-radius: 8px; border: 1px solid #e9ecef; margin-bottom: 0.75rem;">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=brunamichellen@gmail.com" alt="QR Code PIX Eventos" style="width: 120px; height: 120px;">
+                    </div>
+                    <div style="background: #ecfdf5; padding: 0.6rem; border-radius: 6px;">
+                        <p style="font-size: 0.6rem; color: #888; margin-bottom: 0.2rem;">Chave PIX (E-mail)</p>
+                        <p style="font-family: monospace; font-size: 0.7rem; color: #10b981; font-weight: 600; margin: 0; word-break: break-all;">brunamichellen@gmail.com</p>
+                        <button onclick="navigator.clipboard.writeText('brunamichellen@gmail.com'); this.innerHTML='<i class=\'fas fa-check\'></i> Copiado!'; setTimeout(() => this.innerHTML='<i class=\'fas fa-copy\'></i> Copiar', 2000);" style="margin-top: 0.5rem; background: #10b981; color: white; border: none; padding: 0.35rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.7rem;">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Restaurados -->
+                <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); text-align: center; opacity: 0.7;">
+                    <div style="width: 50px; height: 50px; margin: 0 auto 0.75rem; background: linear-gradient(135deg, #e29d2d, #d4891a); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-microphone" style="font-size: 1.25rem; color: white;"></i>
+                    </div>
+                    <h4 style="font-family: 'Poppins', sans-serif; margin-bottom: 0.25rem; color: #e29d2d; font-size: 0.95rem;">Restaurados Pela Graça</h4>
+                    <p style="font-size: 0.7rem; color: #888; margin-bottom: 0.75rem;">Ministério de Louvor</p>
+                    <div style="background: #f8f9fa; padding: 1.5rem 0.5rem; border-radius: 8px; border: 1px dashed #ddd; margin-bottom: 0.75rem;">
+                        <i class="fas fa-qrcode" style="font-size: 2rem; color: #ccc;"></i>
+                        <p style="font-size: 0.7rem; color: #888; margin: 0.5rem 0 0;">Em breve</p>
+                    </div>
+                    <div style="background: #fdf6e9; padding: 0.6rem; border-radius: 6px;">
+                        <p style="font-size: 0.7rem; color: #888; margin: 0;">PIX a ser informado</p>
+                    </div>
+                </div>
+
+                <!-- Orquestra Lira de Davi -->
+                <div style="background: white; padding: 1.25rem; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 50px; height: 50px; margin: 0 auto 0.75rem; background: linear-gradient(135deg, #153f41, #0d2a2c); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-music" style="font-size: 1.25rem; color: white;"></i>
+                    </div>
+                    <h4 style="font-family: 'Poppins', sans-serif; margin-bottom: 0.25rem; color: #153f41; font-size: 0.95rem;">Orquestra Lira de Davi</h4>
+                    <p style="font-size: 0.7rem; color: #888; margin-bottom: 0.75rem;">Deilton Nascimento</p>
+                    <div style="background: white; padding: 0.5rem; border-radius: 8px; border: 1px solid #e9ecef; margin-bottom: 0.75rem;">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=+5561992100493" alt="QR Code PIX Orquestra" style="width: 120px; height: 120px;">
+                    </div>
+                    <div style="background: #f0fdf4; padding: 0.6rem; border-radius: 6px;">
+                        <p style="font-size: 0.6rem; color: #888; margin-bottom: 0.2rem;">Chave PIX (Celular)</p>
+                        <p style="font-family: monospace; font-size: 0.75rem; color: #153f41; font-weight: 600; margin: 0;">(61) 99210-0493</p>
+                        <button onclick="navigator.clipboard.writeText('+5561992100493'); this.innerHTML='<i class=\'fas fa-check\'></i> Copiado!'; setTimeout(() => this.innerHTML='<i class=\'fas fa-copy\'></i> Copiar', 2000);" style="margin-top: 0.5rem; background: #153f41; color: white; border: none; padding: 0.35rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.7rem;">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Informação adicional -->
+    <section class="section bg-light">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <div style="background: linear-gradient(135deg, #14538e 0%, #153f41 100%); padding: 3rem; border-radius: 16px; color: white;">
+                    <i class="fas fa-info-circle" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                    <h3 style="font-family: 'Poppins', sans-serif; margin-bottom: 1rem;">Como usar o QR Code PIX</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; text-align: left; margin-top: 1.5rem;">
+                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                            <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 0.75rem; border-radius: 50%; font-weight: bold;">1</span>
+                            <p style="margin: 0; opacity: 0.95;">Abra o app do seu banco</p>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                            <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 0.75rem; border-radius: 50%; font-weight: bold;">2</span>
+                            <p style="margin: 0; opacity: 0.95;">Selecione a opção PIX</p>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                            <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 0.75rem; border-radius: 50%; font-weight: bold;">3</span>
+                            <p style="margin: 0; opacity: 0.95;">Escaneie o QR Code ou copie a chave</p>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                            <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 0.75rem; border-radius: 50%; font-weight: bold;">4</span>
+                            <p style="margin: 0; opacity: 0.95;">Confirme o valor e finalize</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/556132056711?text=Olá!%20Vim%20pelo%20site%20da%20ADMC%20e%20tenho%20dúvidas%20sobre%20dízimos%20e%20ofertas" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ADMC</h4>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                    <p>Valparaíso de Goiás - GO</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Domingo: 09:00 e 18:00</li>
+                        <li>Terça: 19:30</li>
+                        <li>Quinta: 20:00</li>
+                        <li>3º Sábado: 18:00</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@ADMCSede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

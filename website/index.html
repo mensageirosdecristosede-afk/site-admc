@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Assembleia de Deus Mensageiros de Cristo - ADMC em Valparaíso de Goiás. Igreja evangélica com cultos, ministérios e comunidade acolhedora.">
+    <meta name="keywords" content="ADMC, igreja, Valparaíso de Goiás, Assembleia de Deus, evangélica">
+    <title>ADMC - Assembleia de Deus Mensageiros de Cristo</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html" class="active">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">Departamento Infantil</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                            </div>
+                        </li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="oracao.html" class="btn-oracao">Pedido de Oração</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">Bem-vindo à ADMC</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Assembleia de Deus Mensageiros de Cristo</p>
+            <p class="hero-verse animate-fade-in-delay-2">"Porque onde estiverem dois ou três reunidos em meu nome, aí estou eu no meio deles." - Mateus 18:20</p>
+            <div class="hero-buttons animate-fade-in-delay-3">
+                <a href="#programacao" class="btn btn-primary">Ver Programação</a>
+                <a href="#localizacao" class="btn btn-secondary">Visite-nos</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Programação de Cultos -->
+    <section id="programacao" class="section programacao">
+        <div class="container">
+            <div class="section-header">
+                <h2>Programação de Cultos</h2>
+                <p>Venha nos visitar! Você é sempre bem-vindo</p>
+            </div>
+            
+            <div class="cultos-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;">
+                <div class="culto-card" style="padding: 1.5rem;">
+                    <div class="culto-icon" style="width: 60px; height: 60px; margin: 0 auto 1rem;">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem;">Domingo</h3>
+                    <p class="culto-horario" style="font-size: 0.85rem;">09:00 - Escola Dominical</p>
+                    <p class="culto-horario" style="font-size: 0.85rem;">18:00 - Culto de Celebração</p>
+                </div>
+                
+                <div class="culto-card" style="padding: 1.5rem;">
+                    <div class="culto-icon" style="width: 60px; height: 60px; margin: 0 auto 1rem;">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem;">Terça-feira</h3>
+                    <p class="culto-horario" style="font-size: 0.85rem;">19:30 - Culto de Ensino</p>
+                </div>
+                
+                <div class="culto-card" style="padding: 1.5rem;">
+                    <div class="culto-icon" style="width: 60px; height: 60px; margin: 0 auto 1rem;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem;">Quarta-feira</h3>
+                    <p class="culto-horario" style="font-size: 0.85rem;">20:00 - GSAM</p>
+                    <p class="culto-desc" style="font-size: 0.75rem; color: #5a5a6e;">Encontro dos Jovens</p>
+                </div>
+                
+                <div class="culto-card" style="padding: 1.5rem;">
+                    <div class="culto-icon" style="width: 60px; height: 60px; margin: 0 auto 1rem;">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem;">Quinta-feira</h3>
+                    <p class="culto-horario" style="font-size: 0.85rem;">20:00 - Culto da Vitória</p>
+                </div>
+                
+                <div class="culto-card" style="background: white; border: 3px solid #14538e; padding: 1.5rem; box-shadow: 0 8px 25px rgba(20,83,142,0.2);">
+                    <div class="culto-icon" style="background: linear-gradient(135deg, #14538e, #1a6eb8); color: white; width: 60px; height: 60px; margin: 0 auto 1rem;">
+                        <i class="fas fa-dove"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; color: #14538e; font-weight: 700;">3º Sábado</h3>
+                    <p class="culto-horario" style="font-size: 0.85rem; color: #333;">18:00 - Santa Ceia</p>
+                    <p class="culto-desc" style="font-size: 0.75rem; color: #e29d2d; font-weight: 600;">Celebração Especial</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        @media (max-width: 1200px) {
+            .cultos-grid[style*="grid-template-columns: repeat(5, 1fr)"] {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+        }
+        @media (max-width: 768px) {
+            .cultos-grid[style*="grid-template-columns: repeat(5, 1fr)"] {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        @media (max-width: 480px) {
+            .cultos-grid[style*="grid-template-columns: repeat(5, 1fr)"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+
+    <!-- Últimos Vídeos YouTube -->
+    <section class="section videos-section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Assista Nossos Cultos</h2>
+                <p>Acompanhe as mensagens e louvores da ADMC</p>
+            </div>
+            
+            <!-- Grid com Transmissão ao Vivo e Playlist -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                <!-- Transmissão ao Vivo -->
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-circle" style="color: #ff0000; font-size: 0.75rem; animation: pulse 2s infinite;"></i>
+                        <h3 style="margin: 0; font-size: 1.25rem;">Transmissão ao Vivo</h3>
+                    </div>
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px;">
+                        <iframe 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                            src="https://www.youtube.com/embed/live_stream?channel=UCBt9tDTU3DhNCHVgx9UaO1Q" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #5a5a6e;">Assista nossos cultos ao vivo</p>
+                </div>
+                
+                <!-- Playlist de Mensagens -->
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-play-circle" style="color: #ff0000; font-size: 1.25rem;"></i>
+                        <h3 style="margin: 0; font-size: 1.25rem;">Mensagens</h3>
+                    </div>
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px;">
+                        <iframe 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                            src="https://www.youtube.com/embed/videoseries?list=PLtOIFPhcpKu0QvPCNh1zuxMNJzZNvRCUM" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #5a5a6e;">Playlist com pregações e estudos</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="midia.html" class="btn btn-primary">Ver Mais Vídeos</a>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+
+    <!-- Instagram Feed -->
+    <section class="section instagram-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Redes Sociais</h2>
+                <p>Siga-nos e fique por dentro de tudo</p>
+            </div>
+            
+            <!-- Botões de Redes Sociais -->
+            <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; max-width: 600px; margin: 0 auto;">
+                <a href="https://instagram.com/admcsede" target="_blank" 
+                   style="flex: 1; min-width: 250px; padding: 2rem; background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border-radius: 12px; text-align: center; color: white; text-decoration: none; transition: transform 0.3s ease; box-shadow: 0 4px 20px rgba(220, 39, 67, 0.3);" 
+                   onmouseover="this.style.transform='translateY(-5px)'" 
+                   onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fab fa-instagram" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.25rem;">Seguir no Instagram</h3>
+                    <p style="margin: 0; opacity: 0.9; font-size: 0.9rem;">@admcsede</p>
+                </a>
+                
+                <a href="https://www.facebook.com/admcsedeface" target="_blank" 
+                   style="flex: 1; min-width: 250px; padding: 2rem; background: linear-gradient(135deg, #1877f2, #0e5dc9); border-radius: 12px; text-align: center; color: white; text-decoration: none; transition: transform 0.3s ease; box-shadow: 0 4px 20px rgba(24, 119, 242, 0.3);" 
+                   onmouseover="this.style.transform='translateY(-5px)'" 
+                   onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fab fa-facebook" style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.25rem;">Curta Nossa Página</h3>
+                    <p style="margin: 0; opacity: 0.9; font-size: 0.9rem;">ADMC Sede</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ministérios Destaque -->
+    <section class="section ministerios-destaque bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Ministérios</h2>
+                <p>Faça parte de um ministério e sirva ao Senhor</p>
+            </div>
+            
+            <div class="ministerios-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+                <div class="ministerio-card" style="padding: 1.5rem;">
+                    <div class="ministerio-icon" style="width: 60px; height: 60px; margin: 0 auto 1rem; font-size: 2rem;">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">União Masculina</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem;">Conjunto Omega - Ministério de Homens</p>
+                    <a href="ministerios.html" class="btn-link" style="font-size: 0.85rem;">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="ministerio-card" style="padding: 1.5rem;">
+                    <div class="ministerio-icon" style="width: 60px; height: 60px; margin: 0 auto 1rem; font-size: 2rem;">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">União Feminina</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem;">Conjunto Alfa - Ministério de Mulheres</p>
+                    <a href="ministerios.html" class="btn-link" style="font-size: 0.85rem;">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="ministerio-card" style="padding: 1.5rem;">
+                    <div class="ministerio-icon" style="width: 60px; height: 60px; margin: 0 auto 1rem; font-size: 2rem;">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Mocidade SamTeen</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem;">Jovens e Adolescentes</p>
+                    <a href="ministerios.html" class="btn-link" style="font-size: 0.85rem;">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="ministerio-card" style="padding: 1.5rem;">
+                    <div class="ministerio-icon" style="width: 60px; height: 60px; margin: 0 auto 1rem; font-size: 2rem;">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Departamento Infantil</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem;">Ministério Infantil</p>
+                    <a href="ministerios.html" class="btn-link" style="font-size: 0.85rem;">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="ministerios.html" class="btn btn-primary">Ver Todos os Ministérios</a>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        @media (max-width: 1200px) {
+            .ministerios-grid[style*="grid-template-columns: repeat(4, 1fr)"] {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        @media (max-width: 768px) {
+            .ministerios-grid[style*="grid-template-columns: repeat(4, 1fr)"] {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        @media (max-width: 480px) {
+            .ministerios-grid[style*="grid-template-columns: repeat(4, 1fr)"] {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+
+    <!-- Visite-nos - Localização -->
+    <section id="localizacao" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-map-marker-alt"></i> Visite-nos</h2>
+                <p>Venha nos conhecer pessoalmente!</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; align-items: center;">
+                <!-- Informações -->
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                    <h3 style="margin-bottom: 1.5rem; color: #0066cc;">
+                        <i class="fas fa-church"></i> Nossa Localização
+                    </h3>
+                    
+                    <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1.5rem;">
+                        <i class="fas fa-map-marker-alt" style="color: #0066cc; font-size: 1.5rem; margin-top: 0.25rem;"></i>
+                        <div>
+                            <strong>Endereço:</strong><br>
+                            QD 11 Lote 11<br>
+                            Valparaíso de Goiás - GO
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 1.5rem;">
+                        <i class="fas fa-phone" style="color: #0066cc; font-size: 1.5rem; margin-top: 0.25rem;"></i>
+                        <div>
+                            <strong>Telefone:</strong><br>
+                            <a href="tel:+556132056711" style="color: #0066cc; text-decoration: none;">+55 (61) 3205 6711</a>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: start; gap: 1rem; margin-bottom: 2rem;">
+                        <i class="fas fa-clock" style="color: #0066cc; font-size: 1.5rem; margin-top: 0.25rem;"></i>
+                        <div>
+                            <strong>Cultos:</strong><br>
+                            Domingo: 9h e 18h<br>
+                            Terça: 19h30 - Culto de Ensino<br>
+                            Quarta: 20h - GSAM<br>
+                            Quinta: 20h - Culto da Vitória<br>
+                            3º Sábado: 18h - Santa Ceia
+                        </div>
+                    </div>
+                    
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=-16.075392429940667,-47.99449092306151" target="_blank" class="btn btn-primary" style="width: 100%; text-align: center; background: linear-gradient(135deg, #0066cc, #004999); border: none; padding: 1rem; font-size: 1.1rem; font-weight: 600;">
+                        <i class="fas fa-map-marked-alt"></i> Vamos Agora
+                    </a>
+                </div>
+                
+                <!-- Mapa -->
+                <div style="background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                    <div style="position: relative; padding-bottom: 75%; height: 0; overflow: hidden; border-radius: 8px;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.8091126972236!2d-47.99449092306151!3d-16.075392429940667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935985598efed3d7%3A0xc01b72cad3633158!2sAssembleia%20de%20Deus%20Mensageiros%20de%20Cristo%20-%20SEDE%20-%20Valparaiso%20de%20Goi%C3%A1s!5e0!3m2!1spt-BR!2sbr!4v1767124848567!5m2!1spt-BR!2sbr" 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Precisa de Oração?</h2>
+                <p>Estamos aqui para orar por você e sua família</p>
+                <a href="oracao.html" class="btn btn-light">Enviar Pedido de Oração</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5562999999999?text=Olá!%20Vim%20pelo%20site%20da%20ADMC" 
+       class="whatsapp-float" 
+       target="_blank"
+       title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ADMC</h4>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                    <p>Valparaíso de Goiás - GO</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Domingo: 09:00 e 18:00</li>
+                        <li>Terça: 19:30</li>
+                        <li>Quinta: 19:30</li>
+                        <li>Sábado: 19:00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@ADMCSede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+                <p>Desenvolvido com ❤️ pela Equipe de TI ADMC</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/integrations.js"></script>
+</body>
+</html>

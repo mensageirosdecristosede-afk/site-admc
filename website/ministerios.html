@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça os ministérios da ADMC - Louvor, Jovens, Kids, Missões e mais">
+    <title>Ministérios - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html" class="active">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">ADMC Kids</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                            </div>
+                        </li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="oracao.html" class="btn-oracao">Pedido de Oração</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 50vh;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">Nossos Ministérios</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Servindo ao Senhor com excelência</p>
+            <p class="hero-verse animate-fade-in-delay-2">"Cada um exerça o dom que recebeu para servir aos outros" - 1 Pedro 4:10</p>
+        </div>
+    </section>
+
+    <!-- Ministérios Principais -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ministérios Principais</h2>
+                <p>Participe e faça a diferença</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem;">
+                
+                <!-- União Masculina - Omega -->
+                <a href="uniao-masculina.html" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 30px rgba(0,0,0,0.1); text-align: center; transition: all 0.3s ease; border: 2px solid transparent; text-decoration: none; display: block;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='#14538e';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='transparent';">
+                    <img src="images/logo-uniao-masculina.jpg" alt="Logo União Masculina" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block; box-shadow: 0 8px 20px rgba(20,83,142,0.3); border: 3px solid #14538e;">
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.25rem; margin-bottom: 0.5rem; color: #14538e;">União Masculina</h3>
+                    <h4 style="font-size: 0.95rem; color: #5a5a6e; margin-bottom: 1rem; font-weight: 600;">Conjunto Omega</h4>
+                    <p style="line-height: 1.6; font-size: 0.85rem; color: #333; margin-bottom: 1rem;">
+                        Homens comprometidos com Deus, crescimento espiritual e liderança cristã.
+                    </p>
+                    <div style="background: #f8f9fa; padding: 0.75rem; border-radius: 8px; margin-top: auto;">
+                        <span style="color: #14538e; font-size: 0.8rem;">
+                            <i class="fas fa-arrow-right"></i> Saiba mais
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- União Feminina - Alfa -->
+                <a href="uniao-feminina.html" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 30px rgba(0,0,0,0.1); text-align: center; transition: all 0.3s ease; border: 2px solid transparent; text-decoration: none; display: block;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='#e29d2d';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='transparent';">
+                    <img src="images/logo-uniao-feminina.jpg" alt="Logo União Feminina" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block; box-shadow: 0 8px 20px rgba(226,157,45,0.3); border: 3px solid #e29d2d;">
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.25rem; margin-bottom: 0.5rem; color: #e29d2d;">União Feminina</h3>
+                    <h4 style="font-size: 0.95rem; color: #5a5a6e; margin-bottom: 1rem; font-weight: 600;">Conjunto Alfa</h4>
+                    <p style="line-height: 1.6; font-size: 0.85rem; color: #333; margin-bottom: 1rem;">
+                        Espaço de comunhão entre mulheres, estudos bíblicos e ações sociais.
+                    </p>
+                    <div style="background: #fdf6e9; padding: 0.75rem; border-radius: 8px; margin-top: auto;">
+                        <span style="color: #e29d2d; font-size: 0.8rem;">
+                            <i class="fas fa-arrow-right"></i> Saiba mais
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Departamento Infantil -->
+                <a href="admc-kids.html" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 30px rgba(0,0,0,0.1); text-align: center; transition: all 0.3s ease; border: 2px solid transparent; text-decoration: none; display: block;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='#ff6b6b';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='transparent';">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1rem; background: linear-gradient(135deg, #ff6b6b, #feca57); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(255,107,107,0.3);">
+                        <i class="fas fa-child" style="font-size: 2.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.25rem; margin-bottom: 0.5rem; color: #ff6b6b;">Departamento Infantil</h3>
+                    <h4 style="font-size: 0.95rem; color: #5a5a6e; margin-bottom: 1rem; font-weight: 600;">2 a 10 anos</h4>
+                    <p style="line-height: 1.6; font-size: 0.85rem; color: #333; margin-bottom: 1rem;">
+                        Aulas bíblicas, atividades lúdicas e louvor para crianças aos domingos.
+                    </p>
+                    <div style="background: #fff5f5; padding: 0.75rem; border-radius: 8px;">
+                        <span style="color: #ff6b6b; font-size: 0.8rem;">
+                            <i class="fas fa-arrow-right"></i> Saiba mais
+                        </span>
+                    </div>
+                </a>
+                
+                <!-- Mocidade SamTeen -->
+                <a href="samteen.html" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 30px rgba(0,0,0,0.1); text-align: center; transition: all 0.3s ease; border: 2px solid transparent; text-decoration: none; display: block;" onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='#8b5cf6';" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='transparent';">
+                    <img src="images/logo%20samteen.png" alt="Logo SamTeen" style="width: 80px; height: 80px; object-fit: contain; margin: 0 auto 1rem; display: block; filter: drop-shadow(0 4px 10px rgba(139,92,246,0.3));">
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.25rem; margin-bottom: 0.5rem; color: #8b5cf6;">Mocidade SamTeen</h3>
+                    <h4 style="font-size: 0.95rem; color: #5a5a6e; margin-bottom: 1rem; font-weight: 600;">Jovens e Adolescentes</h4>
+                    <p style="line-height: 1.6; font-size: 0.85rem; color: #333; margin-bottom: 1rem;">
+                        Dance, Band e CIA Arts para jovens.
+                    </p>
+                    <div style="background: #f5f3ff; padding: 0.75rem; border-radius: 8px;">
+                        <span style="color: #8b5cf6; font-size: 0.8rem;">
+                            <i class="fas fa-arrow-right"></i> Saiba mais
+                        </span>
+                    </div>
+                </a>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Outros Ministérios -->
+    <section class="section" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Outros Ministérios</h2>
+                <p>Conheça também</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2.5rem;">
+                
+                <!-- Ministério de Louvor - Restaurados Pela Graça -->
+                <a href="restaurados.html" style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; text-decoration: none; display: block; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 30px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)';">
+                    <img src="images/Logo%20Restaurados%20Pela%20Graca/1.png" alt="Logo Restaurados" style="width: 60px; height: 60px; object-fit: contain; margin: 0 auto 1rem; display: block; filter: drop-shadow(0 4px 8px rgba(226,157,45,0.3));">
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; margin-bottom: 0.5rem; color: #e29d2d;">Ministério de Louvor</h3>
+                    <p style="color: #5a5a6e; font-size: 0.85rem; line-height: 1.5;">
+                        Restaurados Pela Graça
+                    </p>
+                </a>
+
+                <!-- Assistência Social -->
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #14538e, #153f41); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-hands-helping" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; margin-bottom: 0.5rem; color: #14538e;">Assistência Social</h3>
+                    <p style="color: #5a5a6e; font-size: 0.85rem; line-height: 1.5;">
+                        Ações de apoio à comunidade
+                    </p>
+                </div>
+
+                <!-- Orquestra Lira de Davi -->
+                <a href="lira-de-davi.html" style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; text-decoration: none; display: block; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 30px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)';">
+                    <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #153f41, #0d2a2c); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-music" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; margin-bottom: 0.5rem; color: #153f41;">Orquestra Lira de Davi</h3>
+                    <p style="color: #5a5a6e; font-size: 0.85rem; line-height: 1.5;">
+                        Música instrumental
+                    </p>
+                </a>
+
+                <!-- Ministério de Intercessão -->
+                <a href="oracao.html" style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; text-decoration: none; display: block; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 30px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)';">
+                    <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #ff6b35, #e55a28); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-praying-hands" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; margin-bottom: 0.5rem; color: #ff6b35;">Intercessão</h3>
+                    <p style="color: #5a5a6e; font-size: 0.85rem; line-height: 1.5;">
+                        Ministério de Oração
+                    </p>
+                </a>
+
+                <!-- NOE - Culto no Lar -->
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #8b5cf6, #6366f1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-home" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; margin-bottom: 0.5rem; color: #8b5cf6;">NOE</h3>
+                    <p style="color: #5a5a6e; font-size: 0.85rem; line-height: 1.5;">
+                        Culto no Lar
+                    </p>
+                </div>
+
+                <!-- Grupo Ritmos -->
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #14538e, #153f41); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-drum" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; margin-bottom: 0.5rem; color: #14538e;">Grupo Ritmos</h3>
+                    <p style="color: #5a5a6e; font-size: 0.85rem; line-height: 1.5;">
+                        Ministério de percussão
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AutoCadastro -->
+    <section class="section" style="background: linear-gradient(135deg, #14538e 0%, #153f41 100%); color: white;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+                
+                <!-- Texto -->
+                <div>
+                    <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.5rem; margin-bottom: 1.5rem;">
+                        <i class="fas fa-user-plus" style="margin-right: 0.5rem;"></i>
+                        Faça seu AutoCadastro
+                    </h2>
+                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem; opacity: 0.95;">
+                        Seja bem-vindo à família ADMC! Queremos te conhecer melhor. Através do nosso sistema de cadastro, você pode se identificar e fazer parte oficial da nossa comunidade.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fas fa-users" style="font-size: 1.25rem; color: #e29d2d;"></i>
+                            <span>Jovem, Criança, Mulher ou Homem</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fas fa-church" style="font-size: 1.25rem; color: #e29d2d;"></i>
+                            <span>Membro, Visitante ou Congregado</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fas fa-id-badge" style="font-size: 1.25rem; color: #e29d2d;"></i>
+                            <span>Informe seu cargo ou ministério</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fas fa-camera" style="font-size: 1.25rem; color: #e29d2d;"></i>
+                            <span>Adicione sua foto ao cadastro</span>
+                        </div>
+                    </div>
+
+                    <a href="https://igreja.digital/autocadastro?c2ZjRVI0K01MZ2dZc1RaRWNrYjhyQT09" target="_blank" style="display: inline-flex; align-items: center; gap: 0.75rem; background: #e29d2d; color: white; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(226,157,45,0.4);" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(226,157,45,0.5)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(226,157,45,0.4)';">
+                        <i class="fas fa-external-link-alt"></i>
+                        Fazer meu Cadastro
+                    </a>
+                </div>
+
+                <!-- Imagem ilustrativa -->
+                <div style="text-align: center;">
+                    <div style="background: rgba(255,255,255,0.1); border-radius: 20px; padding: 3rem; backdrop-filter: blur(10px);">
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                            <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-male" style="font-size: 2.5rem; color: #e29d2d; margin-bottom: 0.5rem;"></i>
+                                <p style="font-size: 0.9rem; margin: 0;">Homens</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-female" style="font-size: 2.5rem; color: #e29d2d; margin-bottom: 0.5rem;"></i>
+                                <p style="font-size: 0.9rem; margin: 0;">Mulheres</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-user-friends" style="font-size: 2.5rem; color: #e29d2d; margin-bottom: 0.5rem;"></i>
+                                <p style="font-size: 0.9rem; margin: 0;">Jovens</p>
+                            </div>
+                            <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 12px; text-align: center;">
+                                <i class="fas fa-child" style="font-size: 2.5rem; color: #e29d2d; margin-bottom: 0.5rem;"></i>
+                                <p style="font-size: 0.9rem; margin: 0;">Crianças</p>
+                            </div>
+                        </div>
+                        <p style="margin-top: 1.5rem; font-size: 0.95rem; opacity: 0.9;">
+                            <i class="fas fa-shield-alt" style="margin-right: 0.5rem;"></i>
+                            Seus dados estão seguros conosco
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/5562999999999?text=Olá!%20Vim%20pelo%20site%20da%20ADMC" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ADMC</h4>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                    <p>Valparaíso de Goiás - GO</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Domingo: 09:00 e 18:00</li>
+                        <li>Terça: 19:30</li>
+                        <li>Quinta: 19:30</li>
+                        <li>Sábado: 19:00</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@ADMCSede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+                <p>Desenvolvido com ❤️ pela Equipe de TI ADMC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

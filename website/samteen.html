@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mocidade SamTeen - ADMC">
+    <title>Mocidade SamTeen - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html" class="active">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">Departamento Infantil</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                            </div>
+                        </li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="oracao.html" class="btn-oracao">Pedido de Oração</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 55vh; background: linear-gradient(135deg, #1a1a1a 0%, #c41e3a 50%, #8b0000 100%); padding-top: 100px;">
+        <div class="hero-overlay" style="background: linear-gradient(135deg, rgba(26,26,26,0.9) 0%, rgba(196,30,58,0.85) 50%, rgba(139,0,0,0.9) 100%);"></div>
+        <div class="hero-content" style="text-align: center;">
+            <img src="images/logo%20samteen.png" alt="Logo SamTeen" style="width: 200px; height: auto; display: block; margin: 0 auto 1.5rem; filter: brightness(0) invert(1) drop-shadow(0 4px 15px rgba(0,0,0,0.5));">
+            <h1 class="hero-title animate-fade-in" style="color: white; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Mocidade SamTeen</h1>
+            <p class="hero-subtitle animate-fade-in-delay" style="color: rgba(255,255,255,0.95);">Jovens e Adolescentes</p>
+            <p class="hero-verse animate-fade-in-delay-2" style="color: rgba(255,255,255,0.85);">"Lembra-te do teu Criador nos dias da tua mocidade" - Eclesiastes 12:1</p>
+        </div>
+    </section>
+
+    <!-- Sobre o Ministério -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-user-friends"></i> Sobre a Mocidade</h2>
+                <p>Ministério voltado para jovens e adolescentes</p>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #333; margin-bottom: 2rem;">
+                    A Mocidade SamTeen é um ministério dedicado aos jovens e adolescentes. 
+                    Nosso objetivo é formar jovens comprometidos com Cristo através de encontros, 
+                    estudos bíblicos, louvor e atividades que fortalecem a fé.
+                </p>
+            </div>
+            
+            <!-- SamTeen e SamTeenUp -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 900px; margin: 2rem auto 0;">
+                
+                <!-- SamTeen - Jovens -->
+                <div style="background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%); padding: 2rem; border-radius: 16px; text-align: center; color: white; box-shadow: 0 8px 30px rgba(196,30,58,0.3);">
+                    <img src="images/logo%20samteen.png" alt="Logo SamTeen" style="width: 120px; height: auto; margin: 0 auto 1rem; display: block; filter: brightness(0) invert(1) drop-shadow(0 4px 10px rgba(0,0,0,0.3));">
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.5rem; margin-bottom: 0.5rem;">SamTeen</h3>
+                    <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 1rem;">Jovens</p>
+                    <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 10px;">
+                        <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.95;">
+                            Grupo formado pelos jovens da igreja, com encontros, eventos e atividades voltadas para o crescimento espiritual e comunhão.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- SamTeenUp - Adolescentes -->
+                <div style="background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%); padding: 2rem; border-radius: 16px; text-align: center; color: white; box-shadow: 0 8px 30px rgba(0,0,0,0.3);">
+                    <img src="images/logo%20samteenup%20v2.png" alt="Logo SamTeenUp" style="width: 120px; height: auto; margin: 0 auto 1rem; display: block; filter: brightness(0) invert(1) drop-shadow(0 4px 10px rgba(0,0,0,0.3));">
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.5rem; margin-bottom: 0.5rem;">SamTeenUp</h3>
+                    <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 1rem;">Adolescentes</p>
+                    <div style="background: rgba(196,30,58,0.3); padding: 1rem; border-radius: 10px;">
+                        <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.95;">
+                            Grupo dedicado aos adolescentes, com atividades e linguagem apropriadas para essa faixa etária, preparando-os para a juventude.
+                        </p>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div style="max-width: 700px; margin: 2rem auto 0; text-align: center;">
+                <p style="background: #1a1a1a; padding: 1.25rem; border-radius: 12px; color: white; font-size: 0.95rem; border-left: 4px solid #c41e3a;">
+                    <i class="fas fa-info-circle" style="color: #c41e3a; margin-right: 0.5rem;"></i>
+                    <strong>SamTeen</strong> e <strong>SamTeenUp</strong> fazem parte do mesmo ministério de Mocidade, mas com encontros e atividades separados para melhor atender cada faixa etária.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grupos SamTeen -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Nossos Grupos</h2>
+                <p>Conheça os grupos da Mocidade SamTeen</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                
+                <!-- SamTeen Dance -->
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1rem; background: linear-gradient(135deg, #8b5cf6, #6366f1); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-running" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; margin-bottom: 1rem;">SamTeen Dance</h3>
+                    <p style="color: #5a5a6e; margin-bottom: 1rem;">Grupo de dança e coreografias</p>
+                    <a href="https://instagram.com/samteen_dance" target="_blank" style="color: #8b5cf6; text-decoration: none; font-size: 0.9rem;">
+                        <i class="fab fa-instagram"></i> @samteen_dance
+                    </a>
+                </div>
+
+                <!-- SamTeen Band -->
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1rem; background: linear-gradient(135deg, #ff6b35, #ff8555); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-guitar" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; margin-bottom: 1rem;">SamTeen Band</h3>
+                    <p style="color: #5a5a6e; margin-bottom: 1rem;">Banda de louvor e adoração</p>
+                    <a href="https://instagram.com/samteen_band" target="_blank" style="color: #ff6b35; text-decoration: none; font-size: 0.9rem;">
+                        <i class="fab fa-instagram"></i> @samteen_band
+                    </a>
+                </div>
+
+                <!-- SamTeen CIA Arts -->
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1rem; background: linear-gradient(135deg, #0066cc, #3385d6); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-palette" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; margin-bottom: 1rem;">SamTeen CIA Arts</h3>
+                    <p style="color: #5a5a6e; margin-bottom: 1rem;">Artes e criatividade</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Vídeos/Playlist -->
+    <section class="section" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;"><i class="fab fa-youtube" style="color: #c41e3a;"></i> Nossos Vídeos</h2>
+                <p style="color: rgba(255,255,255,0.8);">Assista aos momentos da mocidade</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto;">
+                
+                <!-- Playlist SamTeen Dance -->
+                <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(196,30,58,0.3);">
+                    <h3 style="font-family: 'Poppins', sans-serif; color: white; margin-bottom: 1rem; text-align: center;">
+                        <i class="fas fa-running" style="color: #c41e3a; margin-right: 0.5rem;"></i> SamTeen Dance
+                    </h3>
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;">
+                        <iframe 
+                            src="https://www.youtube.com/embed/videoseries?list=PLtOIFPhcpKu1ob6pqRFJiI03gXjkZacqI" 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 12px;"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; text-align: center; margin-top: 1rem;">
+                        Coreografias e apresentações do SamTeen Dance
+                    </p>
+                </div>
+                
+                <!-- Playlist Cultos dos Jovens -->
+                <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(196,30,58,0.3);">
+                    <h3 style="font-family: 'Poppins', sans-serif; color: white; margin-bottom: 1rem; text-align: center;">
+                        <i class="fas fa-church" style="color: #c41e3a; margin-right: 0.5rem;"></i> Cultos dos Jovens
+                    </h3>
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;">
+                        <iframe 
+                            src="https://www.youtube.com/embed/videoseries?list=PLtOIFPhcpKu3njaPMJUIR0ABC1zW1yvUM" 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 12px;"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.85rem; text-align: center; margin-top: 1rem;">
+                        Cultos e momentos especiais da Mocidade SamTeen
+                    </p>
+                </div>
+                
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="https://www.youtube.com/@ADMCSede" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: #c41e3a; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <i class="fab fa-youtube"></i> Ver mais no YouTube
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Fotos -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-camera" style="color: #c41e3a;"></i> Galeria de Fotos</h2>
+                <p>Confira os melhores momentos da Mocidade SamTeen</p>
+            </div>
+            
+            <a href="https://photos.app.goo.gl/4xJTiMVCrgMKdXeC9" target="_blank" style="display: block; max-width: 900px; margin: 0 auto; text-decoration: none;">
+                <div style="background: linear-gradient(135deg, #1a1a1a 0%, #c41e3a 50%, #8b0000 100%); padding: 3rem 2rem; border-radius: 20px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 15px 40px rgba(196,30,58,0.3); transition: transform 0.3s, box-shadow 0.3s;" onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 20px 50px rgba(196,30,58,0.4)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 15px 40px rgba(196,30,58,0.3)';">
+                    
+                    <!-- Decoração de fundo -->
+                    <div style="position: absolute; top: -50px; left: -50px; width: 150px; height: 150px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+                    <div style="position: absolute; bottom: -30px; right: -30px; width: 100px; height: 100px; background: rgba(255,255,255,0.05); border-radius: 50%;"></div>
+                    
+                    <!-- Grid de ícones de fotos simulando galeria -->
+                    <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; position: relative; z-index: 1;">
+                        <div style="width: 70px; height: 70px; background: rgba(255,255,255,0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; transform: rotate(-5deg);">
+                            <i class="fas fa-image" style="font-size: 1.75rem; color: white;"></i>
+                        </div>
+                        <div style="width: 80px; height: 80px; background: rgba(255,255,255,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; transform: translateY(-10px);">
+                            <i class="fas fa-images" style="font-size: 2rem; color: white;"></i>
+                        </div>
+                        <div style="width: 70px; height: 70px; background: rgba(255,255,255,0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; transform: rotate(5deg);">
+                            <i class="fas fa-camera-retro" style="font-size: 1.75rem; color: white;"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1.75rem; color: white; margin-bottom: 0.75rem; position: relative; z-index: 1;">
+                        <i class="fab fa-google" style="margin-right: 0.5rem;"></i> Álbum de Fotos
+                    </h3>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 1.5rem; position: relative; z-index: 1;">
+                        Fotos dos encontros, eventos e momentos especiais da nossa mocidade
+                    </p>
+                    
+                    <div style="display: inline-flex; align-items: center; gap: 0.5rem; background: white; color: #c41e3a; padding: 0.85rem 2rem; border-radius: 50px; font-weight: 700; font-size: 1rem; position: relative; z-index: 1;">
+                        <i class="fas fa-external-link-alt"></i> Abrir Galeria no Google Fotos
+                    </div>
+                    
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.8rem; margin-top: 1.5rem; position: relative; z-index: 1;">
+                        <i class="fas fa-sync-alt" style="margin-right: 0.25rem;"></i> Atualizado automaticamente com novas fotos
+                    </p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5561989520028" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ADMC</h3>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> QD 11 Lote 11, Valparaíso de Goiás - GO</p>
+                    <p><i class="fas fa-phone"></i> +55 (61) 3205 6711</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@admcsede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ADMC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

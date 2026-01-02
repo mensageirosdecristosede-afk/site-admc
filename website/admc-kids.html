@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Departamento Infantil - Ministério Infantil da Assembleia de Deus Mensageiros de Cristo">
+    <title>Departamento Infantil - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        .kids-hero {
+            min-height: 55vh;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 25%, #48dbfb 50%, #ff9ff3 75%, #54a0ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .kids-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='10' cy='10' r='5' fill='rgba(255,255,255,0.1)'/%3E%3Ccircle cx='90' cy='20' r='8' fill='rgba(255,255,255,0.1)'/%3E%3Ccircle cx='30' cy='80' r='6' fill='rgba(255,255,255,0.1)'/%3E%3Ccircle cx='70' cy='60' r='4' fill='rgba(255,255,255,0.1)'/%3E%3Ccircle cx='50' cy='30' r='7' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            animation: float 20s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        .kids-section {
+            background: linear-gradient(180deg, #fff5f5 0%, #f0f9ff 50%, #fef3c7 100%);
+            position: relative;
+        }
+        .kids-section::before {
+            content: '⭐ 🌈 ✨ 🎈 🦋 🌸 ⭐ 🌈 ✨ 🎈';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            letter-spacing: 20px;
+        }
+        .kids-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+        .kids-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #feca57;
+        }
+        .kids-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        .fun-font {
+            font-family: 'Comic Neue', cursive, sans-serif;
+        }
+        .age-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.3);
+        }
+        .rainbow-text {
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: bubble 15s ease-in-out infinite;
+        }
+        @keyframes bubble {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.1); }
+        }
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html" class="active">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">Departamento Infantil</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                            </div>
+                        </li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="oracao.html" class="btn-oracao">Pedido de Oração</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section Colorido -->
+    <section class="hero kids-hero">
+        <div class="hero-overlay" style="background: linear-gradient(135deg, rgba(255,107,107,0.7) 0%, rgba(254,202,87,0.7) 25%, rgba(72,219,251,0.7) 50%, rgba(255,159,243,0.7) 75%, rgba(84,160,255,0.7) 100%);"></div>
+        <!-- Elementos decorativos -->
+        <div style="position: absolute; top: 10%; left: 5%; font-size: 3rem; opacity: 0.6; animation: float 3s ease-in-out infinite;">🎈</div>
+        <div style="position: absolute; top: 20%; right: 10%; font-size: 2.5rem; opacity: 0.6; animation: float 4s ease-in-out infinite 0.5s;">⭐</div>
+        <div style="position: absolute; bottom: 20%; left: 15%; font-size: 2rem; opacity: 0.6; animation: float 3.5s ease-in-out infinite 1s;">🌈</div>
+        <div style="position: absolute; bottom: 30%; right: 5%; font-size: 2.5rem; opacity: 0.6; animation: float 4s ease-in-out infinite 1.5s;">🦋</div>
+        <div style="position: absolute; top: 40%; left: 3%; font-size: 2rem; opacity: 0.5; animation: float 5s ease-in-out infinite 2s;">✨</div>
+        
+        <div class="hero-content" style="position: relative; z-index: 2;">
+            <h1 class="hero-title animate-fade-in fun-font" style="font-size: 3.5rem; text-shadow: 3px 3px 6px rgba(0,0,0,0.2);">
+                🧒 Departamento Infantil 👧
+            </h1>
+            <p class="hero-subtitle animate-fade-in-delay fun-font" style="font-size: 1.5rem;">
+                Onde as crianças aprendem sobre Jesus com alegria!
+            </p>
+            <div class="animate-fade-in-delay-2" style="margin-top: 1.5rem;">
+                <span class="age-badge">🎂 2 a 10 anos</span>
+            </div>
+            <p class="hero-verse animate-fade-in-delay-2" style="margin-top: 1.5rem; font-style: italic;">
+                "Deixai vir a mim os pequeninos" - Mateus 19:14
+            </p>
+        </div>
+    </section>
+
+    <!-- Sobre o Departamento -->
+    <section class="section kids-section" style="padding-top: 4rem;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="fun-font" style="color: #ff6b6b; font-size: 2.5rem;">
+                    🌟 Sobre o Departamento Infantil 🌟
+                </h2>
+                <p style="font-size: 1.1rem; color: #666;">Educando os pequenos no caminho do Senhor</p>
+            </div>
+            
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <!-- Ilustração e texto -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 3rem;">
+                    <div>
+                        <p style="font-size: 1.15rem; line-height: 2; color: #444; margin-bottom: 1.5rem;">
+                            O <strong style="color: #ff6b6b;">Departamento Infantil</strong> da ADMC é dedicado a ensinar as crianças sobre 
+                            o amor de Deus de forma <strong style="color: #feca57;">lúdica, criativa e divertida</strong>. Acreditamos que cada criança é 
+                            especial aos olhos do Senhor!
+                        </p>
+                        <p style="font-size: 1.15rem; line-height: 2; color: #444; margin-bottom: 1.5rem;">
+                            <strong style="color: #48dbfb;">Todos os cultos de domingo</strong>, durante o momento da Palavra, as crianças têm 
+                            aulas separadas em <strong>salas específicas para cada faixa etária</strong>, com professores preparados e conteúdo adequado.
+                        </p>
+                        <div class="security-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            Ambiente seguro e supervisionado
+                        </div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #fff5f5, #fef3c7, #e0f2fe); padding: 2.5rem; border-radius: 30px; text-align: center; border: 4px dashed #feca57;">
+                        <div style="font-size: 5rem; margin-bottom: 1rem;">
+                            👦👧
+                        </div>
+                        <h3 class="fun-font" style="font-size: 1.8rem; color: #ff6b6b; margin-bottom: 0.5rem;">Crianças Felizes!</h3>
+                        <p style="color: #666; font-size: 1rem;">Aprendendo sobre Jesus com alegria</p>
+                        <div style="margin-top: 1rem; font-size: 2rem;">
+                            📖 ✏️ 🎨 🎵
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info adicional -->
+                <div style="background: linear-gradient(135deg, #54a0ff, #48dbfb); padding: 2rem; border-radius: 20px; color: white; text-align: center;">
+                    <i class="fas fa-info-circle" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                    <p style="font-size: 1.1rem; margin: 0;">
+                        <strong>Cultos especiais:</strong> Periodicamente realizamos cultos com todas as crianças juntas no <strong>Salão de Entrada</strong> da igreja! 🎉
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faixas Etárias -->
+    <section class="section" style="background: linear-gradient(180deg, #fef3c7 0%, #fff 50%, #e0f2fe 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="fun-font" style="color: #54a0ff; font-size: 2.5rem;">
+                    📚 Nossas Classes 📚
+                </h2>
+                <p style="font-size: 1.1rem; color: #666;">Ensino adequado para cada faixa etária</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto;">
+                
+                <!-- Classe 2-4 anos -->
+                <div class="kids-card" style="border-color: #ff6b6b;">
+                    <div class="kids-icon" style="background: linear-gradient(135deg, #ff6b6b, #ff9f9f);">
+                        🧒
+                    </div>
+                    <h3 class="fun-font" style="font-size: 1.6rem; color: #ff6b6b; margin-bottom: 0.5rem;">Classe Infantil I</h3>
+                    <div style="background: #ff6b6b; color: white; display: inline-block; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: bold; margin-bottom: 1rem;">
+                        2 a 4 anos
+                    </div>
+                    <p style="color: #666; line-height: 1.7;">
+                        Os pequeninos aprendem sobre Jesus através de historinhas simples, músicas e muita diversão!
+                    </p>
+                    <div style="margin-top: 1rem; font-size: 1.5rem;">
+                        🎵 🧸 📖
+                    </div>
+                </div>
+                
+                <!-- Classe 5-7 anos -->
+                <div class="kids-card" style="border-color: #feca57;">
+                    <div class="kids-icon" style="background: linear-gradient(135deg, #feca57, #fed685);">
+                        👦
+                    </div>
+                    <h3 class="fun-font" style="font-size: 1.6rem; color: #f59e0b; margin-bottom: 0.5rem;">Classe Infantil II</h3>
+                    <div style="background: #feca57; color: white; display: inline-block; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: bold; margin-bottom: 1rem;">
+                        5 a 7 anos
+                    </div>
+                    <p style="color: #666; line-height: 1.7;">
+                        Histórias bíblicas com atividades interativas, desenhos e brincadeiras educativas!
+                    </p>
+                    <div style="margin-top: 1rem; font-size: 1.5rem;">
+                        🎨 ✏️ 🎮
+                    </div>
+                </div>
+                
+                <!-- Classe 8-10 anos -->
+                <div class="kids-card" style="border-color: #48dbfb;">
+                    <div class="kids-icon" style="background: linear-gradient(135deg, #48dbfb, #72e3fc);">
+                        👧
+                    </div>
+                    <h3 class="fun-font" style="font-size: 1.6rem; color: #0ea5e9; margin-bottom: 0.5rem;">Classe Infantil III</h3>
+                    <div style="background: #48dbfb; color: white; display: inline-block; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: bold; margin-bottom: 1rem;">
+                        8 a 10 anos
+                    </div>
+                    <p style="color: #666; line-height: 1.7;">
+                        Aprofundamento bíblico, dinâmicas em grupo e preparação para a adolescência cristã!
+                    </p>
+                    <div style="margin-top: 1rem; font-size: 1.5rem;">
+                        📚 🤝 🙏
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Atividades -->
+    <section class="section" style="background: linear-gradient(180deg, #e0f2fe 0%, #fce7f3 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="fun-font" style="color: #ff9ff3; font-size: 2.5rem;">
+                    🎨 Nossas Atividades 🎨
+                </h2>
+                <p style="font-size: 1.1rem; color: #666;">Aprendendo brincando!</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto;">
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">📖</div>
+                    <h3 class="fun-font" style="color: #ff6b6b; margin-bottom: 0.5rem;">Histórias Bíblicas</h3>
+                    <p style="color: #888; font-size: 0.9rem;">Contadas de forma divertida!</p>
+                </div>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎵</div>
+                    <h3 class="fun-font" style="color: #feca57; margin-bottom: 0.5rem;">Louvor Infantil</h3>
+                    <p style="color: #888; font-size: 0.9rem;">Músicas sobre Jesus!</p>
+                </div>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎨</div>
+                    <h3 class="fun-font" style="color: #48dbfb; margin-bottom: 0.5rem;">Arte e Pintura</h3>
+                    <p style="color: #888; font-size: 0.9rem;">Criatividade em ação!</p>
+                </div>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎮</div>
+                    <h3 class="fun-font" style="color: #ff9ff3; margin-bottom: 0.5rem;">Brincadeiras</h3>
+                    <p style="color: #888; font-size: 0.9rem;">Diversão educativa!</p>
+                </div>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">✏️</div>
+                    <h3 class="fun-font" style="color: #54a0ff; margin-bottom: 0.5rem;">Atividades</h3>
+                    <p style="color: #888; font-size: 0.9rem;">Trabalhos manuais!</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="background: linear-gradient(135deg, #ff6b6b 0%, #feca57 25%, #48dbfb 50%, #ff9ff3 75%, #54a0ff 100%); color: white; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 10%; left: 5%; font-size: 2rem; opacity: 0.3;">⭐</div>
+        <div style="position: absolute; bottom: 10%; right: 10%; font-size: 2.5rem; opacity: 0.3;">🎈</div>
+        <div style="position: absolute; top: 50%; left: 10%; font-size: 1.5rem; opacity: 0.3;">✨</div>
+        
+        <div class="container" style="text-align: center; position: relative; z-index: 2;">
+            <h2 class="fun-font" style="font-size: 2.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+                🎉 Traga seus filhos! 🎉
+            </h2>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem; opacity: 0.95; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Enquanto você participa do culto, suas crianças aprendem sobre Jesus de forma divertida e segura!
+            </p>
+            <p style="font-size: 1rem; margin-bottom: 2rem; opacity: 0.9;">
+                📅 <strong>Todos os domingos</strong> durante os cultos
+            </p>
+            <a href="contato.html" class="btn" style="background: white; color: #ff6b6b; padding: 1rem 2.5rem; font-size: 1.1rem; border-radius: 50px; font-weight: bold; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+                <i class="fas fa-envelope"></i> Saiba Mais
+            </a>
+        </div>
+    </section>
+
+    <a href="https://wa.me/556132056711?text=Olá!%20Vim%20pelo%20site%20da%20ADMC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Departamento%20Infantil" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ADMC</h4>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                    <p>Valparaíso de Goiás - GO</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Domingo: 09:00 e 18:00</li>
+                        <li>Terça: 19:30</li>
+                        <li>Quinta: 20:00</li>
+                        <li>3º Sábado: 18:00</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@ADMCSede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acompanhe vídeos, fotos e transmissões da ADMC">
+    <title>Mídia - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">Departamento Infantil</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                            </div>
+                        </li>
+                        <li><a href="midia.html" class="active">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                        <li><a href="oracao.html" class="btn-oracao">Pedido de Oração</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 50vh; background: linear-gradient(135deg, #14538e 0%, #153f41 100%);">
+        <div class="hero-overlay" style="background: linear-gradient(135deg, rgba(20,83,142,0.85) 0%, rgba(21,63,65,0.9) 100%);"></div>
+        <div class="hero-content">
+            <img src="images/Logo%20Midia%20-%20Logo%20Midia.png" alt="Logo Mídia ADMC" style="width: 150px; height: auto; margin-bottom: 1.5rem; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.3)); animation: fadeIn 0.8s ease;">
+            <h1 class="hero-title animate-fade-in">Mídia ADMC</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Vídeos, fotos e transmissões ao vivo</p>
+        </div>
+    </section>
+
+    <!-- YouTube Vídeos -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fab fa-youtube" style="color: #ff0000;"></i> Vídeos no YouTube</h2>
+                <p>Assista nossas mensagens, louvores e eventos</p>
+            </div>
+            
+            <div id="youtubeVideos" class="videos-grid">
+                <div class="loading">Carregando vídeos...</div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="https://www.youtube.com/c/ADMCSede" target="_blank" class="btn btn-primary" style="background: #ff0000;">
+                    <i class="fab fa-youtube"></i> Inscreva-se no Canal
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fab fa-instagram" style="color: #e1306c;"></i> Instagram</h2>
+                <p>Acompanhe nossas postagens e stories</p>
+            </div>
+            
+            <div id="instagramFeed" class="instagram-grid">
+                <div class="loading">Carregando posts...</div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="https://instagram.com/admcsede" target="_blank" class="btn btn-instagram">
+                    <i class="fab fa-instagram"></i> Seguir no Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Fotos -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-images"></i> Galeria de Fotos</h2>
+                <p>Momentos especiais da nossa igreja</p>
+            </div>
+            
+            <div id="googlePhotos">
+                <!-- Google Photos será carregado aqui via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Transmissão ao Vivo -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-broadcast-tower"></i> Transmissão ao Vivo</h2>
+                <p>Assista aos cultos online</p>
+            </div>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px;">
+                        <iframe 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                            src="https://www.youtube.com/embed/live_stream?channel=UCxxxxxxxx" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 1rem;"><i class="fas fa-calendar-alt"></i> Horários das Transmissões</h3>
+                        <div style="display: grid; gap: 1rem;">
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #f5f5f5; border-radius: 8px;">
+                                <div style="width: 50px; height: 50px; background: #0066cc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <i class="fas fa-church" style="color: white;"></i>
+                                </div>
+                                <div>
+                                    <strong>Domingo</strong>
+                                    <p style="margin: 0; color: #5a5a6e;">09:00 - Escola Dominical</p>
+                                    <p style="margin: 0; color: #5a5a6e;">18:00 - Culto de Celebração</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #f5f5f5; border-radius: 8px;">
+                                <div style="width: 50px; height: 50px; background: #0066cc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <i class="fas fa-praying-hands" style="color: white;"></i>
+                                </div>
+                                <div>
+                                    <strong>Terça-feira</strong>
+                                    <p style="margin: 0; color: #5a5a6e;">19:30 - Culto de Oração</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #f5f5f5; border-radius: 8px;">
+                                <div style="width: 50px; height: 50px; background: #0066cc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <i class="fas fa-book-bible" style="color: white;"></i>
+                                </div>
+                                <div>
+                                    <strong>Quinta-feira</strong>
+                                    <p style="margin: 0; color: #5a5a6e;">19:30 - Culto de Doutrina</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #f5f5f5; border-radius: 8px;">
+                                <div style="width: 50px; height: 50px; background: #0066cc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <i class="fas fa-users" style="color: white;"></i>
+                                </div>
+                                <div>
+                                    <strong>Sábado</strong>
+                                    <p style="margin: 0; color: #5a5a6e;">19:00 - Culto dos Jovens</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redes Sociais -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Siga-nos nas Redes Sociais</h2>
+                <p>Fique por dentro de tudo que acontece na ADMC</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto;">
+                <a href="https://www.youtube.com/c/ADMCSede" target="_blank" style="background: #ff0000; padding: 2rem; border-radius: 12px; text-align: center; color: white; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fab fa-youtube" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                    <h3>YouTube</h3>
+                    <p style="margin: 0; opacity: 0.9;">Vídeos e Lives</p>
+                </a>
+                
+                <a href="https://instagram.com/admcsede" target="_blank" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); padding: 2rem; border-radius: 12px; text-align: center; color: white; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fab fa-instagram" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                    <h3>Instagram</h3>
+                    <p style="margin: 0; opacity: 0.9;">Fotos e Stories</p>
+                </a>
+                
+                <a href="https://www.facebook.com/admcsedeface" target="_blank" style="background: #1877f2; padding: 2rem; border-radius: 12px; text-align: center; color: white; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fab fa-facebook" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+                    <h3>Facebook</h3>
+                    <p style="margin: 0; opacity: 0.9;">Eventos e Notícias</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/5562999999999?text=Olá!%20Vim%20pelo%20site%20da%20ADMC" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ADMC</h4>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                    <p>Valparaíso de Goiás - GO</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Domingo: 09:00 e 18:00</li>
+                        <li>Terça: 19:30</li>
+                        <li>Quinta: 19:30</li>
+                        <li>Sábado: 19:00</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@ADMCSede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+                <p>Desenvolvido com ❤️ pela Equipe de TI ADMC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/integrations.js"></script>
+</body>
+</html>
