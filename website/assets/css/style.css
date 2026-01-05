@@ -2,15 +2,15 @@
    VARIÁVEIS CSS
    ======================================== */
 :root {
-    /* Cores Principais - Paleta ADMC */
-    --primary-color: #14538e;
-    --primary-dark: #153f41;
-    --primary-light: #1a6eb8;
-    --secondary-color: #e29d2d;
-    --accent-color: #e29d2d;
+    /* Cores Principais - Tema 2026: Ano da Edificação */
+    --primary-color: #1a3a2f;
+    --primary-dark: #0d2921;
+    --primary-light: #2a5a4a;
+    --secondary-color: #c9a227;
+    --accent-color: #d4a84b;
     
     /* Cores Neutras */
-    --dark: #153f41;
+    --dark: #0d2921;
     --gray-dark: #2d2d44;
     --gray: #5a5a6e;
     --gray-light: #e8e8e8;
@@ -193,13 +193,15 @@ ul {
 
 .btn-oracao {
     background-color: var(--secondary-color);
-    color: var(--white);
+    color: #0d2921 !important;
     padding: 0.5rem 1rem;
     border-radius: var(--radius-md);
+    font-weight: 600;
 }
 
 .btn-oracao:hover {
-    background-color: #e55a28;
+    background-color: #d4a84b;
+    color: #0d2921 !important;
 }
 
 /* ========================================
@@ -210,8 +212,8 @@ ul {
     top: 0;
     left: 0;
     right: 0;
-    background-color: var(--white);
-    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, #0d2921 0%, #1a3a2f 50%, #0d2921 100%);
+    box-shadow: 0 4px 20px rgba(13,41,33,0.3);
     z-index: 1000;
 }
 
@@ -231,7 +233,7 @@ ul {
     gap: 0.75rem;
     font-size: 1rem;
     font-weight: 700;
-    color: #0066cc;
+    color: #ffffff;
     line-height: 1.3;
 }
 
@@ -239,6 +241,11 @@ ul {
     width: 70px;
     height: 70px;
     object-fit: contain;
+    filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+}
+
+.logo-text {
+    color: #ffffff;
 }
 
 .nav-menu {
@@ -248,14 +255,21 @@ ul {
 }
 
 .nav-menu a {
+    color: rgba(255,255,255,0.9);
     font-weight: 500;
-    color: var(--dark);
     position: relative;
 }
 
 .nav-menu a:not(.btn-oracao):hover,
-.nav-menu a.active {
-    color: var(--primary-color);
+.nav-menu a:not(.btn-oracao).active {
+    color: #c9a227;
+}
+
+/* Botão de oração ativo */
+.nav-menu a.btn-oracao.active {
+    background-color: #d4a84b;
+    color: #0d2921;
+    font-weight: 700;
 }
 
 .nav-menu a:not(.btn-oracao)::after {
@@ -265,7 +279,7 @@ ul {
     left: 0;
     width: 0;
     height: 2px;
-    background-color: var(--primary-color);
+    background-color: #c9a227;
     transition: var(--transition-normal);
 }
 
@@ -384,7 +398,7 @@ ul {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(0, 102, 204, 0.85) 0%, rgba(0, 73, 153, 0.9) 100%);
+    background: linear-gradient(135deg, rgba(13,41,33,0.92) 0%, rgba(26,58,47,0.88) 50%, rgba(13,41,33,0.95) 100%);
 }
 
 .hero-content {
@@ -742,33 +756,102 @@ ul {
         padding: var(--spacing-lg);
         transition: var(--transition-normal);
         box-shadow: var(--shadow-lg);
+        overflow-y: auto;
+        gap: 0.5rem;
     }
     
     .nav-menu.active {
         left: 0;
     }
 
-    /* Dropdown mobile */
+    .nav-menu > li {
+        width: 100%;
+    }
+
+    .nav-menu > li > a {
+        display: block;
+        padding: 0.75rem 1rem;
+        color: var(--dark);
+        font-size: 1rem;
+        font-weight: 500;
+        border-radius: var(--radius-md);
+        transition: all 0.2s ease;
+    }
+
+    .nav-menu > li > a:hover,
+    .nav-menu > li > a.active {
+        background: var(--light);
+        color: var(--primary-color);
+    }
+
+    /* Dropdown mobile melhorado */
+    .nav-menu .dropdown > a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nav-menu .dropdown > a::before {
+        order: 2;
+        margin-left: auto;
+        margin-right: 0;
+    }
+
     .dropdown-menu {
         position: static;
         opacity: 1;
         visibility: visible;
         transform: none;
         box-shadow: none;
-        background: var(--light);
-        border-radius: var(--radius-sm);
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-radius: var(--radius-md);
         margin: 0.5rem 0;
-        padding: 0.5rem;
+        padding: 0.75rem;
         display: none;
+        border-left: 3px solid var(--primary-color);
     }
 
     .nav-menu .dropdown.active .dropdown-menu {
         display: block;
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     .dropdown-menu a {
-        padding: 0.5rem 1rem;
-        font-size: 0.9rem;
+        padding: 0.65rem 1rem;
+        font-size: 0.95rem;
+        color: var(--dark);
+        border-radius: var(--radius-sm);
+        margin-bottom: 0.25rem;
+        display: block;
+        transition: all 0.2s ease;
+    }
+
+    .dropdown-menu a:last-child {
+        margin-bottom: 0;
+    }
+
+    .dropdown-menu a:hover {
+        background: var(--white);
+        color: var(--primary-color);
+        padding-left: 1.25rem;
+    }
+
+    .nav-menu a.btn-oracao {
+        margin-top: 0.5rem;
+        text-align: center;
+        background-color: var(--secondary-color);
+        color: #0d2921 !important;
     }
     
     .hero-title {

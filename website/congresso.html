@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Congresso Mensageiros de Cristo - Um evento transformador que acontece todo ano no período de carnaval em Valparaíso de Goiás">
+    <title>Congresso Mensageiros de Cristo - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .video-hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-hero iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 56.25vw;
+            min-height: 100vh;
+            min-width: 177.77vh;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .video-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(13,41,33,0.6) 0%, rgba(13,41,33,0.8) 70%, rgba(13,41,33,0.95) 100%);
+            z-index: 1;
+        }
+        .video-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            max-width: 900px;
+        }
+        .congress-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #c9a227, #d4a84b);
+            color: #0d2921;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.4); }
+            50% { box-shadow: 0 0 20px 10px rgba(201, 162, 39, 0); }
+        }
+        .congress-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 4px 20px rgba(0,0,0,0.5);
+            line-height: 1.1;
+        }
+        .congress-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: #c9a227;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+        .impact-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .impact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .impact-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #1a3a2f, #0d2921);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .impact-icon i {
+            font-size: 2rem;
+            color: #c9a227;
+        }
+        .playlist-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .playlist-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .playlist-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #1a3a2f, #0d2921);
+            color: white;
+        }
+        .playlist-year {
+            display: inline-block;
+            background: #c9a227;
+            color: #0d2921;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .playlist-theme {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .gallery-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #c9a227, #d4a84b);
+            color: #0d2921;
+            padding: 1.25rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(201,162,39,0.4);
+        }
+        .gallery-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(201,162,39,0.5);
+        }
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #c9a227, #1a3a2f);
+            border-radius: 2px;
+        }
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            max-width: 350px;
+            margin: 0 2rem;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: #c9a227;
+            border-radius: 50%;
+            border: 4px solid #1a3a2f;
+        }
+        @media (max-width: 768px) {
+            .timeline::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(even) {
+                padding-left: 60px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+            .timeline-dot { left: 20px; }
+            .timeline-content { margin: 0; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">ADMC Kids</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                                <a href="grupo-ritmos.html">Grupo Ritmos</a>
+                                <a href="assistencia-social.html">Assistência Social</a>
+                                <a href="missoes.html">Missões</a>
+                                <a href="noe.html">NOE - Culto no Lar</a>
+                                <a href="ebd.html">EBD</a>
+                                <a href="escola-teologia.html">Escola de Teologia</a>
+                            </div>
+                        </li>
+                        <li><a href="filiais.html">Filiais</a></li>
+                        <li><a href="congresso.html" class="active">Congresso</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Video Hero Section -->
+    <section class="video-hero">
+        <iframe 
+            id="heroVideo"
+            src="https://www.youtube.com/embed/g2pESULrMqI?autoplay=1&mute=1&loop=1&playlist=g2pESULrMqI&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+        <div class="video-hero-overlay"></div>
+        <div class="video-hero-content">
+            <div class="congress-badge">
+                <i class="fas fa-fire"></i> Todo Ano no Carnaval
+            </div>
+            <h1 class="congress-title">Congresso<br>Mensageiros de Cristo</h1>
+            <p class="congress-subtitle">
+                Um encontro transformador que impacta vidas, famílias e toda a cidade de Valparaíso de Goiás
+            </p>
+            <a href="#sobre-congresso" class="btn" style="background: linear-gradient(135deg, #c9a227, #d4a84b); color: #0d2921; font-weight: 700; padding: 1rem 2.5rem; font-size: 1.1rem;">
+                <i class="fas fa-play-circle"></i> Conheça o Congresso
+            </a>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('sobre-congresso').scrollIntoView({behavior: 'smooth'})">
+            <i class="fas fa-chevron-down fa-2x"></i>
+        </div>
+    </section>
+
+    <!-- Sobre o Congresso -->
+    <section id="sobre-congresso" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: #1a3a2f;">
+                    <i class="fas fa-cross" style="color: #c9a227;"></i>
+                    O Maior Evento da ADMC
+                </h2>
+                <p style="max-width: 700px; margin: 0 auto; color: #5a5a6e; font-size: 1.1rem;">
+                    Todos os anos, enquanto o mundo celebra o carnaval, nós celebramos a Cristo! 
+                    O Congresso Mensageiros de Cristo é um momento de renovação espiritual, 
+                    salvação de almas e transformação de vidas.
+                </p>
+            </div>
+
+            <!-- Cards de Impacto -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 style="color: #1a3a2f; margin-bottom: 0.5rem;">Evangelismo Massificado</h3>
+                    <p style="color: #5a5a6e;">
+                        Equipes saem às ruas de Valparaíso levando a mensagem de esperança e salvação para toda a cidade
+                    </p>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 style="color: #1a3a2f; margin-bottom: 0.5rem;">Salvação de Almas</h3>
+                    <p style="color: #5a5a6e;">
+                        Centenas de vidas são alcançadas pelo amor de Cristo, aceitando Jesus como Salvador
+                    </p>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 style="color: #1a3a2f; margin-bottom: 0.5rem;">Renovação Espiritual</h3>
+                    <p style="color: #5a5a6e;">
+                        Pessoas se renovam, se arrependem e são transformadas durante esses dias marcantes
+                    </p>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3 style="color: #1a3a2f; margin-bottom: 0.5rem;">Impacto na Cidade</h3>
+                    <p style="color: #5a5a6e;">
+                        Um evento que abençoa e transforma toda a comunidade de Valparaíso de Goiás
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chamada do Congresso -->
+    <section class="section" style="background: linear-gradient(135deg, #0d2921, #1a3a2f); color: white;">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;">
+                    <i class="fas fa-video" style="color: #c9a227;"></i>
+                    Chamada Oficial
+                </h2>
+                <p style="color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto;">
+                    Assista ao vídeo de chamada e sinta a unção deste evento transformador
+                </p>
+            </div>
+            <div style="max-width: 800px; margin: 2rem auto 0;">
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.4);">
+                    <iframe 
+                        src="https://www.youtube.com/embed/g2pESULrMqI" 
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Edições Anteriores -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: #1a3a2f;">
+                    <i class="fas fa-history" style="color: #c9a227;"></i>
+                    Edições Anteriores
+                </h2>
+                <p style="color: #5a5a6e; max-width: 600px; margin: 0 auto;">
+                    Reviva os momentos marcantes dos congressos anteriores
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <!-- Congresso 2025 -->
+                <div class="playlist-card">
+                    <div class="playlist-header">
+                        <span class="playlist-year">2025</span>
+                        <h3 class="playlist-theme">"Sou Filho"</h3>
+                        <p style="opacity: 0.9; font-size: 0.95rem; margin-top: 0.5rem;">
+                            Redescubrindo nossa identidade como filhos de Deus
+                        </p>
+                    </div>
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                        <iframe 
+                            src="https://www.youtube.com/embed/videoseries?list=PLtOIFPhcpKu0HVgVHhc7eMbkimmy_rDuu" 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div style="padding: 1rem; text-align: center;">
+                        <a href="https://www.youtube.com/watch?v=vAyInJ9kpnQ&list=PLtOIFPhcpKu0HVgVHhc7eMbkimmy_rDuu" 
+                           target="_blank" 
+                           style="color: #1a3a2f; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <i class="fab fa-youtube" style="color: #ff0000;"></i> Ver playlist completa
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Congresso 2024 -->
+                <div class="playlist-card">
+                    <div class="playlist-header">
+                        <span class="playlist-year">2024</span>
+                        <h3 class="playlist-theme">"Santidade Gera Intimidade"</h3>
+                        <p style="opacity: 0.9; font-size: 0.95rem; margin-top: 0.5rem;">
+                            Buscando uma vida de santidade e comunhão com Deus
+                        </p>
+                    </div>
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                        <iframe 
+                            src="https://www.youtube.com/embed/videoseries?list=PLtOIFPhcpKu09kiXW66bymj-ozWlg51eH" 
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div style="padding: 1rem; text-align: center;">
+                        <a href="https://www.youtube.com/watch?v=-bnrSAeJrAo&list=PLtOIFPhcpKu09kiXW66bymj-ozWlg51eH" 
+                           target="_blank" 
+                           style="color: #1a3a2f; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <i class="fab fa-youtube" style="color: #ff0000;"></i> Ver playlist completa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Fotos -->
+    <section class="section" style="background: linear-gradient(135deg, rgba(26,58,47,0.05), rgba(201,162,39,0.08));">
+        <div class="container" style="text-align: center;">
+            <div class="section-header">
+                <h2 style="color: #1a3a2f;">
+                    <i class="fas fa-images" style="color: #c9a227;"></i>
+                    Galeria de Fotos
+                </h2>
+                <p style="color: #5a5a6e; max-width: 600px; margin: 0 auto 2rem;">
+                    Veja os registros dos momentos especiais vividos nos congressos
+                </p>
+            </div>
+            
+            <!-- Preview de imagens (placeholder visual) -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; max-width: 800px; margin: 0 auto 2rem;">
+                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #1a3a2f, #0d2921); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-users" style="font-size: 2rem; color: #c9a227;"></i>
+                </div>
+                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-praying-hands" style="font-size: 2rem; color: #0d2921;"></i>
+                </div>
+                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #0d2921, #1a3a2f); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-music" style="font-size: 2rem; color: #c9a227;"></i>
+                </div>
+                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #d4a84b, #c9a227); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-bible" style="font-size: 2rem; color: #0d2921;"></i>
+                </div>
+                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #1a3a2f, #0d2921); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-hand-holding-heart" style="font-size: 2rem; color: #c9a227;"></i>
+                </div>
+            </div>
+
+            <a href="https://drive.google.com/drive/folders/1ufxwfhreAsGhXDWAaDYNoDiVKclSgLHg?usp=drive_link" 
+               target="_blank" 
+               class="gallery-btn">
+                <i class="fab fa-google-drive"></i> Ver Todas as Fotos no Drive
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="section" style="background: linear-gradient(135deg, #0d2921 0%, #1a3a2f 50%, #0d2921 100%); color: white; text-align: center;">
+        <div class="container">
+            <div style="max-width: 700px; margin: 0 auto;">
+                <i class="fas fa-calendar-check" style="font-size: 3rem; color: #c9a227; margin-bottom: 1.5rem;"></i>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1rem;">
+                    Próximo Congresso
+                </h2>
+                <p style="font-size: 1.2rem; opacity: 0.95; margin-bottom: 0.5rem;">
+                    <strong style="color: #c9a227;">Carnaval 2026</strong>
+                </p>
+                <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem;">
+                    Venha viver dias de renovação, transformação e encontro com Deus!
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="oracao-contato.html" class="btn" style="background: linear-gradient(135deg, #c9a227, #d4a84b); color: #0d2921; font-weight: 700; padding: 1rem 2rem;">
+                        <i class="fas fa-envelope"></i> Quero Participar
+                    </a>
+                    <a href="https://wa.me/556132056711?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20Congresso%20Mensageiros%20de%20Cristo" 
+                       target="_blank"
+                       class="btn" style="background: #25d366; color: white; padding: 1rem 2rem;">
+                        <i class="fab fa-whatsapp"></i> Mais Informações
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Versículo -->
+    <section style="background: #f8f9fa; padding: 3rem 1rem; text-align: center;">
+        <div class="container">
+            <blockquote style="font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; color: #1a3a2f; max-width: 800px; margin: 0 auto; line-height: 1.6;">
+                "Vai, pois, agora, e eu serei com a tua boca e te ensinarei o que hás de falar."
+            </blockquote>
+            <p style="color: #c9a227; font-weight: 600; margin-top: 1rem;">— Êxodo 4:12</p>
+        </div>
+    </section>
+
+    <a href="https://wa.me/556132056711?text=Olá!%20Vim%20pelo%20site%20da%20ADMC%20e%20quero%20saber%20sobre%20o%20Congresso" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ADMC</h4>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                    <p>Valparaíso de Goiás - GO</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="oracao-contato.html">Oração e Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Domingo: 09:00 e 18:00</li>
+                        <li>Terça: 19:30</li>
+                        <li>Quinta: 20:00</li>
+                        <li>3º Sábado: 18:00</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@ADMCSede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+                <p>Desenvolvido com ❤️ pela Equipe de TI ADMC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

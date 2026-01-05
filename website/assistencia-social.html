@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Assistência Social - ADMC - Assembleia de Deus Mensageiros de Cristo">
+    <title>Assistência Social - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html" class="active">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">ADMC Kids</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                                <a href="grupo-ritmos.html">Grupo Ritmos</a>
+                                <a href="assistencia-social.html">Assistência Social</a>
+                                <a href="missoes.html">Missões</a>
+                                <a href="noe.html">NOE - Culto no Lar</a>
+                                <a href="ebd.html">EBD</a>
+                                <a href="escola-teologia.html">Escola de Teologia</a>
+                            </div>
+                        </li>
+                        <li><a href="filiais.html">Filiais</a></li>
+                        <li><a href="congresso.html">Congresso</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 50vh; background: linear-gradient(135deg, #059669 0%, #047857 50%, #065f46 100%);">
+        <div class="hero-overlay" style="background: linear-gradient(135deg, rgba(5,150,105,0.85) 0%, rgba(4,120,87,0.9) 50%, rgba(6,95,70,0.95) 100%);"></div>
+        <div class="hero-content" style="display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 120px; height: 120px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; backdrop-filter: blur(10px);">
+                <i class="fas fa-hands-holding-heart" style="font-size: 3.5rem; color: white;"></i>
+            </div>
+            <h1 class="hero-title animate-fade-in">Assistência Social</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Amor em ação através do cuidado ao próximo</p>
+            <p class="hero-verse animate-fade-in-delay-2">"A religião pura e sem mácula diante de nosso Deus e Pai é esta: visitar os órfãos e as viúvas nas suas aflições" - Tiago 1:27</p>
+        </div>
+    </section>
+
+    <!-- Sobre a Assistência Social -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-heart" style="color: #059669;"></i> Nosso Propósito</h2>
+                <p>Expressando o amor de Cristo através de ações concretas</p>
+            </div>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div style="background: linear-gradient(135deg, #ecfdf5, #d1fae5); padding: 2.5rem; border-radius: 16px; margin-bottom: 2rem;">
+                    <p style="font-size: 1.15rem; line-height: 1.9; color: #065f46; margin-bottom: 1.5rem;">
+                        O ministério de <strong>Assistência Social</strong> da ADMC tem como missão levar esperança e auxílio às famílias em situação de vulnerabilidade social. Acreditamos que o Evangelho deve ser pregado não apenas com palavras, mas também através de <strong>ações de amor e cuidado</strong>.
+                    </p>
+                    <p style="font-size: 1.15rem; line-height: 1.9; color: #065f46; margin: 0;">
+                        Atuamos em parceria com as congregações e a comunidade local para identificar necessidades e oferecer suporte material, emocional e espiritual a quem mais precisa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Áreas de Atuação -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-hand-holding-heart" style="color: #059669;"></i> Áreas de Atuação</h2>
+                <p>Como ajudamos nossa comunidade</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto;">
+                
+                <!-- Cestas Básicas -->
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #059669, #047857); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-box-open" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; color: #065f46; margin-bottom: 0.75rem; font-size: 1.25rem;">Cestas Básicas</h3>
+                    <p style="color: #5a5a6e; line-height: 1.7; font-size: 0.95rem;">
+                        Distribuição regular de cestas básicas para famílias carentes da nossa região e em estados como <strong>Bahia</strong> e <strong>Minas Gerais</strong>.
+                    </p>
+                </div>
+
+                <!-- Visitas -->
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #0ea5e9, #0284c7); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-home" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; color: #0369a1; margin-bottom: 0.75rem; font-size: 1.25rem;">Visitas Domiciliares</h3>
+                    <p style="color: #5a5a6e; line-height: 1.7; font-size: 0.95rem;">
+                        Visitação a enfermos, idosos e famílias em situação de necessidade, levando <strong>palavras de conforto</strong> e apoio espiritual.
+                    </p>
+                </div>
+
+                <!-- Apoio Emergencial -->
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-hands-helping" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; color: #b45309; margin-bottom: 0.75rem; font-size: 1.25rem;">Apoio Emergencial</h3>
+                    <p style="color: #5a5a6e; line-height: 1.7; font-size: 0.95rem;">
+                        Auxílio em situações emergenciais como desastres, doenças e outras <strong>necessidades urgentes</strong> da comunidade.
+                    </p>
+                </div>
+
+                <!-- Campanhas -->
+                <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #ec4899, #db2777); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-gift" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; color: #be185d; margin-bottom: 0.75rem; font-size: 1.25rem;">Campanhas Solidárias</h3>
+                    <p style="color: #5a5a6e; line-height: 1.7; font-size: 0.95rem;">
+                        Campanhas especiais de arrecadação de <strong>roupas, alimentos e materiais</strong> em datas comemorativas.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Participar -->
+    <section class="section" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white;">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="color: white;"><i class="fas fa-users"></i> Como Participar</h2>
+                <p style="color: rgba(255,255,255,0.9);">Junte-se a nós nessa missão de amor</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto;">
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 16px; text-align: center; backdrop-filter: blur(10px);">
+                    <i class="fas fa-pray" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                    <h3 style="margin-bottom: 0.75rem; font-family: 'Poppins', sans-serif;">Ore Conosco</h3>
+                    <p style="opacity: 0.9; line-height: 1.7;">Interceda pelas famílias assistidas e pelo trabalho social da igreja.</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 16px; text-align: center; backdrop-filter: blur(10px);">
+                    <i class="fas fa-donate" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                    <h3 style="margin-bottom: 0.75rem; font-family: 'Poppins', sans-serif;">Contribua</h3>
+                    <p style="opacity: 0.9; line-height: 1.7;">Doe alimentos, roupas ou contribuições financeiras para as ações sociais.</p>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 16px; text-align: center; backdrop-filter: blur(10px);">
+                    <i class="fas fa-hands" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                    <h3 style="margin-bottom: 0.75rem; font-family: 'Poppins', sans-serif;">Seja Voluntário</h3>
+                    <p style="opacity: 0.9; line-height: 1.7;">Participe ativamente das ações e campanhas organizadas pelo ministério.</p>
+                </div>
+                
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="oracao-contato.html" style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 2.5rem; background: white; color: #059669; border-radius: 50px; font-weight: 600; font-size: 1.1rem; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.2);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <i class="fas fa-envelope"></i>
+                    Entre em Contato
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/556132056711?text=Olá!%20Vim%20pelo%20site%20da%20ADMC%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Assistência%20Social" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ADMC</h3>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> QD 11 Lote 11, Valparaíso de Goiás - GO</p>
+                    <p><i class="fas fa-phone"></i> +55 (61) 3205 6711</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@admcsede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ADMC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

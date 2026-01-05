@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Filiais e Congregações - ADMC - Assembleia de Deus Mensageiros de Cristo">
+    <title>Filiais e Congregações - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .lema-section {
+            background: linear-gradient(135deg, #0d2921 0%, #1a3a2f 50%, #0d2921 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .lema-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='rgba(201,162,39,0.05)' stroke-width='0.5'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='rgba(201,162,39,0.05)' stroke-width='0.5'/%3E%3Ccircle cx='50' cy='50' r='20' fill='none' stroke='rgba(201,162,39,0.05)' stroke-width='0.5'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+            opacity: 0.5;
+        }
+        .lideranca-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        .lideranca-card:hover {
+            transform: translateY(-5px);
+        }
+        .lideranca-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1a3a2f, #0d2921);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+            color: #c9a227;
+        }
+        .congregacao-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid #c9a227;
+        }
+        .congregacao-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        .congregacao-card.sede {
+            border-left-color: #1a3a2f;
+            background: linear-gradient(135deg, #f8faf9, #eef5f2);
+        }
+        .stat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: #f3f4f6;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #5a5a6e;
+        }
+        .stat-badge i {
+            font-size: 0.75rem;
+        }
+        .globe-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Organograma Styles */
+        .organograma {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .org-level {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .org-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            min-width: 200px;
+            position: relative;
+        }
+        .org-card.org-jesus {
+            border: 3px solid #c9a227;
+            background: linear-gradient(135deg, #fffdf5, #fff9e6);
+        }
+        .org-card.org-lideranca {
+            border: 2px solid #1a3a2f;
+        }
+        .org-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c9a227, #d4a84b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            font-size: 1.75rem;
+            color: white;
+        }
+        .org-avatar.lider {
+            background: linear-gradient(135deg, #1a3a2f, #2a5a4a);
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+        }
+        .org-badge {
+            display: inline-block;
+            padding: 0.2rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        .org-badge.jesus {
+            background: linear-gradient(135deg, #c9a227, #d4a84b);
+            color: #0d2921;
+        }
+        .org-badge.lider {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        .org-card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: #1a3a2f;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+        .org-card p {
+            color: #5a5a6e;
+            font-size: 0.9rem;
+        }
+        .org-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+        .org-line-vertical {
+            width: 3px;
+            height: 30px;
+            background: linear-gradient(180deg, #c9a227, #1a3a2f);
+            border-radius: 2px;
+        }
+        .org-line-horizontal {
+            width: 200px;
+            height: 3px;
+            background: #1a3a2f;
+            border-radius: 2px;
+            position: relative;
+        }
+        .org-line-horizontal::before,
+        .org-line-horizontal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 3px;
+            height: 20px;
+            background: #1a3a2f;
+            border-radius: 2px;
+        }
+        .org-line-horizontal::before { left: 0; }
+        .org-line-horizontal::after { right: 0; }
+        .org-line-horizontal-full {
+            width: 90%;
+            max-width: 900px;
+            height: 3px;
+            background: #1a3a2f;
+            border-radius: 2px;
+        }
+        .org-level-pastores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .org-card-mini {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-left: 3px solid #1a3a2f;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .org-card-mini:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+        .org-card-mini.missao {
+            border-left-color: #059669;
+            background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+        }
+        .org-mini-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #1a3a2f, #2a5a4a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c9a227;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .org-mini-avatar.missao {
+            background: linear-gradient(135deg, #059669, #047857);
+            color: white;
+        }
+        .org-mini-info strong {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            color: #1a3a2f;
+            font-size: 0.9rem;
+        }
+        .org-mini-info span {
+            color: #5a5a6e;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 768px) {
+            .org-level-vices {
+                flex-direction: column;
+                align-items: center;
+            }
+            .org-line-horizontal {
+                width: 3px;
+                height: 30px;
+            }
+            .org-line-horizontal::before,
+            .org-line-horizontal::after {
+                display: none;
+            }
+            .org-level-pastores {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">ADMC Kids</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                                <a href="grupo-ritmos.html">Grupo Ritmos</a>
+                                <a href="assistencia-social.html">Assistência Social</a>
+                                <a href="missoes.html">Missões</a>
+                                <a href="noe.html">NOE - Culto no Lar</a>
+                                <a href="ebd.html">EBD</a>
+                                <a href="escola-teologia.html">Escola de Teologia</a>
+                            </div>
+                        </li>
+                        <li><a href="filiais.html" class="active">Filiais</a></li>
+                        <li><a href="congresso.html">Congresso</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="min-height: 50vh; background: linear-gradient(135deg, #0d2921 0%, #1a3a2f 50%, #0d2921 100%);">
+        <div class="hero-overlay" style="background: radial-gradient(ellipse at 30% 20%, rgba(201,162,39,0.1) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(26,58,47,0.3) 0%, transparent 50%);"></div>
+        <div class="hero-content" style="display: flex; flex-direction: column; align-items: center;">
+            <div style="width: 120px; height: 120px; background: rgba(201,162,39,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; backdrop-filter: blur(10px);">
+                <i class="fas fa-church globe-animation" style="font-size: 3.5rem; color: #c9a227;"></i>
+            </div>
+            <h1 class="hero-title animate-fade-in">Nossas Filiais</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Uma igreja missionária alcançando vidas</p>
+            <p class="hero-verse animate-fade-in-delay-2">"Ide por todo o mundo, pregai o evangelho a toda criatura" - Marcos 16:15</p>
+        </div>
+    </section>
+
+    <!-- Lema Missionário -->
+    <section class="section lema-section" style="color: white; padding: 4rem 0;">
+        <div class="container" style="position: relative; z-index: 1;">
+            <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+                <div style="display: inline-flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                    <i class="fas fa-globe-americas" style="font-size: 3rem; color: #c9a227;"></i>
+                </div>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1rem; color: #c9a227;">
+                    "Cada Membro, Um Missionário"
+                </h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; opacity: 0.95; margin-bottom: 2rem;">
+                    A Assembleia de Deus Mensageiros de Cristo é uma <strong style="color: #c9a227;">igreja missionária</strong> comprometida 
+                    com a Grande Comissão. Cremos que cada membro é chamado a ser um agente de transformação, 
+                    levando a mensagem do Evangelho onde quer que esteja.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.9;">
+                    Com sede em Valparaíso de Goiás e congregações espalhadas pela região, nossa missão é 
+                    <strong style="color: #c9a227;">plantar igrejas</strong>, <strong style="color: #c9a227;">formar discípulos</strong> 
+                    e <strong style="color: #c9a227;">alcançar famílias</strong> para Cristo. Atuamos também em campos missionários 
+                    nos estados da Bahia e Minas Gerais.
+                </p>
+                <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 700; color: #c9a227;">11</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Congregações</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 700; color: #c9a227;">657+</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Membros</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: 700; color: #c9a227;">3</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Estados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Liderança - Organograma -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-sitemap" style="color: #1a3a2f;"></i> Organograma</h2>
+                <p>Estrutura de liderança da nossa igreja</p>
+            </div>
+            
+            <!-- Organograma -->
+            <div class="organograma">
+                <!-- Nível 0 - Jesus Cristo - O Líder Maior -->
+                <div class="org-level">
+                    <div class="org-card org-jesus">
+                        <div class="org-avatar">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="org-badge jesus">REI DOS REIS</div>
+                        <h3>Jesus Cristo</h3>
+                        <p style="font-style: italic; color: #c9a227;">"O maior entre vós será vosso servo"</p>
+                    </div>
+                </div>
+                
+                <!-- Linha conectora -->
+                <div class="org-connector">
+                    <div class="org-line-vertical"></div>
+                </div>
+                
+                <!-- Nível 1 - Presidente e Vice-Presidentes -->
+                <div class="org-level org-level-vices">
+                    <div class="org-card org-lideranca">
+                        <div class="org-avatar lider">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="org-badge lider">PRESIDENTE</div>
+                        <h3>Pr. Boanerges Eduardo</h3>
+                        <p>e Pr(a). Sandra</p>
+                    </div>
+                    <div class="org-card org-lideranca">
+                        <div class="org-avatar lider">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="org-badge lider">1º VICE-PRESIDENTE</div>
+                        <h3>Pr. Leivyson Lima</h3>
+                        <p>e Pr(a). Acsa Michelle</p>
+                    </div>
+                    <div class="org-card org-lideranca">
+                        <div class="org-avatar lider">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="org-badge lider">2º VICE-PRESIDENTE</div>
+                        <h3>Pr(a). Helena</h3>
+                        <p>&nbsp;</p>
+                    </div>
+                </div>
+                
+                <!-- Linha conectora para pastores -->
+                <div class="org-connector">
+                    <div class="org-line-vertical"></div>
+                    <div class="org-line-horizontal-full"></div>
+                </div>
+                
+                <!-- Nível 3 - Pastores Dirigentes -->
+                <div class="org-level org-level-pastores">
+                    <div class="org-card-mini">
+                        <div class="org-mini-avatar"><i class="fas fa-church"></i></div>
+                        <div class="org-mini-info">
+                            <strong>Kadmiel</strong>
+                            <span>Pr. Elias Mendes</span>
+                        </div>
+                    </div>
+                    <div class="org-card-mini">
+                        <div class="org-mini-avatar"><i class="fas fa-church"></i></div>
+                        <div class="org-mini-info">
+                            <strong>Monte Hermon</strong>
+                            <span>Pr. Davi Nogueira</span>
+                        </div>
+                    </div>
+                    <div class="org-card-mini">
+                        <div class="org-mini-avatar"><i class="fas fa-church"></i></div>
+                        <div class="org-mini-info">
+                            <strong>Betel</strong>
+                            <span>Pr. João Renato</span>
+                        </div>
+                    </div>
+                    <div class="org-card-mini">
+                        <div class="org-mini-avatar"><i class="fas fa-church"></i></div>
+                        <div class="org-mini-info">
+                            <strong>Ágape</strong>
+                            <span>Pr. Romeu dos Santos</span>
+                        </div>
+                    </div>
+                    <div class="org-card-mini">
+                        <div class="org-mini-avatar"><i class="fas fa-church"></i></div>
+                        <div class="org-mini-info">
+                            <strong>Peniel</strong>
+                            <span>Pr. Ângelo de Borba</span>
+                        </div>
+                    </div>
+                    <div class="org-card-mini">
+                        <div class="org-mini-avatar"><i class="fas fa-church"></i></div>
+                        <div class="org-mini-info">
+                            <strong>Manaím</strong>
+                            <span>Pr. Antônio José</span>
+                        </div>
+                    </div>
+                    <div class="org-card-mini">
+                        <div class="org-mini-avatar"><i class="fas fa-church"></i></div>
+                        <div class="org-mini-info">
+                            <strong>Chácara da Benção</strong>
+                            <span>Paulo Cezar</span>
+                        </div>
+                    </div>
+                    <div class="org-card-mini missao">
+                        <div class="org-mini-avatar missao"><i class="fas fa-globe-americas"></i></div>
+                        <div class="org-mini-info">
+                            <strong>Bahia</strong>
+                            <span>Pr. José</span>
+                        </div>
+                    </div>
+                    <div class="org-card-mini missao">
+                        <div class="org-mini-avatar missao"><i class="fas fa-globe-americas"></i></div>
+                        <div class="org-mini-info">
+                            <strong>Vaso de Alabastro (MG)</strong>
+                            <span>Pr. Abdon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Legenda -->
+            <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #5a5a6e;">
+                    <div style="width: 12px; height: 12px; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 3px;"></div>
+                    Presidência
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #5a5a6e;">
+                    <div style="width: 12px; height: 12px; background: linear-gradient(135deg, #1a3a2f, #2a5a4a); border-radius: 3px;"></div>
+                    Congregações Locais
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #5a5a6e;">
+                    <div style="width: 12px; height: 12px; background: linear-gradient(135deg, #059669, #047857); border-radius: 3px;"></div>
+                    Campos Missionários
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Congregações -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-map-marker-alt" style="color: #1a3a2f;"></i> Nossas Congregações</h2>
+                <p>Conheça nossas filiais e seus representantes</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto;">
+                
+                <!-- SEDE -->
+                <div class="congregacao-card sede" style="grid-column: 1 / -1;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+                        <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #1a3a2f, #0d2921); border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-church" style="font-size: 2rem; color: #c9a227;"></i>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <div style="display: inline-block; background: linear-gradient(135deg, #1a3a2f, #0d2921); color: #c9a227; padding: 0.2rem 0.75rem; border-radius: 50px; font-size: 0.7rem; font-weight: 600; margin-bottom: 0.5rem;">
+                                SEDE
+                            </div>
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.25rem;">AD Mensageiros de Cristo - SEDE</h3>
+                            <p style="color: #5a5a6e; font-size: 0.95rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user-tie" style="color: #c9a227; margin-right: 0.5rem;"></i>
+                                Pr. Boanerges R. Eduardo
+                            </p>
+                            <p style="color: #5a5a6e; font-size: 0.9rem;">
+                                <i class="fas fa-map-pin" style="color: #1a3a2f; margin-right: 0.5rem;"></i>
+                                Valparaíso de Goiás - GO
+                            </p>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span class="stat-badge" style="background: #d1fae5; color: #065f46;">
+                                <i class="fas fa-users"></i> 266 membros
+                            </span>
+                            <span class="stat-badge">
+                                <i class="fas fa-user-plus"></i> 3 visitantes
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Valparaíso 2 -->
+                <div class="congregacao-card">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-church" style="font-size: 1.25rem; color: white;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.1rem;">ADMC - Valparaíso 2</h3>
+                            <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user" style="color: #c9a227; margin-right: 0.5rem;"></i>
+                                Pr. Leyvison Lima e Pr(a). Acsa Michelle
+                            </p>
+                            <p style="color: #888; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-map-pin" style="margin-right: 0.5rem;"></i>
+                                Parque Rio Branco
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kadmiel -->
+                <div class="congregacao-card">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-church" style="font-size: 1.25rem; color: white;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.1rem;">ADMC - Kadmiel</h3>
+                            <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user" style="color: #c9a227; margin-right: 0.5rem;"></i>
+                                Pr. Elias Mendes de Lima
+                            </p>
+                            <p style="color: #888; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-phone" style="margin-right: 0.5rem;"></i>
+                                (61) 99156-6841
+                            </p>
+                            <span class="stat-badge" style="background: #d1fae5; color: #065f46;">
+                                <i class="fas fa-users"></i> 134 membros
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monte Hermon -->
+                <div class="congregacao-card">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-church" style="font-size: 1.25rem; color: white;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.1rem;">ADMC - Monte Hermon</h3>
+                            <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user" style="color: #c9a227; margin-right: 0.5rem;"></i>
+                                Pr. Davi Nogueira Ramos
+                            </p>
+                            <p style="color: #888; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-phone" style="margin-right: 0.5rem;"></i>
+                                (61) 99258-1050
+                            </p>
+                            <span class="stat-badge" style="background: #d1fae5; color: #065f46;">
+                                <i class="fas fa-users"></i> 92 membros
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chácara da Benção -->
+                <div class="congregacao-card">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-church" style="font-size: 1.25rem; color: white;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.1rem;">ADMC - Chácara da Benção</h3>
+                            <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user" style="color: #c9a227; margin-right: 0.5rem;"></i>
+                                Paulo Cezar Pereira dos Santos
+                            </p>
+                            <span class="stat-badge" style="background: #d1fae5; color: #065f46;">
+                                <i class="fas fa-users"></i> 57 membros
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Betel -->
+                <div class="congregacao-card">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-church" style="font-size: 1.25rem; color: white;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.1rem;">ADMC - Betel</h3>
+                            <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user" style="color: #c9a227; margin-right: 0.5rem;"></i>
+                                Pr. João Renato Vieira
+                            </p>
+                            <span class="stat-badge" style="background: #d1fae5; color: #065f46;">
+                                <i class="fas fa-users"></i> 49 membros
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ágape -->
+                <div class="congregacao-card">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-church" style="font-size: 1.25rem; color: white;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.1rem;">ADMC - Ágape</h3>
+                            <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user" style="color: #c9a227; margin-right: 0.5rem;"></i>
+                                Pr. Romeu dos Santos
+                            </p>
+                            <span class="stat-badge" style="background: #d1fae5; color: #065f46;">
+                                <i class="fas fa-users"></i> 29 membros
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Peniel -->
+                <div class="congregacao-card">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-church" style="font-size: 1.25rem; color: white;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.1rem;">ADMC - Peniel</h3>
+                            <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user" style="color: #c9a227; margin-right: 0.5rem;"></i>
+                                Pr. Ângelo de Borba Brito
+                            </p>
+                            <p style="color: #888; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-phone" style="margin-right: 0.5rem;"></i>
+                                (61) 98218-5953
+                            </p>
+                            <span class="stat-badge" style="background: #d1fae5; color: #065f46;">
+                                <i class="fas fa-users"></i> 28 membros
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manaím -->
+                <div class="congregacao-card">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-church" style="font-size: 1.25rem; color: white;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.1rem;">ADMC - Manaím</h3>
+                            <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user" style="color: #c9a227; margin-right: 0.5rem;"></i>
+                                Pr. Antônio José dos Santos Lima
+                            </p>
+                            <p style="color: #888; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-phone" style="margin-right: 0.5rem;"></i>
+                                (61) 99120-0332
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vaso de Alabastro - Minas Gerais -->
+                <div class="congregacao-card" style="border-left-color: #059669;">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #059669, #047857); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-mountain-sun" style="font-size: 1.25rem; color: white;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="display: inline-block; background: #d1fae5; color: #065f46; padding: 0.15rem 0.6rem; border-radius: 50px; font-size: 0.7rem; font-weight: 600; margin-bottom: 0.5rem;">
+                                CAMPO MISSIONÁRIO - MG
+                            </div>
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.1rem;">ADMC - Vaso de Alabastro</h3>
+                            <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user" style="color: #059669; margin-right: 0.5rem;"></i>
+                                Pr. Abdon
+                            </p>
+                            <p style="color: #888; font-size: 0.85rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-phone" style="margin-right: 0.5rem;"></i>
+                                (61) 98547-5517
+                            </p>
+                            <p style="color: #888; font-size: 0.85rem;">
+                                <i class="fas fa-map-pin" style="margin-right: 0.5rem;"></i>
+                                Estado de Minas Gerais
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bahia -->
+                <div class="congregacao-card" style="border-left-color: #059669;">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #059669, #047857); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <i class="fas fa-mountain-sun" style="font-size: 1.25rem; color: white;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="display: inline-block; background: #d1fae5; color: #065f46; padding: 0.15rem 0.6rem; border-radius: 50px; font-size: 0.7rem; font-weight: 600; margin-bottom: 0.5rem;">
+                                CAMPO MISSIONÁRIO
+                            </div>
+                            <h3 style="font-family: 'Poppins', sans-serif; color: #1a3a2f; margin-bottom: 0.25rem; font-size: 1.1rem;">ADMC - Bahia</h3>
+                            <p style="color: #5a5a6e; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-user" style="color: #059669; margin-right: 0.5rem;"></i>
+                                Pr. José
+                            </p>
+                            <p style="color: #888; font-size: 0.85rem;">
+                                <i class="fas fa-map-pin" style="margin-right: 0.5rem;"></i>
+                                Estado da Bahia
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="background: linear-gradient(135deg, #1a3a2f 0%, #0d2921 100%); color: white;">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-family: 'Poppins', sans-serif; font-size: 2rem; margin-bottom: 1rem;">Visite uma de nossas congregações!</h2>
+            <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Você é bem-vindo em qualquer uma das nossas filiais. Entre em contato para saber mais sobre horários e endereços.
+            </p>
+            <a href="oracao-contato.html" style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 2.5rem; background: #c9a227; color: #0d2921; border-radius: 50px; font-weight: 600; font-size: 1.1rem; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 20px rgba(201,162,39,0.4);" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                <i class="fas fa-envelope"></i>
+                Entre em Contato
+            </a>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/556132056711?text=Olá!%20Vim%20pelo%20site%20da%20ADMC%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20filiais" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ADMC</h3>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> QD 11 Lote 11, Valparaíso de Goiás - GO</p>
+                    <p><i class="fas fa-phone"></i> +55 (61) 3205 6711</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@admcsede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ADMC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
