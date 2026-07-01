@@ -136,13 +136,13 @@ Após editar, faça o deploy:
 
 ```bash
 # Da raiz do projeto
-./scripts/deploy.sh
+./scripts/deploy.sh chatbot-admc
 ```
 
 O script:
-1. Sincroniza todos os arquivos com o S3
-2. Invalida o cache do CloudFront
-3. As alterações ficam visíveis em ~2 minutos
+1. Publica todos os arquivos da pasta `website/` no Firebase Hosting
+2. Atualiza automaticamente o conteúdo servido
+3. Exibe no terminal a URL final publicada
 
 ---
 
@@ -158,11 +158,11 @@ O script:
 │      ├── *.html ─────────────┐                                  │
 │      │                       │                                  │
 │      ├── assets/             │    deploy.sh                     │
-│      │   ├── css/style.css ──┼────────────────▶ S3 Bucket       │
+│      │   ├── css/style.css ──┼────────────────▶ Firebase Hosting │
 │      │   ├── js/*.js ────────┤                    │             │
 │      │   └── img/* ──────────┤                    │             │
 │      │                       │                    ▼             │
-│      └── images/* ───────────┘               CloudFront         │
+│      └── images/* ───────────┘               CDN global         │
 │                                                   │             │
 │                                                   ▼             │
 │                                              Usuários           │
@@ -170,7 +170,7 @@ O script:
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-Todos os arquivos do `website/` são enviados para o S3 e distribuídos globalmente via CloudFront.
+Todos os arquivos do `website/` são enviados para o Firebase Hosting e distribuídos globalmente.
 
 ---
 

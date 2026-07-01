@@ -1,208 +1,67 @@
-# 🏛️ Site ADMC - Assembleia de Deus Mensageiros de Cristo
+# Site ADMC - Deploy na GCP (Firebase Hosting)
 
-<p align="center">
-  <img src="website/assets/img/logo.png" alt="ADMC Logo" width="200"/>
-</p>
+Site oficial da ADMC com páginas estáticas (HTML/CSS/JS), publicado no Firebase Hosting com foco em custo zero.
 
-<p align="center">
-  <strong>Site oficial da ADMC - Valparaíso de Goiás</strong><br>
-  Infraestrutura 100% serverless na AWS (Free Tier)
-</p>
+## Objetivo atual
 
----
+- Ambiente AWS foi descontinuado para este projeto.
+- Deploy oficial agora é na GCP via Firebase Hosting.
+- Estratégia de custo: manter somente recursos de camada gratuita e monitorar consumo.
 
-## 📋 Sobre o Projeto
+## Estrutura principal
 
-Site moderno, responsivo e dinâmico para a Assembleia de Deus Mensageiros de Cristo em Valparaíso de Goiás. O projeto utiliza infraestrutura serverless na AWS com custos ZERO através do Free Tier.
+- `website/`: código do site.
+- `scripts/setup.sh`: valida ambiente local para Firebase.
+- `scripts/deploy.sh`: publica o site no Firebase Hosting.
+- `scripts/destroy.sh`: substitui conteúdo publicado por página de manutenção.
+- `firebase.json`: configuração de hosting.
+- `.firebaserc`: projeto Firebase padrão (atualmente `chatbot-admc`).
 
-### ✨ Funcionalidades
+## Deploy rápido
 
-| Funcionalidade | Descrição |
-|----------------|-----------|
-| 📱 **Responsivo** | Mobile, tablet e desktop |
-| 🎥 **YouTube** | Vídeos do canal integrados |
-| 📸 **Instagram** | Feed atualizado automaticamente |
-| 💬 **WhatsApp** | Contato direto |
-| ⚡ **CDN** | CloudFront para performance |
-| 🔒 **Segurança** | AWS WAF + rotação de credenciais |
-
-### 🏢 Ministérios
-
-- 🎸 Restaurados Pela Graça (Louvor)
-- 👥 SAMTEEN (Jovens)
-- 👨 União Masculina (Omega)
-- 👩 União Feminina (Alfa)
-- 👶 ADMC Kids (Crianças)
-- 🎥 Equipe de Mídia
-- 🎵 Lira de Davi (Orquestra)
-- 🕺 Grupo Ritmos
-- 📖 EBD (Escola Bíblica)
-- 🎓 Escola de Teologia
-- ✈️ Missões
-- 🤝 Assistência Social
-- 🎪 Congresso
-
----
-
-## 📁 Estrutura do Projeto
-
-```
-site-admc/
-├── 📄 README.md              # Este arquivo (visão geral)
-├── 📁 scripts/               # Scripts de automação
-│   └── README.md             # Documentação dos scripts
-├── 📁 terraform/             # Infraestrutura como código
-│   └── README.md             # Documentação do Terraform
-├── 📁 website/               # Código fonte do site
-│   ├── README.md             # Documentação do website
-│   ├── 📁 assets/            # Recursos estáticos
-│   │   └── README.md         # Documentação dos assets
-│   └── 📁 images/            # Imagens dos ministérios
-│       └── README.md         # Documentação das imagens
-└── 📁 logs/                  # Logs de rotação de credenciais
-```
-
-> 📖 Cada pasta possui seu próprio `README.md` com detalhes específicos.
-
----
-
-## 🚀 Início Rápido
-
-### Pré-requisitos
-
-- [AWS CLI](https://aws.amazon.com/cli/) instalado e configurado
-- [Terraform](https://www.terraform.io/downloads) >= 1.0
-- Linux/MacOS (ou WSL no Windows)
-
-### 1️⃣ Configuração
+1. Instalar dependências locais:
 
 ```bash
-# Clone o repositório
-git clone https://github.com/mensageirosdecristosede-afk/site-admc.git
-cd site-admc
+sudo apt install -y nodejs npm
+npm install -g firebase-tools
+```
 
-# Execute o setup inicial
+2. Login:
+
+```bash
+firebase login
+```
+
+3. Rodar setup:
+
+```bash
 ./scripts/setup.sh
 ```
 
-### 2️⃣ Configurar Credenciais
-
-Edite o arquivo `terraform/terraform.tfvars` com suas configurações:
-
-```bash
-nano terraform/terraform.tfvars
-```
-
-> ⚠️ **IMPORTANTE**: O arquivo `terraform.tfvars` contém credenciais sensíveis e é ignorado pelo Git.
-
-### 3️⃣ Deploy
+4. Deploy para o projeto padrão do `.firebaserc`:
 
 ```bash
 ./scripts/deploy.sh
 ```
 
----
-
-## 🏗️ Arquitetura AWS
-
-```
-┌─────────────────────────────────────────────────────┐
-│                   USUÁRIOS                          │
-└───────────────────┬─────────────────────────────────┘
-                    │
-                    ▼
-┌─────────────────────────────────────────────────────┐
-│              AWS CloudFront (CDN)                   │
-│  • Cache global • HTTPS • Compressão GZIP          │
-└───────────────────┬─────────────────────────────────┘
-                    │
-        ┌───────────┴───────────┐
-        │                       │
-        ▼                       ▼
-┌───────────────┐     ┌──────────────────┐
-│   AWS WAF     │     │   S3 Bucket      │
-│  • Rate Limit │────▶│  • Site estático │
-│  • Proteção   │     │  • Versionamento │
-└───────────────┘     └──────────────────┘
-```
-
-### 💰 Custos (FREE TIER)
-
-| Serviço | Limite Free Tier | Custo |
-|---------|------------------|-------|
-| S3 | 5 GB armazenamento | $0.00 |
-| CloudFront | 50 GB/mês transferência | $0.00 |
-| WAF | 10M requisições/mês | $0.00 |
-| **TOTAL** | - | **$0.00** |
-
----
-
-## 🔒 Segurança
-
-### Rotação Automática de Credenciais
-
-As credenciais AWS são rotacionadas automaticamente a cada 15 dias:
+5. Deploy para um projeto específico:
 
 ```bash
-# Executar manualmente
-./scripts/rotate-aws-keys.sh
-
-# Agendamento automático (crontab)
-# Dias 1 e 15 de cada mês às 10h
+./scripts/deploy.sh chatbot-admc
 ```
 
-### Arquivos Protegidos (.gitignore)
+## Custos zero (boas práticas)
 
-- `*.tfvars` - Credenciais do Terraform
-- `*.tfstate` - Estado da infraestrutura
-- `logs/` - Logs de rotação
+- Use apenas Firebase Hosting estático.
+- Não habilite serviços pagos (Cloud Run, Cloud SQL, Load Balancer, etc.) para este site.
+- Configure alerta de orçamento no Billing da GCP com limite baixo (ex: R$ 5).
+- Monitore uso de banda/storage do Hosting mensalmente.
 
----
+## Observações sobre legado AWS
 
-## 📝 Scripts Disponíveis
+- A pasta `terraform/` e scripts antigos de AWS foram mantidos apenas como histórico.
+- Não são necessários para o deploy atual em GCP.
 
-| Script | Descrição |
-|--------|-----------|
-| `./scripts/setup.sh` | Configura o ambiente inicial |
-| `./scripts/deploy.sh` | Faz deploy do site na AWS |
-| `./scripts/destroy.sh` | Remove toda a infraestrutura |
-| `./scripts/rotate-aws-keys.sh` | Rotaciona credenciais AWS |
+## Contato
 
-Veja mais detalhes em [scripts/README.md](scripts/README.md).
-
----
-
-## 🔄 Fluxo de Trabalho
-
-```
-┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
-│  1. Editar   │───▶│  2. Testar   │───▶│  3. Deploy   │───▶│  4. Acessar  │
-│   website/   │    │  Navegador   │    │  deploy.sh   │    │  CloudFront  │
-└──────────────┘    └──────────────┘    └──────────────┘    └──────────────┘
-```
-
-1. **Editar conteúdo**: Modifique os arquivos em `website/`
-2. **Testar localmente**: Abra os arquivos HTML no navegador
-3. **Deploy**: Execute `./scripts/deploy.sh`
-4. **Acessar**: O site estará disponível na URL do CloudFront
-
----
-
-## 📞 Contato
-
-**Assembleia de Deus Mensageiros de Cristo**
-- 📍 Valparaíso de Goiás - GO
-- 📞 (61) 3205-6711
-- 🌐 [admcvg.org](https://admcvg.org)
-
----
-
-## 📄 Licença
-
-Este projeto é de uso exclusivo da ADMC - Assembleia de Deus Mensageiros de Cristo.
-
----
-
-<p align="center">
-  <strong>🙏 "Ide por todo o mundo e pregai o evangelho a toda criatura." - Marcos 16:15</strong>
-</p>
+Assembleia de Deus Mensageiros de Cristo - Valparaíso de Goiás
