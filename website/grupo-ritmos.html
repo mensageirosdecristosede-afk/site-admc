@@ -9,6 +9,25 @@
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .instrumentos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        @media (max-width: 768px) {
+            .instrumentos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .instrumentos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="header">
@@ -40,12 +59,15 @@
                                 <a href="noe.html">NOE - Culto no Lar</a>
                                 <a href="ebd.html">EBD</a>
                                 <a href="escola-teologia.html">Escola de Teologia</a>
+                                <a href="ministerio-familia.html">Ministério de Família</a>
                             </div>
                         </li>
                         <li><a href="filiais.html">Filiais</a></li>
                         <li><a href="congresso.html">Congresso</a></li>
                         <li><a href="midia.html">Mídia</a></li>
                         <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="devocional.html">Devocional</a></li>
                         <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
                     </ul>
                 </div>
@@ -91,37 +113,76 @@
         <div class="container">
             <div class="section-header">
                 <h2><i class="fas fa-music" style="color: #14538e;"></i> Nossos Instrumentos</h2>
-                <p>A bateria celestial</p>
+                <p>Sons que glorificam a Deus</p>
             </div>
             
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
+            <div class="instrumentos-grid">
                 
+                <!-- Percussão -->
                 <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
                     <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #14538e, #153f41); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                         <i class="fas fa-drum" style="font-size: 1.5rem; color: white;"></i>
                     </div>
-                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #14538e;">Bateria</h3>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #14538e;">Tantan</h3>
                 </div>
 
                 <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
                     <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #e29d2d, #d4a84b); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                        <i class="fas fa-circle" style="font-size: 1.5rem; color: white;"></i>
+                        <i class="fas fa-hand-paper" style="font-size: 1.5rem; color: white;"></i>
                     </div>
-                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #e29d2d;">Pandeiro</h3>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #e29d2d;">Repique de Mão</h3>
                 </div>
 
                 <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
                     <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #059669, #047857); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                        <i class="fas fa-hand-paper" style="font-size: 1.5rem; color: white;"></i>
+                        <i class="fas fa-drum" style="font-size: 1.5rem; color: white;"></i>
                     </div>
-                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #059669;">Congas</h3>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #059669;">Rebolo</h3>
                 </div>
 
                 <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
                     <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #dc2626, #b91c1c); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                        <i class="fas fa-ellipsis-h" style="font-size: 1.5rem; color: white;"></i>
+                        <i class="fas fa-drum" style="font-size: 1.5rem; color: white;"></i>
                     </div>
-                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #dc2626;">Tamborim</h3>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #dc2626;">Surdo</h3>
+                </div>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #7c3aed, #6d28d9); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-circle" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #7c3aed;">Pandeiro</h3>
+                </div>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #ec4899, #db2777); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-moon" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #ec4899;">Pandeirola</h3>
+                    <p style="font-size: 0.8rem; color: #888; margin-top: 0.25rem;">(Meia-lua)</p>
+                </div>
+
+                <!-- Sopro -->
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-wind" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #f59e0b;">Sax</h3>
+                </div>
+
+                <!-- Cordas -->
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #0ea5e9, #0284c7); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-guitar" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #0ea5e9;">Violão</h3>
+                </div>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center;">
+                    <div style="width: 60px; height: 60px; margin: 0 auto 1rem; background: linear-gradient(135deg, #84cc16, #65a30d); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-guitar" style="font-size: 1.5rem; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: #84cc16;">Baixo</h3>
                 </div>
                 
             </div>
@@ -216,12 +277,13 @@
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2025 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+                <p>&copy; 2026 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
                 <p>Desenvolvido com ❤️ pela Equipe de TI ADMC</p>
             </div>
         </div>
     </footer>
 
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/sara-assistant.js"></script>
 </body>
 </html>

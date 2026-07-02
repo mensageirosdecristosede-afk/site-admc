@@ -1,12 +1,16 @@
 # ========================================
 # INFRAESTRUTURA AWS - SITE ADMC
 # ========================================
-# Recursos: S3, CloudFront, WAF (Free Tier)
+# Recursos: S3, CloudFront, ACM (SSL), WAF (Free Tier)
 # ========================================
 
 locals {
-  bucket_name = var.domain_name != "" ? var.domain_name : "${var.project_name}-${var.environment}-${random_id.bucket_suffix.hex}"
+  # Mantém o nome do bucket original para não recriar
+  bucket_name  = "${var.project_name}-${var.environment}-${random_id.bucket_suffix.hex}"
   s3_origin_id = "S3-${local.bucket_name}"
+  
+  # Lista de domínios para o certificado SSL
+  domain_names = var.domain_name != "" ? [var.domain_name, "www.${var.domain_name}"] : []
 }
 
 # Gerador de ID aleatório para nome único do bucket
@@ -80,6 +84,32 @@ resource "aws_s3_bucket_versioning" "website" {
   versioning_configuration {
     status = "Enabled"
   }
+}
+
+# ========================================
+# ACM - CERTIFICADO SSL (GRATUITO)
+# ========================================
+# O certificado ACM é gratuito quando usado com CloudFront
+# A validação será feita via DNS no GoDaddy
+# Certificado Wildcard: cobre *.mensageirosdecristo.com
+
+resource "aws_acm_certificate" "website" {
+  count = var.domain_name != "" ? 1 : 0
+
+  domain_name               = var.domain_name
+  subject_alternative_names = ["*.${var.domain_name}"]
+  validation_method         = "DNS"
+
+  lifecycle {
+    create_before_destroy = true
+  }
+
+  tags = merge(
+    {
+      Name = "ADMC SSL Certificate Wildcard"
+    },
+    var.additional_tags
+  )
 }
 
 # ========================================
@@ -184,9 +214,9 @@ resource "aws_cloudfront_distribution" "website" {
 
   viewer_certificate {
     cloudfront_default_certificate = var.domain_name == ""
-    # Quando configurar domínio, adicione o ACM certificate_arn aqui
-    ssl_support_method  = var.domain_name != "" ? "sni-only" : null
-    minimum_protocol_version = "TLSv1.2_2021"
+    acm_certificate_arn            = var.domain_name != "" ? aws_acm_certificate.website[0].arn : null
+    ssl_support_method             = var.domain_name != "" ? "sni-only" : null
+    minimum_protocol_version       = "TLSv1.2_2021"
   }
 
   custom_error_response {

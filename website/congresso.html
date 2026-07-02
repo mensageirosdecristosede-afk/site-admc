@@ -256,12 +256,15 @@
                                 <a href="noe.html">NOE - Culto no Lar</a>
                                 <a href="ebd.html">EBD</a>
                                 <a href="escola-teologia.html">Escola de Teologia</a>
+                                <a href="ministerio-familia.html">Ministério de Família</a>
                             </div>
                         </li>
                         <li><a href="filiais.html">Filiais</a></li>
                         <li><a href="congresso.html" class="active">Congresso</a></li>
                         <li><a href="midia.html">Mídia</a></li>
                         <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="devocional.html">Devocional</a></li>
                         <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
                     </ul>
                 </div>
@@ -366,15 +369,35 @@
                 </p>
             </div>
             <div style="max-width: 800px; margin: 2rem auto 0;">
-                <div style="position: relative; padding-bottom: 56.25%; height: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.4);">
+                <div id="video-container" style="position: relative; padding-bottom: 56.25%; height: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.4);">
                     <iframe 
-                        src="https://www.youtube.com/embed/g2pESULrMqI" 
+                        id="video-chamada"
+                        src="https://www.youtube.com/embed/Vjm5Nejon6M?autoplay=1&mute=1&enablejsapi=1" 
                         style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
                         frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
                     </iframe>
+                    <!-- Botão para ativar som -->
+                    <button id="unmute-btn" onclick="ativarSom()" style="position: absolute; bottom: 20px; right: 20px; background: linear-gradient(135deg, #c9a227, #d4a84b); color: #0d2921; border: none; padding: 12px 20px; border-radius: 50px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 10; animation: pulse 2s infinite;">
+                        <i class="fas fa-volume-up"></i> Ativar Som
+                    </button>
                 </div>
+                <style>
+                    @keyframes pulse {
+                        0%, 100% { transform: scale(1); }
+                        50% { transform: scale(1.05); }
+                    }
+                </style>
+                <script>
+                    function ativarSom() {
+                        const iframe = document.getElementById('video-chamada');
+                        const btn = document.getElementById('unmute-btn');
+                        // Recarrega o vídeo sem mute
+                        iframe.src = 'https://www.youtube.com/embed/Vjm5Nejon6M?autoplay=1&mute=0&enablejsapi=1';
+                        btn.style.display = 'none';
+                    }
+                </script>
             </div>
         </div>
     </section>
@@ -463,26 +486,71 @@
                 </p>
             </div>
             
-            <!-- Preview de imagens (placeholder visual) -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; max-width: 800px; margin: 0 auto 2rem;">
-                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #1a3a2f, #0d2921); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
-                    <i class="fas fa-users" style="font-size: 2rem; color: #c9a227;"></i>
+            <!-- Carrossel de Fotos -->
+            <div style="position: relative; max-width: 900px; margin: 0 auto 2rem; overflow: hidden; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
+                <div id="carousel-track" style="display: flex; transition: transform 0.5s ease;">
+                    <div style="min-width: 100%; aspect-ratio: 16/9;">
+                        <img src="https://lh3.googleusercontent.com/d/1-JF6aeQ8loL1fLs06SviVOf_qtV0P84y=w1200" alt="Congresso ADMC" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="min-width: 100%; aspect-ratio: 16/9;">
+                        <img src="https://lh3.googleusercontent.com/d/11A-JvMMWaCzoJOhHNyoXvExJluQ0o4OI=w1200" alt="Congresso ADMC" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="min-width: 100%; aspect-ratio: 16/9;">
+                        <img src="https://lh3.googleusercontent.com/d/11Bku9HhVrpi2aMRSiovI9YkixNnWYNZe=w1200" alt="Congresso ADMC" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="min-width: 100%; aspect-ratio: 16/9;">
+                        <img src="https://lh3.googleusercontent.com/d/122YM0NFJt1B3UhJipP3F0DXcBxs6ATQy=w1200" alt="Congresso ADMC" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="min-width: 100%; aspect-ratio: 16/9;">
+                        <img src="https://lh3.googleusercontent.com/d/138yfrlKNcvskhi9_7qlYBLsVwBvWKc0_=w1200" alt="Congresso ADMC" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
                 </div>
-                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
-                    <i class="fas fa-praying-hands" style="font-size: 2rem; color: #0d2921;"></i>
-                </div>
-                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #0d2921, #1a3a2f); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
-                    <i class="fas fa-music" style="font-size: 2rem; color: #c9a227;"></i>
-                </div>
-                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #d4a84b, #c9a227); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
-                    <i class="fas fa-bible" style="font-size: 2rem; color: #0d2921;"></i>
-                </div>
-                <div style="aspect-ratio: 1; background: linear-gradient(135deg, #1a3a2f, #0d2921); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
-                    <i class="fas fa-hand-holding-heart" style="font-size: 2rem; color: #c9a227;"></i>
+                <!-- Botões de navegação -->
+                <button onclick="moveCarousel(-1)" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; transition: background 0.3s;">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="moveCarousel(1)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; transition: background 0.3s;">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <!-- Indicadores -->
+                <div style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px;">
+                    <span class="carousel-dot active" onclick="goToSlide(0)" style="width: 12px; height: 12px; background: #c9a227; border-radius: 50%; cursor: pointer; transition: background 0.3s;"></span>
+                    <span class="carousel-dot" onclick="goToSlide(1)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: background 0.3s;"></span>
+                    <span class="carousel-dot" onclick="goToSlide(2)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: background 0.3s;"></span>
+                    <span class="carousel-dot" onclick="goToSlide(3)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: background 0.3s;"></span>
+                    <span class="carousel-dot" onclick="goToSlide(4)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: background 0.3s;"></span>
                 </div>
             </div>
+            <script>
+                let currentSlide = 0;
+                const totalSlides = 5;
+                
+                function moveCarousel(direction) {
+                    currentSlide += direction;
+                    if (currentSlide < 0) currentSlide = totalSlides - 1;
+                    if (currentSlide >= totalSlides) currentSlide = 0;
+                    updateCarousel();
+                }
+                
+                function goToSlide(index) {
+                    currentSlide = index;
+                    updateCarousel();
+                }
+                
+                function updateCarousel() {
+                    const track = document.getElementById('carousel-track');
+                    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                    
+                    document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                        dot.style.background = index === currentSlide ? '#c9a227' : 'rgba(255,255,255,0.5)';
+                    });
+                }
+                
+                // Auto-play
+                setInterval(() => moveCarousel(1), 5000);
+            </script>
 
-            <a href="https://drive.google.com/drive/folders/1ufxwfhreAsGhXDWAaDYNoDiVKclSgLHg?usp=drive_link" 
+            <a href="https://drive.google.com/drive/folders/1WtOqSQfFgClfbQWestieXwIBem4isy5c" 
                target="_blank" 
                class="gallery-btn">
                 <i class="fab fa-google-drive"></i> Ver Todas as Fotos no Drive
@@ -508,7 +576,8 @@
                     <a href="oracao-contato.html" class="btn" style="background: linear-gradient(135deg, #c9a227, #d4a84b); color: #0d2921; font-weight: 700; padding: 1rem 2rem;">
                         <i class="fas fa-envelope"></i> Quero Participar
                     </a>
-                    <a href="https://wa.me/556132056711?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20Congresso%20Mensageiros%20de%20Cristo" 
+                    <!-- Sara cuida do WhatsApp agora -->
+    <!-- <a href="https://wa.me/5511911811106?text=Olá%20SARA!%20Quero%20saber%20mais%20sobre%20o%20Congresso%20Mensageiros%20de%20Cristo" 
                        target="_blank"
                        class="btn" style="background: #25d366; color: white; padding: 1rem 2rem;">
                         <i class="fab fa-whatsapp"></i> Mais Informações
@@ -528,7 +597,8 @@
         </div>
     </section>
 
-    <a href="https://wa.me/556132056711?text=Olá!%20Vim%20pelo%20site%20da%20ADMC%20e%20quero%20saber%20sobre%20o%20Congresso" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+    <!-- Sara cuida do WhatsApp agora -->
+    <!-- <a href="https://wa.me/5511911811106?text=Olá!%20Vim%20pelo%20site%20da%20ADMC%20e%20quero%20saber%20sobre%20o%20Congresso" class="whatsapp-float" style="display:none;" target="_blank" title="Fale com SARA no WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -575,5 +645,6 @@
     </footer>
 
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/sara-assistant.js"></script>
 </body>
 </html>

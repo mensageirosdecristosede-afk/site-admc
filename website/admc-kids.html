@@ -109,6 +109,84 @@
             font-size: 0.9rem;
             font-weight: 600;
         }
+        
+        /* Carrossel Kids */
+        .kids-carousel-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 8px 40px rgba(255,107,107,0.2);
+        }
+        .kids-carousel {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .kids-carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+        .kids-carousel-slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        .kids-carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+        }
+        .kids-carousel-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 25px rgba(255,107,107,0.5);
+        }
+        .kids-carousel-btn.prev { left: 15px; }
+        .kids-carousel-btn.next { right: 15px; }
+        .kids-carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        .kids-carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+        .kids-carousel-dot.active {
+            background: #ff6b6b;
+            transform: scale(1.2);
+        }
+        @media (max-width: 768px) {
+            .kids-carousel-slide img {
+                height: 300px;
+            }
+            .kids-carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -141,12 +219,15 @@
                                 <a href="noe.html">NOE - Culto no Lar</a>
                                 <a href="ebd.html">EBD</a>
                                 <a href="escola-teologia.html">Escola de Teologia</a>
+                                <a href="ministerio-familia.html">Ministério de Família</a>
                             </div>
                         </li>
                         <li><a href="filiais.html">Filiais</a></li>
                         <li><a href="congresso.html">Congresso</a></li>
                         <li><a href="midia.html">Mídia</a></li>
                         <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="devocional.html">Devocional</a></li>
                         <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
                     </ul>
                 </div>
@@ -172,7 +253,7 @@
                 Onde as crianças aprendem sobre Jesus com alegria!
             </p>
             <div class="animate-fade-in-delay-2" style="margin-top: 1.5rem;">
-                <span class="age-badge">🎂 2 a 10 anos</span>
+                <span class="age-badge">🎂 2 a 11 anos</span>
             </div>
             <p class="hero-verse animate-fade-in-delay-2" style="margin-top: 1.5rem; font-style: italic;">
                 "Deixai vir a mim os pequeninos" - Mateus 19:14
@@ -277,14 +358,14 @@
                     </div>
                 </div>
                 
-                <!-- Classe 8-10 anos -->
+                <!-- Classe 8-11 anos -->
                 <div class="kids-card" style="border-color: #48dbfb;">
                     <div class="kids-icon" style="background: linear-gradient(135deg, #48dbfb, #72e3fc);">
                         👧
                     </div>
                     <h3 class="fun-font" style="font-size: 1.6rem; color: #0ea5e9; margin-bottom: 0.5rem;">Classe Infantil III</h3>
                     <div style="background: #48dbfb; color: white; display: inline-block; padding: 0.5rem 1.5rem; border-radius: 50px; font-weight: bold; margin-bottom: 1rem;">
-                        8 a 10 anos
+                        8 a 11 anos
                     </div>
                     <p style="color: #666; line-height: 1.7;">
                         Aprofundamento bíblico, dinâmicas em grupo e preparação para a adolescência cristã!
@@ -308,7 +389,7 @@
                 <p style="font-size: 1.1rem; color: #666;">Aprendendo brincando!</p>
             </div>
             
-            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 0 auto;">
                 
                 <div style="background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
                     <div style="font-size: 3rem; margin-bottom: 0.5rem;">📖</div>
@@ -317,29 +398,94 @@
                 </div>
                 
                 <div style="background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎵</div>
-                    <h3 class="fun-font" style="color: #feca57; margin-bottom: 0.5rem;">Louvor Infantil</h3>
-                    <p style="color: #888; font-size: 0.9rem;">Músicas sobre Jesus!</p>
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🩰</div>
+                    <h3 class="fun-font" style="color: #f472b6; margin-bottom: 0.5rem;">SamKids Dance</h3>
+                    <p style="color: #888; font-size: 0.9rem;">Balé das crianças!</p>
                 </div>
                 
                 <div style="background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎨</div>
-                    <h3 class="fun-font" style="color: #48dbfb; margin-bottom: 0.5rem;">Arte e Pintura</h3>
-                    <p style="color: #888; font-size: 0.9rem;">Criatividade em ação!</p>
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎭</div>
+                    <h3 class="fun-font" style="color: #feca57; margin-bottom: 0.5rem;">Kids Teatro</h3>
+                    <p style="color: #888; font-size: 0.9rem;">Encenações bíblicas!</p>
                 </div>
                 
                 <div style="background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎮</div>
-                    <h3 class="fun-font" style="color: #ff9ff3; margin-bottom: 0.5rem;">Brincadeiras</h3>
-                    <p style="color: #888; font-size: 0.9rem;">Diversão educativa!</p>
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎤</div>
+                    <h3 class="fun-font" style="color: #48dbfb; margin-bottom: 0.5rem;">Kids Louvor</h3>
+                    <p style="color: #888; font-size: 0.9rem;">Louvando a Deus!</p>
                 </div>
                 
                 <div style="background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">✏️</div>
-                    <h3 class="fun-font" style="color: #54a0ff; margin-bottom: 0.5rem;">Atividades</h3>
-                    <p style="color: #888; font-size: 0.9rem;">Trabalhos manuais!</p>
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎶</div>
+                    <h3 class="fun-font" style="color: #54a0ff; margin-bottom: 0.5rem;">Coral Kids</h3>
+                    <p style="color: #888; font-size: 0.9rem;">Vozes que glorificam!</p>
                 </div>
                 
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria de Fotos -->
+    <section class="section" style="background: linear-gradient(180deg, #fce7f3 0%, #fff5f5 50%, #fef3c7 100%);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="fun-font" style="color: #ff6b6b; font-size: 2.5rem;">
+                    📸 Nossos Momentos 📸
+                </h2>
+                <p style="font-size: 1.1rem; color: #666;">Alegria e aprendizado com nossos pequenos!</p>
+            </div>
+            
+            <div class="kids-carousel-container">
+                <div class="kids-carousel" id="kidsCarousel">
+                    <div class="kids-carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/d/1-fpHyvGw1n5oF5iSf6KoRPpVJnlYVVI0=w1200" alt="ADMC Kids - Momento 1">
+                    </div>
+                    <div class="kids-carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/d/1FV57hzAxTNPPL2jz54asDBbpGsdpkCl0=w1200" alt="ADMC Kids - Momento 2">
+                    </div>
+                    <div class="kids-carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/d/1Ks59sjwulahcZWRDKuyy3tHdQc7E-faW=w1200" alt="ADMC Kids - Momento 3">
+                    </div>
+                    <div class="kids-carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/d/1v9dQvrXUsRUwPwwVVw2lAktqqlPE8I_s=w1200" alt="ADMC Kids - Momento 4">
+                    </div>
+                    <div class="kids-carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/d/1SARbbCM5Q3QPwVen1SC3uL-efwd7BpEU=w1200" alt="ADMC Kids - Momento 5">
+                    </div>
+                    <div class="kids-carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/d/1FOedQqXZHZIm1kNzKxnLrmX8aAZYTs75=w1200" alt="ADMC Kids - Momento 6">
+                    </div>
+                    <div class="kids-carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/d/1klclyuXHBrma3E1WWPvvveD7ToAjuOio=w1200" alt="ADMC Kids - Momento 7">
+                    </div>
+                    <div class="kids-carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/d/1oHPortnAT9g2HHXM6sjgt701PZf7Fdem=w1200" alt="ADMC Kids - Momento 8">
+                    </div>
+                    <div class="kids-carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/d/1QNZuLkqLWKtFWFnSARr99HDD79L9I68o=w1200" alt="ADMC Kids - Momento 9">
+                    </div>
+                    <div class="kids-carousel-slide">
+                        <img src="https://lh3.googleusercontent.com/d/19GbbqUAR2tQaPftM5ILGenUl3MdAkAjU=w1200" alt="ADMC Kids - Momento 10">
+                    </div>
+                </div>
+                <button class="kids-carousel-btn prev" onclick="moveKidsCarousel(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="kids-carousel-btn next" onclick="moveKidsCarousel(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="kids-carousel-dots" id="kidsCarouselDots"></div>
+            </div>
+            
+            <!-- Botão Ver Mais Fotos -->
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="https://drive.google.com/drive/folders/1O3P3MPFAGJS-jzTeRtrnY0SHRqIvi4LZ" 
+                   target="_blank" 
+                   style="display: inline-flex; align-items: center; gap: 0.75rem; background: linear-gradient(135deg, #ff6b6b, #feca57); color: white; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255,107,107,0.3);"
+                   onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 6px 25px rgba(255,107,107,0.4)';"
+                   onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(255,107,107,0.3)';">
+                    <i class="fas fa-images"></i> Ver Mais Fotos
+                </a>
             </div>
         </div>
     </section>
@@ -366,7 +512,8 @@
         </div>
     </section>
 
-    <a href="https://wa.me/556132056711?text=Olá!%20Vim%20pelo%20site%20da%20ADMC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Departamento%20Infantil" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+    <!-- Sara cuida do WhatsApp agora -->
+    <!-- <a href="https://wa.me/5511911811106?text=Olá%20SARA!%20Vim%20pelo%20site%20da%20ADMC%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Departamento%20Infantil" class="whatsapp-float" style="display:none;" target="_blank" title="Fale com SARA no WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -406,11 +553,50 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+                <p>&copy; 2026 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
 
     <script src="assets/js/main.js"></script>
+    <script>
+        // Carrossel Kids
+        let kidsCurrentSlide = 0;
+        const kidsCarousel = document.getElementById('kidsCarousel');
+        const kidsTotalSlides = 10;
+        const kidsDotsContainer = document.getElementById('kidsCarouselDots');
+        
+        // Criar dots
+        for (let i = 0; i < kidsTotalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'kids-carousel-dot' + (i === 0 ? ' active' : '');
+            dot.onclick = () => goToKidsSlide(i);
+            kidsDotsContainer.appendChild(dot);
+        }
+        
+        function updateKidsDots() {
+            document.querySelectorAll('.kids-carousel-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === kidsCurrentSlide);
+            });
+        }
+        
+        function moveKidsCarousel(direction) {
+            kidsCurrentSlide += direction;
+            if (kidsCurrentSlide >= kidsTotalSlides) kidsCurrentSlide = 0;
+            if (kidsCurrentSlide < 0) kidsCurrentSlide = kidsTotalSlides - 1;
+            kidsCarousel.style.transform = `translateX(-${kidsCurrentSlide * 100}%)`;
+            updateKidsDots();
+        }
+        
+        function goToKidsSlide(index) {
+            kidsCurrentSlide = index;
+            kidsCarousel.style.transform = `translateX(-${kidsCurrentSlide * 100}%)`;
+            updateKidsDots();
+        }
+        
+        // Auto-play
+        setInterval(() => moveKidsCarousel(1), 5000);
+    </script>
+    <script src="assets/js/sara-assistant.js"></script>
 </body>
 </html>

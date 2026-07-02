@@ -5,19 +5,7 @@
 # Todas as alterações devem ser feitas no arquivo terraform.tfvars
 # ========================================
 
-# Credenciais AWS
-variable "aws_access_key" {
-  description = "AWS Access Key ID"
-  type        = string
-  sensitive   = true
-}
-
-variable "aws_secret_key" {
-  description = "AWS Secret Access Key"
-  type        = string
-  sensitive   = true
-}
-
+# Configuração AWS (credenciais via profile local: admc-aws)
 variable "aws_region" {
   description = "Região AWS principal"
   type        = string

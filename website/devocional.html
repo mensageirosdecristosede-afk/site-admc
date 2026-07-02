@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Devocional Diário da ADMC - Versículo do dia, reflexão e oração para sua edificação espiritual">
+    <title>Devocional Diário - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .devocional-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .devocional-date {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .devocional-date-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #14538e, #1a6eb8);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(20, 83, 142, 0.3);
+        }
+        .devocional-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .devocional-versiculo {
+            background: linear-gradient(135deg, #0d2921 0%, #1a3a2f 100%);
+            color: white;
+            padding: 3rem 2.5rem;
+            text-align: center;
+        }
+        .devocional-versiculo-icon {
+            font-size: 3rem;
+            color: #c9a227;
+            margin-bottom: 1.5rem;
+        }
+        .devocional-versiculo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        .devocional-versiculo-ref {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: #c9a227;
+            font-weight: 600;
+        }
+        .devocional-section {
+            padding: 2.5rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .devocional-section:last-child {
+            border-bottom: none;
+        }
+        .devocional-section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            color: #14538e;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .devocional-section-title i {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #e29d2d, #d4a84b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+        }
+        .devocional-section-content {
+            line-height: 1.9;
+            color: #444;
+            font-size: 1.05rem;
+        }
+        .devocional-section-content p {
+            margin-bottom: 1rem;
+        }
+        .devocional-oracao {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-left: 4px solid #e29d2d;
+        }
+        .devocional-oracao-text {
+            font-style: italic;
+            color: #555;
+        }
+        .devocional-share {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 0 0 20px 20px;
+        }
+        .devocional-share-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        .devocional-share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .devocional-share-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .devocional-share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .devocional-share-btn.whatsapp { background: #25D366; }
+        .devocional-share-btn.facebook { background: #1877F2; }
+        .devocional-share-btn.twitter { background: #1DA1F2; }
+        .devocional-share-btn.copy { background: #6c757d; }
+        .devocional-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        .devocional-nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border: 2px solid #14538e;
+            border-radius: 50px;
+            color: #14538e;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .devocional-nav-btn:hover {
+            background: #14538e;
+            color: white;
+        }
+        .devocional-nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .devocional-tema {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .devocional-tema-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e29d2d, #d4a84b);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .devocional-versiculo {
+                padding: 2rem 1.5rem;
+            }
+            .devocional-versiculo-text {
+                font-size: 1.3rem;
+            }
+            .devocional-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">ADMC Kids</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                                <a href="grupo-ritmos.html">Grupo Ritmos</a>
+                                <a href="assistencia-social.html">Assistência Social</a>
+                                <a href="missoes.html">Missões</a>
+                                <a href="noe.html">NOE - Culto no Lar</a>
+                                <a href="ebd.html">EBD</a>
+                                <a href="escola-teologia.html">Escola de Teologia</a>
+                                <a href="ministerio-familia.html">Ministério de Família</a>
+                            </div>
+                        </li>
+                        <li><a href="filiais.html">Filiais</a></li>
+                        <li><a href="congresso.html">Congresso</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="devocional.html" class="active">Devocional</a></li>
+                        <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 50vh; background: linear-gradient(135deg, #0d2921 0%, #1a3a2f 50%, #0d2921 100%);">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div style="font-size: 4rem; margin-bottom: 1rem; color: #c9a227;"><i class="fas fa-book-open"></i></div>
+            <h1 class="hero-title animate-fade-in">Devocional Diário</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Alimente sua alma com a Palavra de Deus</p>
+            <p class="hero-verse animate-fade-in-delay-2">"Lâmpada para os meus pés é tua palavra, e luz para o meu caminho" - Salmos 119:105</p>
+        </div>
+    </section>
+
+    <section class="section" style="background: #f8f9fa;">
+        <div class="container">
+            <div class="devocional-container">
+                
+                <!-- Data -->
+                <div class="devocional-date">
+                    <span class="devocional-date-badge" id="devocionalDate">
+                        <i class="fas fa-calendar-day" style="margin-right: 0.5rem;"></i>
+                        Carregando...
+                    </span>
+                </div>
+
+                <!-- Tema do dia -->
+                <div class="devocional-tema">
+                    <span class="devocional-tema-badge" id="devocionalTema">
+                        <i class="fas fa-hashtag" style="margin-right: 0.5rem;"></i>
+                        <span id="temaText">Carregando...</span>
+                    </span>
+                </div>
+
+                <!-- Card Principal -->
+                <div class="devocional-card">
+                    <!-- Versículo -->
+                    <div class="devocional-versiculo">
+                        <div class="devocional-versiculo-icon">
+                            <i class="fas fa-bible"></i>
+                        </div>
+                        <p class="devocional-versiculo-text" id="versiculoTexto">
+                            Carregando versículo...
+                        </p>
+                        <p class="devocional-versiculo-ref" id="versiculoRef">
+                            — Referência
+                        </p>
+                    </div>
+
+                    <!-- Reflexão -->
+                    <div class="devocional-section">
+                        <h3 class="devocional-section-title">
+                            <i class="fas fa-lightbulb"></i>
+                            Reflexão do Dia
+                        </h3>
+                        <div class="devocional-section-content" id="reflexaoTexto">
+                            <p>Carregando reflexão...</p>
+                        </div>
+                    </div>
+
+                    <!-- Aplicação -->
+                    <div class="devocional-section">
+                        <h3 class="devocional-section-title">
+                            <i class="fas fa-hand-point-right"></i>
+                            Aplicação para Vida
+                        </h3>
+                        <div class="devocional-section-content" id="aplicacaoTexto">
+                            <p>Carregando aplicação...</p>
+                        </div>
+                    </div>
+
+                    <!-- Oração -->
+                    <div class="devocional-section devocional-oracao">
+                        <h3 class="devocional-section-title">
+                            <i class="fas fa-praying-hands"></i>
+                            Oração Sugerida
+                        </h3>
+                        <div class="devocional-section-content devocional-oracao-text" id="oracaoTexto">
+                            <p>Carregando oração...</p>
+                        </div>
+                    </div>
+
+                    <!-- Compartilhar -->
+                    <div class="devocional-share">
+                        <p class="devocional-share-title">Compartilhe esta bênção:</p>
+                        <div class="devocional-share-buttons">
+                            <a href="#" class="devocional-share-btn whatsapp" id="shareWhatsapp" target="_blank" title="Compartilhar no WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="#" class="devocional-share-btn facebook" id="shareFacebook" target="_blank" title="Compartilhar no Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="devocional-share-btn twitter" id="shareTwitter" target="_blank" title="Compartilhar no Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <button class="devocional-share-btn copy" id="copyBtn" title="Copiar devocional">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navegação -->
+                <div class="devocional-nav">
+                    <button class="devocional-nav-btn" id="prevDay">
+                        <i class="fas fa-chevron-left"></i>
+                        Dia Anterior
+                    </button>
+                    <button class="devocional-nav-btn" id="todayBtn">
+                        <i class="fas fa-calendar-check"></i>
+                        Hoje
+                    </button>
+                    <button class="devocional-nav-btn" id="nextDay">
+                        Próximo Dia
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Deseja receber o devocional diário?</h2>
+                <p>Entre em contato conosco pelo WhatsApp</p>
+                <!-- Sara cuida do WhatsApp agora -->
+    <!-- <a href="https://wa.me/5511911811106?text=Olá%20SARA!%20Gostaria%20de%20receber%20o%20devocional%20diário%20da%20ADMC." class="btn btn-light" target="_blank">
+                    <i class="fab fa-whatsapp" style="margin-right: 0.5rem;"></i> Fale com SARA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <!-- Sara cuida do WhatsApp agora -->
+    <!-- <a href="https://wa.me/5511911811106?text=Olá%20SARA!%20Vim%20pelo%20site%20da%20ADMC%20e%20gostaria%20de%20mais%20informações." 
+       class="whatsapp-float" style="display:none;" 
+       target="_blank"
+       title="Fale com SARA no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ADMC</h4>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                    <p>Valparaíso de Goiás - GO</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="oracao-contato.html">Oração e Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Domingo: 09:00 e 18:00</li>
+                        <li>Terça: 19:30</li>
+                        <li>Quinta: 19:30</li>
+                        <li>Sábado: 18:00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@ADMCSede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+                <p>Desenvolvido com ❤️ pela Equipe de TI ADMC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Banco de dados de devocionais
+        const devocionais = [
+            {
+                tema: "Confiança em Deus",
+                versiculo: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.",
+                referencia: "Provérbios 3:5-6",
+                reflexao: "A confiança em Deus é o fundamento de uma vida cristã vitoriosa. O texto nos convida a depositar toda nossa confiança no Senhor, não parcialmente, mas de todo o coração. Isso significa que em cada decisão, em cada desafio, em cada momento de incerteza, devemos olhar primeiro para Deus.\n\nQuando o texto diz 'não te estribes no teu próprio entendimento', não está dizendo que devemos abandonar a razão, mas que devemos subordinar nossa compreensão limitada à sabedoria infinita de Deus. Muitas vezes queremos entender tudo antes de obedecer, mas a fé nos chama a confiar mesmo quando não entendemos.",
+                aplicacao: "Hoje, identifique uma área de sua vida onde você tem tentado resolver tudo com suas próprias forças. Entregue essa situação a Deus em oração e comprometa-se a reconhecê-lo antes de tomar qualquer decisão. Pratique perguntar: 'Senhor, qual é a Tua vontade nisso?' antes de agir.",
+                oracao: "Pai celestial, reconheço que muitas vezes tenho confiado mais em mim mesmo do que em Ti. Perdoa-me por essa autossuficiência. Hoje eu escolho confiar em Ti de todo meu coração. Ajuda-me a reconhecer-Te em todos os meus caminhos, nas pequenas e grandes decisões. Sei que Tu és fiel e que endireitarás minhas veredas quando eu Te buscar. Em nome de Jesus, amém."
+            },
+            {
+                tema: "Força na Fraqueza",
+                versiculo: "Posso todas as coisas naquele que me fortalece.",
+                referencia: "Filipenses 4:13",
+                reflexao: "Este é um dos versículos mais conhecidos da Bíblia, mas também um dos mais mal interpretados. Paulo não está falando sobre alcançar qualquer desejo pessoal, mas sobre a capacidade de enfrentar todas as circunstâncias da vida – seja na abundância ou na escassez, na alegria ou na dor.\n\nO segredo está em 'naquele que me fortalece'. Não é nossa própria força, mas a força de Cristo operando em nós. Isso muda tudo! Não precisamos ser fortes por nós mesmos; precisamos estar conectados àquele que é a fonte de toda força. Nossa fraqueza se torna o palco perfeito para a manifestação do poder de Deus.",
+                aplicacao: "Ao enfrentar desafios hoje, em vez de dizer 'não consigo', declare: 'Posso todas as coisas em Cristo'. Anote um desafio que você está enfrentando e, ao lado dele, escreva como Cristo pode fortalecê-lo nessa situação específica. Lembre-se: a vitória não depende da sua capacidade, mas da Sua presença em você.",
+                oracao: "Senhor Jesus, obrigado porque não preciso depender das minhas forças limitadas. Reconheço que em Ti encontro todo o poder de que necessito para viver. Fortalece-me nas áreas onde me sinto fraco. Que minha dependência de Ti seja cada vez maior, pois sei que quando sou fraco, então é que sou forte. Capacita-me a viver este dia na Tua força. Amém."
+            },
+            {
+                tema: "Paz Interior",
+                versiculo: "Não andeis ansiosos por coisa alguma; antes, em tudo, sejam os vossos pedidos conhecidos diante de Deus pela oração e súplica, com ações de graças. E a paz de Deus, que excede todo o entendimento, guardará o vosso coração e a vossa mente em Cristo Jesus.",
+                referencia: "Filipenses 4:6-7",
+                reflexao: "A ansiedade é uma das maiores epidemias do nosso tempo. Vivemos preocupados com o futuro, com as finanças, com a família, com a saúde. Mas Deus nos oferece uma alternativa: em vez de nos preocuparmos, podemos orar.\n\nNote que Paulo não diz 'não tenham problemas', mas 'não andeis ansiosos'. Os problemas existirão, mas nossa resposta a eles pode ser diferente. O remédio divino para a ansiedade é a oração acompanhada de ações de graças. Quando oramos com gratidão, reconhecemos que Deus está no controle e que Ele já nos abençoou de muitas formas.\n\nO resultado? Uma paz que não faz sentido para o mundo – uma paz que guarda nosso coração como um soldado vigia uma fortaleza.",
+                aplicacao: "Faça uma lista de três coisas que estão causando ansiedade em você. Para cada uma, escreva ao lado um motivo de gratidão relacionado. Em seguida, transforme essas preocupações em orações, entregando-as a Deus com ações de graças.",
+                oracao: "Pai de paz, entrego a Ti todas as minhas preocupações e ansiedades. Sei que Tu cuidas de mim e que nada escapa ao Teu controle. Obrigado por Tua fidelidade no passado, que me dá confiança para o futuro. Peço que Tua paz, que excede todo entendimento, guarde meu coração e minha mente neste dia. Que eu descanse em Ti. Em nome de Jesus, amém."
+            },
+            {
+                tema: "Novo a Cada Manhã",
+                versiculo: "As misericórdias do Senhor são a causa de não sermos consumidos; porque as suas misericórdias não têm fim. Novas são cada manhã; grande é a tua fidelidade.",
+                referencia: "Lamentações 3:22-23",
+                reflexao: "Que palavras poderosas vindas de um livro chamado Lamentações! No meio do sofrimento e da dor, Jeremias encontra esperança na natureza misericordiosa de Deus. Suas misericórdias são novas cada manhã – isso significa que não importa o que aconteceu ontem, hoje é um novo começo.\n\nA fidelidade de Deus não depende da nossa fidelidade. Mesmo quando falhamos, Ele permanece fiel. Suas misericórdias se renovam como o nascer do sol – constantes, confiáveis, cheias de nova esperança. Cada manhã é uma oportunidade de recomeçar, de experimentar novamente o amor inexaurível do nosso Deus.",
+                aplicacao: "Ao acordar pela manhã, antes de pegar o celular ou pensar nas tarefas do dia, dedique os primeiros minutos para agradecer a Deus por Suas misericórdias renovadas. Se você carrega culpa ou vergonha do passado, declare em voz alta: 'As misericórdias de Deus são novas hoje para mim'.",
+                oracao: "Senhor, obrigado porque Tuas misericórdias são novas cada manhã. Obrigado por não me tratar conforme meus pecados e por renovar Tua graça sobre minha vida a cada dia. Ajuda-me a viver este dia na novidade de Tua misericórdia, deixando para trás os erros do passado e caminhando em esperança. Grande é Tua fidelidade! Amém."
+            },
+            {
+                tema: "Amor que Transforma",
+                versiculo: "Nisto conhecerão todos que sois meus discípulos: se tiverdes amor uns aos outros.",
+                referencia: "João 13:35",
+                reflexao: "Jesus escolheu o amor como a marca distintiva de seus seguidores. Não é a eloquência, não é o conhecimento teológico, não são os dons espirituais – é o amor. Isso é profundo e desafiador.\n\nEste amor não é um sentimento passageiro, mas uma decisão consciente de tratar o outro com graça, paciência e bondade. É o amor que serve, que perdoa, que busca o melhor para o próximo mesmo quando é difícil. Esse tipo de amor é sobrenatural – só é possível quando o amor de Cristo habita em nós e flui através de nós.",
+                aplicacao: "Hoje, escolha demonstrar amor de forma prática a alguém. Pode ser uma palavra de encorajamento, um ato de serviço, uma ligação para alguém que está sozinho. Pergunte-se: 'Como posso mostrar o amor de Cristo a alguém hoje?'",
+                oracao: "Senhor Jesus, enche-me do Teu amor. Que minha vida seja marcada pelo amor que vem de Ti. Ajuda-me a amar as pessoas que são difíceis de amar, a perdoar os que me magoaram, a servir sem esperar nada em troca. Que através do meu amor, outros possam conhecer que sou Teu discípulo. Amém."
+            },
+            {
+                tema: "Descanso em Deus",
+                versiculo: "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo e aprendei de mim, que sou manso e humilde de coração; e encontrareis descanso para a vossa alma.",
+                referencia: "Mateus 11:28-29",
+                reflexao: "Jesus faz um convite universal e pessoal: 'Vinde a mim'. Ele não está chamando os fortes ou os que têm tudo sob controle, mas especificamente os cansados e oprimidos. Isso significa que se você está exausto hoje, seja física, emocional ou espiritualmente, este convite é para você.\n\nO descanso que Jesus oferece não é apenas uma pausa nas atividades, mas um descanso profundo para a alma. Ao tomar o Seu jugo – que significa caminhar ao Seu lado, aprender Dele, seguir Seu exemplo – encontramos que Seu peso é leve porque Ele o carrega conosco.",
+                aplicacao: "Reserve um tempo hoje para simplesmente estar na presença de Jesus, sem agenda, sem lista de pedidos. Pratique o descanso deliberado: desligue as notificações, encontre um lugar quieto e diga: 'Senhor, estou vindo a Ti para encontrar descanso'.",
+                oracao: "Jesus manso e humilde de coração, venho a Ti com meu cansaço, minhas preocupações, meus fardos. Aceito Teu convite para encontrar descanso em Ti. Ensina-me a viver sob Teu jugo suave, aprendendo de Ti a cada dia. Dá descanso à minha alma inquieta. Obrigado por me receber exatamente como estou. Amém."
+            },
+            {
+                tema: "Edificação Espiritual",
+                versiculo: "Edificados sobre o fundamento dos apóstolos e profetas, sendo ele mesmo, Cristo Jesus, a pedra angular.",
+                referencia: "Efésios 2:20",
+                reflexao: "Este é o versículo tema da ADMC para 2026: Ano da Edificação. A palavra 'edificar' significa construir, e Paulo usa a imagem de uma construção para descrever a igreja e a vida cristã.\n\nCristo é a pedra angular – a pedra mais importante que determina o alinhamento de toda a estrutura. Se nossa vida não estiver alinhada com Cristo, toda a construção ficará torta. Os apóstolos e profetas nos deixaram o fundamento através das Escrituras Sagradas, e sobre esse fundamento somos edificados.\n\nA edificação é um processo contínuo. Cada dia, cada escolha, cada oração adiciona uma pedra à construção que Deus está fazendo em nós.",
+                aplicacao: "Avalie hoje: sua vida está alinhada com a Pedra Angular, Cristo Jesus? Há áreas 'tortas' que precisam ser realinhadas? Comprometa-se a edificar sua vida sobre o fundamento da Palavra de Deus através da leitura bíblica diária.",
+                oracao: "Senhor, quero que minha vida seja edificada sobre Ti, a Pedra Angular. Alinha meus pensamentos, minhas palavras e minhas ações à Tua vontade. Edifica minha vida, minha família e minha igreja para Tua glória. Que eu seja uma pedra viva nessa construção espiritual, contribuindo para o corpo de Cristo. Em nome de Jesus, amém."
+            },
+            {
+                tema: "Fé que Move Montanhas",
+                versiculo: "Porque em verdade vos digo que, se tiverdes fé como um grão de mostarda, direis a este monte: Passa daqui para acolá — e há de passar; e nada vos será impossível.",
+                referencia: "Mateus 17:20",
+                reflexao: "A fé não é medida pela quantidade, mas pela qualidade e pelo objeto. Um grão de mostarda é minúsculo, mas contém todo o potencial de uma grande árvore. Da mesma forma, uma fé pequena em um Deus grande pode realizar coisas extraordinárias.\n\nAs montanhas em nossa vida podem ser muitas: problemas de saúde, dificuldades financeiras, relacionamentos quebrados, vícios, medos. Jesus não disse que as montanhas não existiriam, mas que pela fé elas podem ser movidas. O segredo está em direcionar nossa fé ao Deus que move montanhas.",
+                aplicacao: "Identifique uma 'montanha' em sua vida – um obstáculo que parece impossível de superar. Em vez de focar no tamanho do problema, focalize sua fé no tamanho do seu Deus. Declare em oração: 'Pela fé em Jesus, esta montanha será movida!'",
+                oracao: "Deus Todo-Poderoso, aumenta a minha fé! Sei que Tu és maior que qualquer montanha que enfrento. Ajuda-me a não me intimidar com o tamanho dos problemas, mas a confiar no Teu poder ilimitado. Declaro que nada é impossível para Ti. Move as montanhas que impedem meu avanço espiritual e abra caminho na minha vida. Em nome de Jesus, amém."
+            },
+            {
+                tema: "Renovação da Mente",
+                versiculo: "E não vos conformeis com este mundo, mas transformai-vos pela renovação da vossa mente, para que experimenteis qual seja a boa, agradável e perfeita vontade de Deus.",
+                referencia: "Romanos 12:2",
+                reflexao: "Vivemos em um mundo que constantemente tenta nos moldar à sua imagem através da mídia, da cultura, das redes sociais. Mas Paulo nos chama para um caminho diferente: a transformação de dentro para fora através da renovação da mente.\n\nEssa transformação é um processo ativo. A palavra grega usada aqui é 'metamorphoo', de onde vem nossa palavra 'metamorfose' – a mesma mudança radical que uma lagarta experimenta ao se tornar borboleta. Isso acontece quando alimentamos nossa mente com a Palavra de Deus e deixamos o Espírito Santo substituir os padrões do mundo pelos padrões do Reino.",
+                aplicacao: "Faça um inventário: o que você tem consumido mentalmente? Comprometa-se a aumentar sua ingestão da Palavra de Deus e diminuir a exposição a conteúdos que não edificam. Substitua 15 minutos de redes sociais por 15 minutos de Bíblia.",
+                oracao: "Espírito Santo, renova a minha mente. Transforma meus pensamentos, meus valores, minha forma de ver o mundo. Não quero ser moldado pelo sistema deste século, mas conformado à imagem de Cristo. Ajuda-me a discernir e a seguir Tua boa, agradável e perfeita vontade. Que minha mente seja um terreno fértil para Tua Palavra. Amém."
+            },
+            {
+                tema: "Vitória sobre o Medo",
+                versiculo: "Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo, e te sustento com a minha destra fiel.",
+                referencia: "Isaías 41:10",
+                reflexao: "A expressão 'Não temas' aparece centenas de vezes na Bíblia. Deus conhece nossa tendência ao medo e, por isso, constantemente nos lembra que não precisamos temer. Por quê? Porque Ele está conosco.\n\nNote as promessas deste versículo: Deus está conosco, Ele é nosso Deus (relacionamento pessoal), Ele nos fortalece, nos ajuda e nos sustenta. Sua 'destra fiel' representa Seu poder e Sua fidelidade combinados. Não somos deixados sozinhos em nossas batalhas – o próprio Deus do universo está ao nosso lado.",
+                aplicacao: "Quando o medo tentar dominar seu coração hoje, pare e recite este versículo em voz alta. Substitua o 'te' pelo 'me': 'Não temerei, porque Deus está comigo...' Personalize a promessa e aproprie-se dela.",
+                oracao: "Senhor meu Deus, confesso que muitas vezes o medo tenta me paralisar. Mas hoje escolho crer na Tua promessa de que estás comigo. Tu és o meu Deus, e isso é suficiente! Fortalece-me, ajuda-me, sustenta-me com Tua destra fiel. Expulso todo medo em nome de Jesus e declaro que viverei em coragem e fé. Amém."
+            },
+            {
+                tema: "Gratidão Constante",
+                versiculo: "Em tudo dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco.",
+                referencia: "1 Tessalonicenses 5:18",
+                reflexao: "A gratidão é mais do que um sentimento – é uma disciplina espiritual e, como vemos neste versículo, é a expressa vontade de Deus para nós. Note que Paulo não diz 'por tudo', mas 'em tudo'. A diferença é significativa: não precisamos ser gratos pelos problemas em si, mas podemos ser gratos em meio a eles, porque sabemos que Deus está no controle.\n\nA gratidão muda nossa perspectiva. Quando agradecemos, reconhecemos a bondade de Deus mesmo nas circunstâncias difíceis. Ela nos livra da murmuração e nos conecta com a fonte de toda bênção.",
+                aplicacao: "Inicie um diário de gratidão. Todo dia, antes de dormir, escreva três coisas pelas quais é grato – podem ser grandes ou pequenas. Com o tempo, você começará a ver a vida com olhos mais gratos e perceptivos às bênçãos de Deus.",
+                oracao: "Pai, obrigado! Obrigado pelo dom da vida, pela salvação em Cristo, pela Tua presença constante. Ajuda-me a cultivar um coração grato em todas as circunstâncias. Perdoa-me pelas vezes em que murmurei e reclamei em vez de agradecer. Quero viver na Tua vontade, e sei que Tua vontade inclui a gratidão. Enche meu coração de louvor e ações de graças. Em nome de Jesus, amém."
+            },
+            {
+                tema: "O Bom Pastor",
+                versiculo: "O Senhor é o meu pastor; nada me faltará. Deitar-me faz em verdes pastos, guia-me mansamente a águas tranquilas. Refrigera a minha alma.",
+                referencia: "Salmos 23:1-3",
+                reflexao: "O Salmo 23 é provavelmente o texto mais amado da Bíblia, e com razão. Davi, que foi pastor de ovelhas antes de ser rei, conhecia bem a relação entre pastor e rebanho. Ele sabia que as ovelhas são totalmente dependentes do pastor para proteção, alimentação e direção.\n\nQuando declaramos 'O Senhor é o meu pastor', estamos reconhecendo nossa necessidade Dele e Sua suficiência para nós. Como nosso pastor, Ele nos leva a lugares de descanso (verdes pastos), nos conduz com gentileza (águas tranquilas) e restaura nossa alma cansada. Que promessa maravilhosa!",
+                aplicacao: "Leia o Salmo 23 completo lentamente, meditando em cada frase. Identifique qual aspecto do cuidado pastoral de Deus você mais precisa hoje: provisão, descanso, direção ou restauração? Fale com seu Pastor sobre isso.",
+                oracao: "Senhor, Tu és o meu Pastor! Reconheço minha total dependência de Ti. Guia-me pelos caminhos certos, faz-me descansar em Tua presença, restaura minha alma cansada. Confio em Ti para todas as minhas necessidades, pois sei que contigo nada me faltará. Obrigado por me conduzir com amor e cuidado. Amém."
+            },
+            {
+                tema: "Luz do Mundo",
+                versiculo: "Vós sois a luz do mundo. Não se pode esconder uma cidade edificada sobre um monte. Nem se acende a candeia e se coloca debaixo do alqueire, mas no velador, e dá luz a todos que estão na casa.",
+                referencia: "Mateus 5:14-15",
+                reflexao: "Jesus não disse que devemos tentar ser luz – Ele declarou que já somos luz! Isso é uma identidade dada por Ele. Como seus seguidores, carregamos Sua luz em nós, e essa luz não pode ser escondida.\n\nEm um mundo cheio de trevas – confusão, desesperança, pecado – nossa função é brilhar. Não para chamar atenção para nós mesmos, mas para iluminar o caminho que leva a Cristo. Uma única vela pode dissipar a escuridão de um quarto inteiro. Da mesma forma, sua vida pode fazer diferença onde você está.",
+                aplicacao: "Pergunte-se: minha luz está brilhando ou está escondida? Há ambientes em sua vida – trabalho, família, vizinhança – onde você pode brilhar mais intensamente? Comprometa-se a deixar sua luz brilhar através de suas palavras e ações hoje.",
+                oracao: "Jesus, Tu és a Luz do mundo, e através de Ti me tornei luz também. Não quero esconder essa luz, mas deixá-la brilhar para que outros Te vejam através de mim. Usa minha vida para iluminar caminhos, trazer esperança e apontar para Ti. Que minha luz nunca se apague, mas brilhe cada vez mais até o dia perfeito. Amém."
+            },
+            {
+                tema: "Perseverança na Fé",
+                versiculo: "Bem-aventurado o homem que persevera na provação; porque, depois de aprovado, receberá a coroa da vida, a qual o Senhor prometeu aos que o amam.",
+                referencia: "Tiago 1:12",
+                reflexao: "A vida cristã não é isenta de provações – pelo contrário, elas fazem parte do nosso crescimento. Tiago nos chama de 'bem-aventurados' não por escaparmos das dificuldades, mas por perseverarmos através delas.\n\nA palavra 'aprovado' vem do grego 'dokimos', usada para descrever metais preciosos que passaram pelo fogo purificador e foram encontrados puros. As provações são como o fogo que purifica e prova a autenticidade da nossa fé. E a recompensa? A coroa da vida – não uma coroa terrena que perece, mas a vida eterna com Deus.",
+                aplicacao: "Se você está passando por uma provação, mude sua perspectiva: em vez de perguntar 'Por que isso está acontecendo comigo?', pergunte 'O que Deus quer me ensinar através disso?'. A perseverança produz caráter e esperança.",
+                oracao: "Senhor, nas horas de provação, dá-me forças para perseverar. Ajuda-me a ver as dificuldades não como punição, mas como oportunidade de crescimento. Refina minha fé como ouro no fogo. Mantém meus olhos fixos na coroa da vida que me espera. Não me deixa desistir, pois sei que Tu és fiel para completar a boa obra que começaste em mim. Em nome de Jesus, amém."
+            },
+            {
+                tema: "Unidade no Corpo",
+                versiculo: "Assim nós, que somos muitos, somos um só corpo em Cristo, mas individualmente somos membros uns dos outros.",
+                referencia: "Romanos 12:5",
+                reflexao: "Fomos criados para viver em comunidade. Embora a relação pessoal com Deus seja fundamental, a vida cristã não foi projetada para ser vivida em isolamento. Somos parte de um corpo – o corpo de Cristo – onde cada membro é importante e interdependente.\n\nAssim como o olho precisa da mão e o pé precisa do ouvido, precisamos uns dos outros. Nossos dons, talentos e experiências se complementam para o bem de todo o corpo. Quando um membro sofre, todos sofrem juntos; quando um é honrado, todos se alegram.",
+                aplicacao: "Como você tem participado do corpo de Cristo? Você está conectado a uma igreja local onde pode servir e ser servido? Identifique uma forma de contribuir com seus dons para o bem da comunidade de fé esta semana.",
+                oracao: "Pai, obrigado pela igreja, Teu corpo na terra. Ajuda-me a valorizar a comunhão com meus irmãos e a usar meus dons para edificação do corpo. Perdoa-me se tenho me isolado ou desprezado a importância da comunidade cristã. Une-nos em amor e propósito para que o mundo veja Cristo em nós. Amém."
+            },
+            {
+                tema: "A Palavra que Permanece",
+                versiculo: "Seca-se a erva, e cai a flor, porém a palavra de nosso Deus subsiste eternamente.",
+                referencia: "Isaías 40:8",
+                reflexao: "Em um mundo de constante mudança, onde tendências vêm e vão, onde impérios surgem e caem, há algo que permanece imutável: a Palavra de Deus. Esta é uma verdade reconfortante e fundamental para nossa fé.\n\nA natureza nos ensina essa lição: a grama do campo floresce por um tempo e depois murcha. As modas passam, as filosofias humanas mudam, mas as Escrituras permanecem relevantes, verdadeiras e poderosas através dos séculos. A Palavra que transformou vidas há dois mil anos continua transformando vidas hoje.",
+                aplicacao: "Você tem dado à Palavra de Deus o lugar de honra que ela merece em sua vida? Comprometa-se a ler a Bíblia diariamente, não como ritual, mas como encontro com o Deus vivo que fala através dela.",
+                oracao: "Senhor, obrigado por Tua Palavra eterna e imutável. Em meio a tantas vozes e incertezas, Tua Palavra é minha âncora. Ajuda-me a amá-la, estudá-la, memoriza-la e obedecê-la. Que ela seja lâmpada para meus pés e luz para meu caminho todos os dias da minha vida. Fala comigo através das Escrituras, Senhor. Amém."
+            },
+            {
+                tema: "Esperança Viva",
+                versiculo: "Bendito seja o Deus e Pai de nosso Senhor Jesus Cristo, que, segundo a sua grande misericórdia, nos regenerou para uma esperança viva, pela ressurreição de Jesus Cristo dentre os mortos.",
+                referencia: "1 Pedro 1:3",
+                reflexao: "A esperança cristã não é um otimismo vago ou um desejo incerto. É uma 'esperança viva' – dinâmica, ativa, fundamentada em um fato histórico: a ressurreição de Jesus Cristo. Porque Ele vive, nossa esperança também vive.\n\nFomos regenerados – nascemos de novo – para essa esperança. Ela não é algo que conquistamos, mas algo que recebemos pela grande misericórdia de Deus. Essa esperança nos sustenta nas dificuldades, nos motiva no serviço, nos consola nas perdas e nos direciona para a eternidade.",
+                aplicacao: "Sua esperança está viva ou adormecida? Relembre hoje a realidade da ressurreição de Cristo e o que ela significa para você. A mesma poder que ressuscitou Jesus está disponível para você hoje!",
+                oracao: "Deus de toda esperança, obrigado por me regenerar para uma esperança viva em Cristo ressuscitado. Quando me sentir desanimado ou sem esperança, lembra-me que Aquele que venceu a morte vive em mim. Renova minha esperança hoje. Que ela seja um testemunho do Teu poder para todos ao meu redor. Porque Ele vive, posso crer no amanhã! Amém."
+            }
+        ];
+
+        // Estado atual
+        let currentDate = new Date();
+
+        // Função para obter o devocional do dia baseado na data
+        function getDevocionalForDate(date) {
+            const dayOfYear = Math.floor((date - new Date(date.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+            const index = dayOfYear % devocionais.length;
+            return devocionais[index];
+        }
+
+        // Função para formatar a data
+        function formatDate(date) {
+            const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            return date.toLocaleDateString('pt-BR', options);
+        }
+
+        // Função para atualizar a interface
+        function updateDevocional() {
+            const devocional = getDevocionalForDate(currentDate);
+            
+            // Atualizar data
+            document.getElementById('devocionalDate').innerHTML = `<i class="fas fa-calendar-day" style="margin-right: 0.5rem;"></i>${formatDate(currentDate)}`;
+            
+            // Atualizar tema
+            document.getElementById('temaText').textContent = devocional.tema;
+            
+            // Atualizar versículo
+            document.getElementById('versiculoTexto').textContent = `"${devocional.versiculo}"`;
+            document.getElementById('versiculoRef').textContent = `— ${devocional.referencia}`;
+            
+            // Atualizar reflexão (convertendo \n\n em parágrafos)
+            const reflexaoParagraphs = devocional.reflexao.split('\n\n').map(p => `<p>${p}</p>`).join('');
+            document.getElementById('reflexaoTexto').innerHTML = reflexaoParagraphs;
+            
+            // Atualizar aplicação
+            document.getElementById('aplicacaoTexto').innerHTML = `<p>${devocional.aplicacao}</p>`;
+            
+            // Atualizar oração
+            document.getElementById('oracaoTexto').innerHTML = `<p>${devocional.oracao}</p>`;
+            
+            // Atualizar links de compartilhamento
+            const shareText = `📖 Devocional ADMC - ${formatDate(currentDate)}\n\n📌 ${devocional.tema}\n\n"${devocional.versiculo}"\n— ${devocional.referencia}\n\n🙏 Acesse mais em: ${window.location.href}`;
+            const shareTextEncoded = encodeURIComponent(shareText);
+            
+            document.getElementById('shareWhatsapp').href = `https://wa.me/?text=${shareTextEncoded}`;
+            document.getElementById('shareFacebook').href = `https://www.facebook.com/sharer/sharer.php?quote=${shareTextEncoded}`;
+            document.getElementById('shareTwitter').href = `https://twitter.com/intent/tweet?text=${shareTextEncoded}`;
+            
+            // Habilitar/desabilitar botão de próximo dia
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const selectedDate = new Date(currentDate);
+            selectedDate.setHours(0, 0, 0, 0);
+            
+            document.getElementById('nextDay').disabled = selectedDate >= today;
+        }
+
+        // Event listeners
+        document.getElementById('prevDay').addEventListener('click', () => {
+            currentDate.setDate(currentDate.getDate() - 1);
+            updateDevocional();
+        });
+
+        document.getElementById('nextDay').addEventListener('click', () => {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const selectedDate = new Date(currentDate);
+            selectedDate.setHours(0, 0, 0, 0);
+            
+            if (selectedDate < today) {
+                currentDate.setDate(currentDate.getDate() + 1);
+                updateDevocional();
+            }
+        });
+
+        document.getElementById('todayBtn').addEventListener('click', () => {
+            currentDate = new Date();
+            updateDevocional();
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            const devocional = getDevocionalForDate(currentDate);
+            const text = `📖 Devocional ADMC - ${formatDate(currentDate)}\n\n📌 ${devocional.tema}\n\n"${devocional.versiculo}"\n— ${devocional.referencia}\n\n💭 Reflexão:\n${devocional.reflexao}\n\n👉 Aplicação:\n${devocional.aplicacao}\n\n🙏 Oração:\n${devocional.oracao}\n\n---\nAcesse: ${window.location.href}`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i>';
+                }, 2000);
+            });
+        });
+
+        // Inicializar
+        updateDevocional();
+    </script>
+    <script src="assets/js/sara-assistant.js"></script>
+</body>
+</html>

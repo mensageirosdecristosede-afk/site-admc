@@ -40,12 +40,15 @@
                                 <a href="noe.html">NOE - Culto no Lar</a>
                                 <a href="ebd.html">EBD</a>
                                 <a href="escola-teologia.html">Escola de Teologia</a>
+                                <a href="ministerio-familia.html">Ministério de Família</a>
                             </div>
                         </li>
                         <li><a href="filiais.html">Filiais</a></li>
                         <li><a href="congresso.html">Congresso</a></li>
                         <li><a href="midia.html">Mídia</a></li>
                         <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="devocional.html">Devocional</a></li>
                         <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
                     </ul>
                 </div>
@@ -220,7 +223,87 @@
         </div>
     </section>
 
-    <!-- Galeria de Fotos - Instagram -->
+    <!-- Galeria de Fotos - Carrossel -->
+    <section class="section" style="background: linear-gradient(135deg, rgba(196,30,58,0.05), rgba(139,0,0,0.08));">
+        <div class="container" style="text-align: center;">
+            <div class="section-header">
+                <h2 style="color: #c41e3a;"><i class="fas fa-images" style="color: #c41e3a;"></i> Galeria de Fotos</h2>
+                <p>Os melhores momentos da Mocidade SamTeen</p>
+            </div>
+            
+            <!-- Carrossel de Fotos -->
+            <div style="position: relative; max-width: 900px; margin: 0 auto 2rem; overflow: hidden; border-radius: 16px; box-shadow: 0 10px 40px rgba(196,30,58,0.2);">
+                <div id="samteen-carousel-track" style="display: flex; transition: transform 0.5s ease;">
+                    <div style="min-width: 100%; aspect-ratio: 16/9;">
+                        <img src="https://lh3.googleusercontent.com/d/1ANTKLoKDQ20r0UYTbj6oxn_lkRcd8Bzz=w1200" alt="SamTeen ADMC" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="min-width: 100%; aspect-ratio: 16/9;">
+                        <img src="https://lh3.googleusercontent.com/d/1KJ8jJb_sy4ErBDvs66Bz9nqHzNQo70Oa=w1200" alt="SamTeen ADMC" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="min-width: 100%; aspect-ratio: 16/9;">
+                        <img src="https://lh3.googleusercontent.com/d/1Y4ZNr94rtQvSjWmzIGfWuo0k7twOT85K=w1200" alt="SamTeen ADMC" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="min-width: 100%; aspect-ratio: 16/9;">
+                        <img src="https://lh3.googleusercontent.com/d/1dxoxmJ1Arpoukm2HCupSsqSjG73ZZkTD=w1200" alt="SamTeen ADMC" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="min-width: 100%; aspect-ratio: 16/9;">
+                        <img src="https://lh3.googleusercontent.com/d/1lDoUiq6rWgjw_mdrxqgKDTT0l27r41IU=w1200" alt="SamTeen ADMC" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+                <!-- Botões de navegação -->
+                <button onclick="moveSamteenCarousel(-1)" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(196,30,58,0.7); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; transition: background 0.3s;">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="moveSamteenCarousel(1)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(196,30,58,0.7); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; transition: background 0.3s;">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <!-- Indicadores -->
+                <div style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px;">
+                    <span class="samteen-dot active" onclick="goToSamteenSlide(0)" style="width: 12px; height: 12px; background: #c41e3a; border-radius: 50%; cursor: pointer; transition: background 0.3s;"></span>
+                    <span class="samteen-dot" onclick="goToSamteenSlide(1)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: background 0.3s;"></span>
+                    <span class="samteen-dot" onclick="goToSamteenSlide(2)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: background 0.3s;"></span>
+                    <span class="samteen-dot" onclick="goToSamteenSlide(3)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: background 0.3s;"></span>
+                    <span class="samteen-dot" onclick="goToSamteenSlide(4)" style="width: 12px; height: 12px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; transition: background 0.3s;"></span>
+                </div>
+            </div>
+            <script>
+                let samteenCurrentSlide = 0;
+                const samteenTotalSlides = 5;
+                
+                function moveSamteenCarousel(direction) {
+                    samteenCurrentSlide += direction;
+                    if (samteenCurrentSlide < 0) samteenCurrentSlide = samteenTotalSlides - 1;
+                    if (samteenCurrentSlide >= samteenTotalSlides) samteenCurrentSlide = 0;
+                    updateSamteenCarousel();
+                }
+                
+                function goToSamteenSlide(index) {
+                    samteenCurrentSlide = index;
+                    updateSamteenCarousel();
+                }
+                
+                function updateSamteenCarousel() {
+                    const track = document.getElementById('samteen-carousel-track');
+                    track.style.transform = `translateX(-${samteenCurrentSlide * 100}%)`;
+                    
+                    document.querySelectorAll('.samteen-dot').forEach((dot, index) => {
+                        dot.style.background = index === samteenCurrentSlide ? '#c41e3a' : 'rgba(255,255,255,0.5)';
+                    });
+                }
+                
+                // Auto-play
+                setInterval(() => moveSamteenCarousel(1), 5000);
+            </script>
+
+            <a href="https://drive.google.com/drive/folders/1qlGb6XI7oLjIgle7LTnrsFM3mCt11K8r" 
+               target="_blank" 
+               style="display: inline-flex; align-items: center; gap: 0.75rem; padding: 1rem 2rem; background: linear-gradient(135deg, #c41e3a, #8b0000); color: white; border-radius: 50px; font-size: 1rem; font-weight: 600; text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 15px rgba(196,30,58,0.4);">
+                <i class="fab fa-google-drive"></i> Ver Todas as Fotos no Drive
+            </a>
+        </div>
+    </section>
+
+    <!-- Instagram -->
     <section class="section">
         <div class="container">
             <div class="section-header">
@@ -283,7 +366,8 @@
     </section>
 
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/556132056711?text=Olá!%20Vim%20pelo%20site%20da%20ADMC%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Mocidade%20SamTeen" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <!-- Sara cuida do WhatsApp agora -->
+    <!-- <a href="https://wa.me/5511911811106?text=Olá%20SARA!%20Vim%20pelo%20site%20da%20ADMC%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Mocidade%20SamTeen" class="whatsapp-float" style="display:none;" target="_blank" title="Fale com SARA no WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -309,11 +393,12 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 ADMC - Todos os direitos reservados</p>
+                <p>&copy; 2026 ADMC - Todos os direitos reservados</p>
             </div>
         </div>
     </footer>
 
     <script src="assets/js/script.js"></script>
+    <script src="assets/js/sara-assistant.js"></script>
 </body>
 </html>

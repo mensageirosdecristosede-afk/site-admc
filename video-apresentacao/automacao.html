@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automação - Vídeo ADMC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #1a1a2e;
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #c9a227;
+        }
+        .controls {
+            background: #16213e;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            background: linear-gradient(135deg, #c9a227, #d4a84b);
+            color: #1a1a2e;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 1rem;
+            transition: transform 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.02);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-stop {
+            background: #e74c3c;
+            color: white;
+        }
+        .status {
+            background: #0f3460;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        .status h3 {
+            color: #c9a227;
+            margin-bottom: 0.5rem;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c9a227, #d4a84b);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .scene-list {
+            margin-top: 1rem;
+        }
+        .scene-item {
+            padding: 0.75rem 1rem;
+            background: #1a1a2e;
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .scene-item.active {
+            background: #c9a227;
+            color: #1a1a2e;
+        }
+        .scene-item.done {
+            opacity: 0.5;
+        }
+        .timer {
+            font-size: 2rem;
+            text-align: center;
+            font-family: monospace;
+            color: #c9a227;
+            margin: 1rem 0;
+        }
+        .instructions {
+            background: #0f3460;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .instructions h3 {
+            color: #c9a227;
+            margin-bottom: 1rem;
+        }
+        .instructions ol {
+            margin-left: 1.5rem;
+        }
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+        .preview-container {
+            background: #16213e;
+            padding: 1rem;
+            border-radius: 12px;
+        }
+        .countdown {
+            font-size: 4rem;
+            text-align: center;
+            color: #c9a227;
+            padding: 2rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Automação Vídeo ADMC</h1>
+        
+        <div class="instructions">
+            <h3>📋 Instruções</h3>
+            <ol>
+                <li>Abra o <strong>OBS Studio</strong> e configure a captura da janela do navegador</li>
+                <li>Clique em <strong>"Iniciar Gravação"</strong> no OBS</li>
+                <li>Volte aqui e clique em <strong>"▶️ INICIAR APRESENTAÇÃO"</strong></li>
+                <li>A automação vai navegar por todas as páginas automaticamente</li>
+                <li>Quando terminar, pare a gravação no OBS</li>
+            </ol>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" id="btnStart" onclick="startPresentation()">
+                ▶️ INICIAR APRESENTAÇÃO (3:30)
+            </button>
+            <button class="btn btn-stop" id="btnStop" onclick="stopPresentation()" disabled>
+                ⏹️ PARAR
+            </button>
+            
+            <div class="timer" id="timer">00:00 / 03:30</div>
+            
+            <div class="status">
+                <h3>📍 Cena Atual</h3>
+                <p id="currentScene">Aguardando início...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            
+            <div class="scene-list" id="sceneList"></div>
+        </div>
+        
+        <div class="countdown" id="countdown">5</div>
+        
+        <div class="preview-container">
+            <h3 style="color: #c9a227; margin-bottom: 1rem;">🖥️ Preview (Grave esta área)</h3>
+            <iframe id="siteFrame" src="https://mensageirosdecristo.com"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Configuração das cenas com tempos em segundos
+        const scenes = [
+            { name: "Abertura - Home", url: "https://mensageirosdecristo.com/", duration: 15, scroll: false },
+            { name: "Tema do Ano", url: "https://mensageirosdecristo.com/", duration: 15, scroll: true, scrollTo: 400 },
+            { name: "Sobre a Igreja", url: "https://mensageirosdecristo.com/sobre.html", duration: 20, scroll: true },
+            { name: "Ministérios", url: "https://mensageirosdecristo.com/ministerios.html", duration: 30, scroll: true },
+            { name: "ADMC Kids", url: "https://mensageirosdecristo.com/admc-kids.html", duration: 15, scroll: true },
+            { name: "Mocidade SamTeen", url: "https://mensageirosdecristo.com/samteen.html", duration: 15, scroll: true },
+            { name: "Congregações", url: "https://mensageirosdecristo.com/filiais.html", duration: 15, scroll: true },
+            { name: "Dízimos e Ofertas", url: "https://mensageirosdecristo.com/dizimos.html", duration: 20, scroll: true },
+            { name: "Oração e Contato", url: "https://mensageirosdecristo.com/oracao-contato.html", duration: 20, scroll: true },
+            { name: "Mídia", url: "https://mensageirosdecristo.com/midia.html", duration: 15, scroll: true },
+            { name: "Encerramento - Home", url: "https://mensageirosdecristo.com/", duration: 30, scroll: false }
+        ];
+
+        let currentSceneIndex = 0;
+        let isRunning = false;
+        let elapsedTime = 0;
+        let timerInterval;
+        let sceneTimeout;
+        
+        const totalDuration = scenes.reduce((acc, s) => acc + s.duration, 0);
+
+        // Renderizar lista de cenas
+        function renderSceneList() {
+            const list = document.getElementById('sceneList');
+            list.innerHTML = scenes.map((scene, index) => `
+                <div class="scene-item" id="scene-${index}">
+                    <span>${index + 1}. ${scene.name}</span>
+                    <span>${scene.duration}s</span>
+                </div>
+            `).join('');
+        }
+
+        // Atualizar timer
+        function updateTimer() {
+            elapsedTime++;
+            const mins = Math.floor(elapsedTime / 60).toString().padStart(2, '0');
+            const secs = (elapsedTime % 60).toString().padStart(2, '0');
+            const totalMins = Math.floor(totalDuration / 60).toString().padStart(2, '0');
+            const totalSecs = (totalDuration % 60).toString().padStart(2, '0');
+            document.getElementById('timer').textContent = `${mins}:${secs} / ${totalMins}:${totalSecs}`;
+            
+            const progress = (elapsedTime / totalDuration) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        // Executar cena
+        function playScene(index) {
+            if (index >= scenes.length || !isRunning) {
+                stopPresentation();
+                return;
+            }
+
+            currentSceneIndex = index;
+            const scene = scenes[index];
+            
+            // Atualizar UI
+            document.getElementById('currentScene').textContent = scene.name;
+            document.querySelectorAll('.scene-item').forEach((el, i) => {
+                el.classList.remove('active');
+                if (i < index) el.classList.add('done');
+            });
+            document.getElementById(`scene-${index}`).classList.add('active');
+            
+            // Carregar página
+            const iframe = document.getElementById('siteFrame');
+            iframe.src = scene.url;
+            
+            // Scroll suave após carregar
+            if (scene.scroll) {
+                setTimeout(() => {
+                    try {
+                        const scrollAmount = scene.scrollTo || iframe.contentWindow.document.body.scrollHeight;
+                        smoothScroll(iframe, scrollAmount, scene.duration * 1000 - 2000);
+                    } catch(e) {
+                        console.log('Cross-origin scroll não permitido');
+                    }
+                }, 1000);
+            }
+            
+            // Próxima cena
+            sceneTimeout = setTimeout(() => playScene(index + 1), scene.duration * 1000);
+        }
+
+        // Scroll suave no iframe
+        function smoothScroll(iframe, target, duration) {
+            try {
+                const start = iframe.contentWindow.scrollY || 0;
+                const distance = target - start;
+                const startTime = performance.now();
+                
+                function scroll() {
+                    const elapsed = performance.now() - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const easeProgress = 1 - Math.pow(1 - progress, 3);
+                    
+                    iframe.contentWindow.scrollTo(0, start + (distance * easeProgress));
+                    
+                    if (progress < 1 && isRunning) {
+                        requestAnimationFrame(scroll);
+                    }
+                }
+                scroll();
+            } catch(e) {
+                console.log('Scroll não disponível');
+            }
+        }
+
+        // Iniciar apresentação
+        function startPresentation() {
+            const countdown = document.getElementById('countdown');
+            countdown.style.display = 'block';
+            let count = 5;
+            
+            const countInterval = setInterval(() => {
+                countdown.textContent = count;
+                count--;
+                
+                if (count < 0) {
+                    clearInterval(countInterval);
+                    countdown.style.display = 'none';
+                    
+                    isRunning = true;
+                    elapsedTime = 0;
+                    currentSceneIndex = 0;
+                    
+                    document.getElementById('btnStart').disabled = true;
+                    document.getElementById('btnStop').disabled = false;
+                    
+                    timerInterval = setInterval(updateTimer, 1000);
+                    renderSceneList();
+                    playScene(0);
+                }
+            }, 1000);
+        }
+
+        // Parar apresentação
+        function stopPresentation() {
+            isRunning = false;
+            clearInterval(timerInterval);
+            clearTimeout(sceneTimeout);
+            
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('btnStop').disabled = true;
+            document.getElementById('currentScene').textContent = 'Apresentação finalizada!';
+        }
+
+        // Inicializar
+        renderSceneList();
+    </script>
+</body>
+</html>

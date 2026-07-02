@@ -12,9 +12,38 @@ if (menuToggle) {
         menuToggle.classList.toggle('active');
     });
 
-    // Fechar menu ao clicar em um link
-    const navLinks = navMenu.querySelectorAll('a');
+    // Dropdown toggle no mobile
+    const dropdowns = navMenu.querySelectorAll('.dropdown');
+    dropdowns.forEach(dropdown => {
+        const link = dropdown.querySelector(':scope > a');
+        link.addEventListener('click', (e) => {
+            // Só ativa o toggle se estiver em mobile (menu hamburger visível)
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                dropdown.classList.toggle('active');
+                // Fechar outros dropdowns
+                dropdowns.forEach(other => {
+                    if (other !== dropdown) {
+                        other.classList.remove('active');
+                    }
+                });
+            }
+        });
+    });
+
+    // Fechar menu ao clicar em um link (exceto dropdown principal)
+    const navLinks = navMenu.querySelectorAll('.dropdown-menu a');
     navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            menuToggle.classList.remove('active');
+            dropdowns.forEach(d => d.classList.remove('active'));
+        });
+    });
+
+    // Fechar menu ao clicar em links que não são dropdown
+    const directLinks = navMenu.querySelectorAll(':scope > li:not(.dropdown) > a');
+    directLinks.forEach(link => {
         link.addEventListener('click', () => {
             navMenu.classList.remove('active');
             menuToggle.classList.remove('active');

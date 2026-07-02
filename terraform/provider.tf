@@ -10,9 +10,8 @@ terraform {
 }
 
 provider "aws" {
-  region     = var.aws_region
-  access_key = var.aws_access_key
-  secret_key = var.aws_secret_key
+  region  = var.aws_region
+  profile = "admc-aws"
 
   default_tags {
     tags = {
@@ -26,10 +25,9 @@ provider "aws" {
 
 # Provider adicional para us-east-1 (requerido para ACM com CloudFront)
 provider "aws" {
-  alias      = "us_east_1"
-  region     = "us-east-1"
-  access_key = var.aws_access_key
-  secret_key = var.aws_secret_key
+  alias   = "us_east_1"
+  region  = "us-east-1"
+  profile = "admc-aws"
 
   default_tags {
     tags = {

@@ -4,7 +4,7 @@
 
 output "website_url" {
   description = "URL do site (CloudFront)"
-  value       = "https://${aws_cloudfront_distribution.website.domain_name}"
+  value       = var.domain_name != "" ? "https://${var.domain_name}" : "https://${aws_cloudfront_distribution.website.domain_name}"
 }
 
 output "cloudfront_distribution_id" {
@@ -38,6 +38,26 @@ output "aws_region" {
 }
 
 # ========================================
+# CERTIFICADO SSL (ACM)
+# ========================================
+
+output "acm_certificate_arn" {
+  description = "ARN do certificado SSL"
+  value       = var.domain_name != "" ? aws_acm_certificate.website[0].arn : "Domínio não configurado"
+}
+
+output "acm_certificate_status" {
+  description = "Status do certificado SSL"
+  value       = var.domain_name != "" ? aws_acm_certificate.website[0].status : "N/A"
+}
+
+output "acm_domain_validation_options" {
+  description = "Registros DNS para validação do certificado (adicionar no GoDaddy)"
+  value       = var.domain_name != "" ? aws_acm_certificate.website[0].domain_validation_options : []
+  sensitive   = false
+}
+
+# ========================================
 # INSTRUÇÕES PÓS-DEPLOY
 # ========================================
 
@@ -49,34 +69,22 @@ output "next_steps" {
     ✅ INFRAESTRUTURA CRIADA COM SUCESSO!
     ========================================
     
-    🌐 URL do Site: https://${aws_cloudfront_distribution.website.domain_name}
+    🌐 CloudFront: https://${aws_cloudfront_distribution.website.domain_name}
     📦 Bucket S3: ${aws_s3_bucket.website.id}
     🚀 CloudFront ID: ${aws_cloudfront_distribution.website.id}
     
     📋 PRÓXIMOS PASSOS:
     
-    1️⃣  Fazer upload do site:
-       cd ..
-       ./scripts/deploy.sh
-    
-    2️⃣  Configurar domínio personalizado (opcional):
-       - Registre um domínio gratuito em: freenom.com ou afraid.org
-       - Adicione o domain_name no terraform.tfvars
-       - Execute: terraform apply
-    
-    3️⃣  Monitoramento:
-       - CloudWatch: https://console.aws.amazon.com/cloudwatch
-       - WAF Dashboard: https://console.aws.amazon.com/wafv2
-    
-    4️⃣  Atualizações do site:
-       - Edite os arquivos em website/
-       - Execute: ./scripts/deploy.sh
-    
-    ⚠️  IMPORTANTE:
-    - Mantenha suas credenciais AWS seguras
-    - Adicione terraform.tfvars ao .gitignore
-    - Monitore o Free Tier: https://console.aws.amazon.com/billing
+    1️⃣  Verificar outputs: terraform output
+    2️⃣  Configurar DNS no GoDaddy (ver acm_domain_validation_options)
+    3️⃣  Aguardar validação do certificado (~5-30 min)
+    4️⃣  Fazer deploy: ./scripts/deploy.sh
     
     ========================================
   EOT
+}
+
+output "cloudfront_cname_target" {
+  description = "Use este valor para configurar CNAME no GoDaddy"
+  value       = aws_cloudfront_distribution.website.domain_name
 }

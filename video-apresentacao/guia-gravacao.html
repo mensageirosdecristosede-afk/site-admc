@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Gravação - ADMC</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0d1117;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .header h1 { color: #c9a227; font-size: 1.5rem; }
+        
+        .timer-container {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 1rem;
+            width: 100%;
+            max-width: 500px;
+        }
+        .main-timer {
+            font-size: 5rem;
+            font-family: 'Courier New', monospace;
+            color: #c9a227;
+            text-shadow: 0 0 20px rgba(201, 162, 39, 0.5);
+        }
+        .scene-timer {
+            font-size: 2rem;
+            color: #58a6ff;
+            margin-top: 0.5rem;
+        }
+        .scene-timer.warning { color: #f0883e; }
+        .scene-timer.critical { color: #f85149; animation: pulse 0.5s infinite; }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .current-scene {
+            background: #c9a227;
+            color: #0d1117;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            width: 100%;
+            max-width: 500px;
+        }
+        .current-scene h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .current-scene .url {
+            font-family: monospace;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.5rem;
+            border-radius: 6px;
+            word-break: break-all;
+        }
+        .current-scene .action {
+            margin-top: 0.75rem;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .next-scene {
+            background: #21262d;
+            padding: 1rem;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #58a6ff;
+        }
+        .next-scene h3 { color: #58a6ff; font-size: 1rem; margin-bottom: 0.25rem; }
+        .next-scene p { opacity: 0.7; font-size: 0.9rem; }
+        
+        .controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .btn-start { background: #238636; color: white; }
+        .btn-pause { background: #f0883e; color: white; }
+        .btn-reset { background: #f85149; color: white; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        .progress-container {
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 1rem;
+        }
+        .progress-bar {
+            height: 8px;
+            background: #21262d;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c9a227, #238636);
+            transition: width 0.5s;
+        }
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+            opacity: 0.7;
+        }
+        
+        .scene-list {
+            width: 100%;
+            max-width: 500px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .scene-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 0.25rem;
+            font-size: 0.85rem;
+        }
+        .scene-item.done { background: #238636; opacity: 0.6; }
+        .scene-item.current { background: #c9a227; color: #0d1117; font-weight: bold; }
+        .scene-item.pending { background: #21262d; opacity: 0.7; }
+        
+        .instructions {
+            background: #161b22;
+            padding: 1rem;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            font-size: 0.85rem;
+            border: 1px solid #30363d;
+        }
+        .instructions h4 { color: #c9a227; margin-bottom: 0.5rem; }
+        .instructions ol { margin-left: 1.25rem; }
+        .instructions li { margin-bottom: 0.25rem; }
+        
+        audio { display: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎬 Guia de Gravação - Site ADMC</h1>
+    </div>
+    
+    <div class="timer-container">
+        <div class="main-timer" id="mainTimer">00:00</div>
+        <div class="scene-timer" id="sceneTimer">Cena: --s</div>
+    </div>
+    
+    <div class="current-scene" id="currentSceneBox">
+        <h2 id="sceneName">Aguardando início...</h2>
+        <div class="url" id="sceneUrl">-</div>
+        <div class="action" id="sceneAction">Clique em INICIAR</div>
+    </div>
+    
+    <div class="next-scene" id="nextSceneBox">
+        <h3>⏭️ Próxima:</h3>
+        <p id="nextSceneName">-</p>
+    </div>
+    
+    <div class="controls">
+        <button class="btn btn-start" id="btnStart" onclick="startTimer()">▶️ INICIAR</button>
+        <button class="btn btn-pause" id="btnPause" onclick="pauseTimer()" disabled>⏸️ PAUSAR</button>
+        <button class="btn btn-reset" id="btnReset" onclick="resetTimer()">🔄 RESET</button>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-text">
+            <span id="progressCurrent">Cena 0/11</span>
+            <span id="progressTotal">Total: 03:30</span>
+        </div>
+    </div>
+    
+    <div class="scene-list" id="sceneList"></div>
+    
+    <div class="instructions">
+        <h4>📋 Como usar:</h4>
+        <ol>
+            <li>Abra o site <strong>mensageirosdecristo.com</strong> em outra aba/tela</li>
+            <li>Inicie gravação no <strong>OBS</strong> (capture a aba do site)</li>
+            <li>Clique em <strong>INICIAR</strong> aqui e siga as instruções</li>
+            <li>Navegue pelo site seguindo os tempos indicados</li>
+        </ol>
+    </div>
+    
+    <!-- Som de alerta -->
+    <audio id="alertSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2teleAkAZML/5GwCBFSp5NxvCgVJnODZdxAJQJXe13sdCzqO29VsJQ02ht3UbjoPMn/c0nQ/markup" type="audio/wav">
+    </audio>
+
+    <script>
+        const scenes = [
+            { name: "1. Home + Tema 2026", url: "mensageirosdecristo.com", duration: 20, action: "Tela inicial, scroll até tema 2026" },
+            { name: "2. Sobre a Igreja", url: "sobre.html", duration: 15, action: "Scroll pela página" },
+            { name: "3. Ministérios (visão geral)", url: "ministerios.html", duration: 15, action: "Mostrar os cards principais" },
+            { name: "4. ADMC Kids", url: "admc-kids.html", duration: 12, action: "Scroll mostrando fotos" },
+            { name: "5. Mocidade SamTeen", url: "samteen.html", duration: 12, action: "Scroll rápido" },
+            { name: "6. União Masculina", url: "uniao-masculina.html", duration: 10, action: "Scroll rápido" },
+            { name: "7. União Feminina", url: "uniao-feminina.html", duration: 10, action: "Scroll rápido" },
+            { name: "8. Restaurados Pela Graça", url: "restaurados.html", duration: 10, action: "Scroll rápido" },
+            { name: "9. Orquestra Lira de Davi", url: "lira-de-davi.html", duration: 10, action: "Scroll rápido" },
+            { name: "10. Grupo Ritmos", url: "grupo-ritmos.html", duration: 10, action: "Scroll rápido" },
+            { name: "11. Assistência Social", url: "assistencia-social.html", duration: 10, action: "Scroll rápido" },
+            { name: "12. Missões", url: "missoes.html", duration: 10, action: "Scroll rápido" },
+            { name: "13. EBD", url: "ebd.html", duration: 10, action: "Scroll rápido" },
+            { name: "14. Escola de Teologia", url: "escola-teologia.html", duration: 10, action: "Scroll rápido" },
+            { name: "15. NOE - Culto no Lar", url: "noe.html", duration: 10, action: "Scroll rápido" },
+            { name: "16. Congresso ADMC", url: "congresso.html", duration: 12, action: "Scroll mostrando fotos" },
+            { name: "17. Congregações", url: "filiais.html", duration: 15, action: "Mostrar mapa e lista" },
+            { name: "18. Dízimos e Ofertas", url: "dizimos.html", duration: 15, action: "Destaque no QR Code PIX" },
+            { name: "19. Oração e Contato", url: "oracao-contato.html", duration: 15, action: "Formulário e contatos" },
+            { name: "20. Mídia", url: "midia.html", duration: 12, action: "Mostrar vídeos/transmissões" },
+            { name: "21. Encerramento", url: "mensageirosdecristo.com", duration: 20, action: "Voltar para home, mostrar logo" }
+        ];
+        
+        const totalDuration = scenes.reduce((s, c) => s + c.duration, 0);
+        let currentScene = 0;
+        let elapsedTotal = 0;
+        let elapsedScene = 0;
+        let isRunning = false;
+        let interval = null;
+        
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+        
+        function renderSceneList() {
+            const list = document.getElementById('sceneList');
+            list.innerHTML = scenes.map((s, i) => {
+                let cls = 'pending';
+                if (i < currentScene) cls = 'done';
+                if (i === currentScene) cls = 'current';
+                return `<div class="scene-item ${cls}"><span>${s.name}</span><span>${s.duration}s</span></div>`;
+            }).join('');
+        }
+        
+        function updateDisplay() {
+            const scene = scenes[currentScene];
+            const remaining = scene.duration - elapsedScene;
+            
+            // Timer principal
+            document.getElementById('mainTimer').textContent = formatTime(elapsedTotal);
+            
+            // Timer da cena
+            const sceneTimerEl = document.getElementById('sceneTimer');
+            sceneTimerEl.textContent = `Cena: ${remaining}s`;
+            sceneTimerEl.className = 'scene-timer';
+            if (remaining <= 5) sceneTimerEl.classList.add('critical');
+            else if (remaining <= 10) sceneTimerEl.classList.add('warning');
+            
+            // Cena atual
+            document.getElementById('sceneName').textContent = scene.name;
+            document.getElementById('sceneUrl').textContent = scene.url;
+            document.getElementById('sceneAction').textContent = `📌 ${scene.action}`;
+            
+            // Próxima cena
+            const nextScene = scenes[currentScene + 1];
+            document.getElementById('nextSceneName').textContent = nextScene 
+                ? `${nextScene.name} (${nextScene.url})` 
+                : 'Fim da gravação!';
+            
+            // Progresso
+            document.getElementById('progressFill').style.width = `${(elapsedTotal / totalDuration) * 100}%`;
+            document.getElementById('progressCurrent').textContent = `Cena ${currentScene + 1}/${scenes.length}`;
+            
+            renderSceneList();
+        }
+        
+        function tick() {
+            if (!isRunning) return;
+            
+            elapsedTotal++;
+            elapsedScene++;
+            
+            const scene = scenes[currentScene];
+            
+            // Alerta sonoro nos últimos 3 segundos
+            if (scene.duration - elapsedScene === 3) {
+                playAlert();
+            }
+            
+            // Próxima cena
+            if (elapsedScene >= scene.duration) {
+                currentScene++;
+                elapsedScene = 0;
+                
+                if (currentScene >= scenes.length) {
+                    stopTimer();
+                    document.getElementById('sceneName').textContent = '✅ GRAVAÇÃO CONCLUÍDA!';
+                    document.getElementById('sceneAction').textContent = 'Pare a gravação no OBS';
+                    return;
+                }
+            }
+            
+            updateDisplay();
+        }
+        
+        function playAlert() {
+            // Beep simples usando Web Audio API
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.frequency.value = 800;
+                osc.type = 'sine';
+                gain.gain.value = 0.3;
+                osc.start();
+                setTimeout(() => osc.stop(), 150);
+            } catch(e) {}
+        }
+        
+        function startTimer() {
+            isRunning = true;
+            document.getElementById('btnStart').disabled = true;
+            document.getElementById('btnPause').disabled = false;
+            interval = setInterval(tick, 1000);
+            updateDisplay();
+        }
+        
+        function pauseTimer() {
+            isRunning = false;
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('btnPause').disabled = true;
+            clearInterval(interval);
+        }
+        
+        function stopTimer() {
+            isRunning = false;
+            clearInterval(interval);
+            document.getElementById('btnStart').disabled = true;
+            document.getElementById('btnPause').disabled = true;
+        }
+        
+        function resetTimer() {
+            pauseTimer();
+            currentScene = 0;
+            elapsedTotal = 0;
+            elapsedScene = 0;
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('mainTimer').textContent = '00:00';
+            document.getElementById('sceneTimer').textContent = 'Cena: --s';
+            document.getElementById('sceneName').textContent = 'Aguardando início...';
+            document.getElementById('sceneUrl').textContent = '-';
+            document.getElementById('sceneAction').textContent = 'Clique em INICIAR';
+            document.getElementById('progressFill').style.width = '0%';
+            renderSceneList();
+        }
+        
+        // Inicializar
+        renderSceneList();
+    </script>
+</body>
+</html>

@@ -3,12 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Escola de Teologia - ADMC - Assembleia de Deus Mensageiros de Cristo">
-    <title>Escola de Teologia - ADMC</title>
+    <meta name="description" content="Curso de Teologia CETADEB - Núcleo Credenciado ADMC - Bacharel Livre reconhecido pela CGADB">
+    <title>Curso de Teologia CETADEB - ADMC</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .cetadeb-diferenciais {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .bacharel-vantagens {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        @media (max-width: 1024px) {
+            .cetadeb-diferenciais,
+            .bacharel-vantagens {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .cetadeb-diferenciais,
+            .bacharel-vantagens {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="header">
@@ -39,13 +65,15 @@
                                 <a href="missoes.html">Missões</a>
                                 <a href="noe.html">NOE - Culto no Lar</a>
                                 <a href="ebd.html">EBD</a>
-                                <a href="escola-teologia.html">Escola de Teologia</a>
+                                <a href="escola-teologia.html">Curso de Teologia</a>
                             </div>
                         </li>
                         <li><a href="filiais.html">Filiais</a></li>
                         <li><a href="congresso.html">Congresso</a></li>
                         <li><a href="midia.html">Mídia</a></li>
                         <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="devocional.html">Devocional</a></li>
                         <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
                     </ul>
                 </div>
@@ -53,234 +81,425 @@
         </nav>
     </header>
 
+    <!-- Hero Section -->
     <section class="hero" style="min-height: 50vh; background: linear-gradient(135deg, #1e3a5f 0%, #1a3a2f 50%, #0d2921 100%);">
         <div class="hero-overlay" style="background: linear-gradient(135deg, rgba(30,58,95,0.85) 0%, rgba(26,58,47,0.9) 50%, rgba(13,41,33,0.95) 100%);"></div>
         <div class="hero-content" style="display: flex; flex-direction: column; align-items: center;">
             <div style="width: 120px; height: 120px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; backdrop-filter: blur(10px);">
                 <i class="fas fa-graduation-cap" style="font-size: 3.5rem; color: white;"></i>
             </div>
-            <h1 class="hero-title animate-fade-in">Escola de Teologia</h1>
-            <p class="hero-subtitle animate-fade-in-delay">Formação ministerial e crescimento espiritual</p>
+            <h1 class="hero-title animate-fade-in">Curso de Teologia CETADEB</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Núcleo Credenciado - Bacharel Livre reconhecido pela CGADB</p>
             <p class="hero-verse animate-fade-in-delay-2">"Procura apresentar-te a Deus aprovado, como obreiro que não tem de que se envergonhar, que maneja bem a palavra da verdade" - 2 Timóteo 2:15</p>
         </div>
     </section>
 
-    <!-- Sobre a Escola -->
-    <section class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2><i class="fas fa-university" style="color: #1e3a5f;"></i> Nossa Escola</h2>
-                <p>Formando obreiros para o Reino</p>
-            </div>
-            
-            <div style="max-width: 900px; margin: 0 auto;">
-                <div style="background: linear-gradient(135deg, #e8eef5, #d9e4f0); padding: 2.5rem; border-radius: 16px; margin-bottom: 2rem;">
-                    <p style="font-size: 1.15rem; line-height: 1.9; color: #1e3a5f; margin-bottom: 1.5rem;">
-                        A <strong>Escola de Teologia</strong> da ADMC é um centro de formação ministerial que visa preparar homens e mulheres para o serviço cristão. Oferecemos um ensino sólido e fundamentado nas Escrituras Sagradas, aliando conhecimento teológico à prática ministerial.
-                    </p>
-                    <p style="font-size: 1.15rem; line-height: 1.9; color: #1e3a5f; margin: 0;">
-                        Nosso objetivo é equipar obreiros comprometidos com a sã doutrina, capazes de ensinar, liderar e servir a igreja local com excelência e fidelidade à Palavra de Deus.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cursos -->
+    <!-- Parceria CETADEB -->
     <section class="section" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
         <div class="container">
             <div class="section-header">
-                <h2><i class="fas fa-book" style="color: #1e3a5f;"></i> Grade Curricular</h2>
-                <p>Disciplinas oferecidas</p>
+                <h2><i class="fas fa-handshake" style="color: #c9a227;"></i> Núcleo Credenciado CETADEB</h2>
+                <p>Centro de Educação Teológica das Assembleias de Deus no Brasil</p>
             </div>
             
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto;">
-                
-                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #1e3a5f;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #1e3a5f, #2a4a6f); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-bible" style="color: white;"></i>
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <div style="background: white; padding: 2.5rem; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                    <div style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem;">
+                        <div style="text-align: center;">
+                            <div style="background: linear-gradient(135deg, #1e3a5f, #0d2921); color: white; padding: 1rem 2rem; border-radius: 50px; font-weight: 600;">
+                                <i class="fas fa-certificate"></i> Núcleo Código: 06894
+                            </div>
                         </div>
-                        <h3 style="font-family: 'Poppins', sans-serif; color: #1e3a5f; font-size: 1rem; margin: 0;">Bibliologia</h3>
                     </div>
-                    <p style="color: #5a5a6e; font-size: 0.9rem; line-height: 1.6;">Estudo sobre a origem, inspiração, canonicidade e autoridade das Escrituras.</p>
-                </div>
-
-                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #c9a227;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #c9a227, #d4a84b); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-crown" style="color: white;"></i>
+                    
+                    <p style="font-size: 1.15rem; color: #5a5a6e; line-height: 1.9; text-align: center; margin-bottom: 2rem;">
+                        A <strong>ADMC</strong> é um <strong>núcleo credenciado do CETADEB</strong>, oferecendo cursos de teologia com <strong>certificação reconhecida pela CGADB</strong> 
+                        (Convenção Geral das Assembleias de Deus no Brasil). O CETADEB é reconhecido como a melhor escola de teologia das Assembleias de Deus, 
+                        com mais de <strong>70.000 alunos formados</strong> em todo o Brasil.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                        <div style="text-align: center; padding: 1.5rem; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 12px;">
+                            <i class="fas fa-users" style="font-size: 2rem; color: #2e7d32; margin-bottom: 0.5rem;"></i>
+                            <h4 style="color: #2e7d32; margin-bottom: 0.25rem;">+70.000</h4>
+                            <p style="color: #5a5a6e; font-size: 0.9rem;">Alunos Formados</p>
                         </div>
-                        <h3 style="font-family: 'Poppins', sans-serif; color: #c9a227; font-size: 1rem; margin: 0;">Teologia Própria</h3>
-                    </div>
-                    <p style="color: #5a5a6e; font-size: 0.9rem; line-height: 1.6;">Doutrina de Deus: existência, atributos, Trindade e obras divinas.</p>
-                </div>
-
-                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #dc2626;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #dc2626, #b91c1c); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-cross" style="color: white;"></i>
+                        <div style="text-align: center; padding: 1.5rem; background: linear-gradient(135deg, #e3f2fd, #bbdefb); border-radius: 12px;">
+                            <i class="fas fa-award" style="font-size: 2rem; color: #1565c0; margin-bottom: 0.5rem;"></i>
+                            <h4 style="color: #1565c0; margin-bottom: 0.25rem;">CGADB</h4>
+                            <p style="color: #5a5a6e; font-size: 0.9rem;">Reconhecido</p>
                         </div>
-                        <h3 style="font-family: 'Poppins', sans-serif; color: #dc2626; font-size: 1rem; margin: 0;">Cristologia</h3>
-                    </div>
-                    <p style="color: #5a5a6e; font-size: 0.9rem; line-height: 1.6;">Estudo sobre a pessoa e obra de Jesus Cristo, sua divindade e humanidade.</p>
-                </div>
-
-                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #7c3aed;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #7c3aed, #6d28d9); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-dove" style="color: white;"></i>
+                        <div style="text-align: center; padding: 1.5rem; background: linear-gradient(135deg, #fff3e0, #ffe0b2); border-radius: 12px;">
+                            <i class="fas fa-book-open" style="font-size: 2rem; color: #e65100; margin-bottom: 0.5rem;"></i>
+                            <h4 style="color: #e65100; margin-bottom: 0.25rem;">Atualizado</h4>
+                            <p style="color: #5a5a6e; font-size: 0.9rem;">A cada 2 anos</p>
                         </div>
-                        <h3 style="font-family: 'Poppins', sans-serif; color: #7c3aed; font-size: 1rem; margin: 0;">Pneumatologia</h3>
                     </div>
-                    <p style="color: #5a5a6e; font-size: 0.9rem; line-height: 1.6;">Doutrina do Espírito Santo: personalidade, divindade, dons e frutos.</p>
                 </div>
-
-                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #059669;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #059669, #047857); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-user" style="color: white;"></i>
-                        </div>
-                        <h3 style="font-family: 'Poppins', sans-serif; color: #059669; font-size: 1rem; margin: 0;">Antropologia</h3>
-                    </div>
-                    <p style="color: #5a5a6e; font-size: 0.9rem; line-height: 1.6;">Doutrina do homem: criação, queda, natureza pecaminosa e redenção.</p>
-                </div>
-
-                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #ec4899;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #ec4899, #db2777); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-heart" style="color: white;"></i>
-                        </div>
-                        <h3 style="font-family: 'Poppins', sans-serif; color: #ec4899; font-size: 1rem; margin: 0;">Soteriologia</h3>
-                    </div>
-                    <p style="color: #5a5a6e; font-size: 0.9rem; line-height: 1.6;">Doutrina da salvação: graça, fé, justificação, santificação e glorificação.</p>
-                </div>
-
-                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #0369a1;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #0369a1, #075985); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-church" style="color: white;"></i>
-                        </div>
-                        <h3 style="font-family: 'Poppins', sans-serif; color: #0369a1; font-size: 1rem; margin: 0;">Eclesiologia</h3>
-                    </div>
-                    <p style="color: #5a5a6e; font-size: 0.9rem; line-height: 1.6;">Doutrina da Igreja: natureza, governo, ordenanças e missão.</p>
-                </div>
-
-                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #f59e0b;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-clock" style="color: white;"></i>
-                        </div>
-                        <h3 style="font-family: 'Poppins', sans-serif; color: #f59e0b; font-size: 1rem; margin: 0;">Escatologia</h3>
-                    </div>
-                    <p style="color: #5a5a6e; font-size: 0.9rem; line-height: 1.6;">Doutrina das últimas coisas: arrebatamento, tribulação, milênio e eternidade.</p>
-                </div>
-
-                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #14b8a6;">
-                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                        <div style="width: 45px; height: 45px; background: linear-gradient(135deg, #14b8a6, #0d9488); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-                            <i class="fas fa-search" style="color: white;"></i>
-                        </div>
-                        <h3 style="font-family: 'Poppins', sans-serif; color: #14b8a6; font-size: 1rem; margin: 0;">Hermenêutica</h3>
-                    </div>
-                    <p style="color: #5a5a6e; font-size: 0.9rem; line-height: 1.6;">Princípios e métodos de interpretação bíblica para pregação e ensino.</p>
-                </div>
-                
             </div>
         </div>
     </section>
 
-    <!-- Informações -->
+    <!-- Cursos Disponíveis -->
     <section class="section">
         <div class="container">
             <div class="section-header">
-                <h2><i class="fas fa-info-circle" style="color: #1e3a5f;"></i> Informações</h2>
-                <p>Detalhes do curso</p>
+                <h2><i class="fas fa-book-reader" style="color: #1e3a5f;"></i> Cursos Disponíveis</h2>
+                <p>Formação completa em diferentes níveis</p>
             </div>
             
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto;">
                 
-                <div style="background: linear-gradient(135deg, #e8eef5, #d9e4f0); padding: 2rem; border-radius: 16px; text-align: center;">
-                    <i class="fas fa-calendar-alt" style="font-size: 2.5rem; color: #1e3a5f; margin-bottom: 1rem;"></i>
-                    <h3 style="font-family: 'Poppins', sans-serif; color: #1e3a5f; margin-bottom: 0.5rem;">Duração</h3>
-                    <p style="color: #5a5a6e; font-size: 1.1rem;">2 anos (4 semestres)</p>
+                <!-- Curso Básico -->
+                <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: transform 0.3s ease;">
+                    <div style="background: linear-gradient(135deg, #4caf50, #388e3c); color: white; padding: 1.5rem; text-align: center;">
+                        <i class="fas fa-seedling" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i>
+                        <h3 style="font-size: 1.5rem; margin: 0;">Curso Básico</h3>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 0.75rem;">
+                                <i class="fas fa-book" style="color: #4caf50;"></i>
+                                <span><strong>17</strong> módulos</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 0.75rem;">
+                                <i class="fas fa-calendar" style="color: #4caf50;"></i>
+                                <span><strong>20</strong> meses de duração</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.75rem;">
+                                <i class="fas fa-certificate" style="color: #4caf50;"></i>
+                                <span>Certificado de Conclusão</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-
-                <div style="background: linear-gradient(135deg, #fef3c7, #fde68a); padding: 2rem; border-radius: 16px; text-align: center;">
-                    <i class="fas fa-clock" style="font-size: 2.5rem; color: #d97706; margin-bottom: 1rem;"></i>
-                    <h3 style="font-family: 'Poppins', sans-serif; color: #d97706; margin-bottom: 0.5rem;">Horário</h3>
-                    <p style="color: #5a5a6e; font-size: 1.1rem;">Sábados - 14h às 18h</p>
+                
+                <!-- Curso Médio -->
+                <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: transform 0.3s ease;">
+                    <div style="background: linear-gradient(135deg, #2196f3, #1976d2); color: white; padding: 1.5rem; text-align: center;">
+                        <i class="fas fa-book" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i>
+                        <h3 style="font-size: 1.5rem; margin: 0;">Curso Médio</h3>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 0.75rem;">
+                                <i class="fas fa-book" style="color: #2196f3;"></i>
+                                <span><strong>10</strong> módulos</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 0.75rem;">
+                                <i class="fas fa-calendar" style="color: #2196f3;"></i>
+                                <span><strong>11</strong> meses de duração</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.75rem;">
+                                <i class="fas fa-certificate" style="color: #2196f3;"></i>
+                                <span>Certificado de Conclusão</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-
-                <div style="background: linear-gradient(135deg, #dcfce7, #bbf7d0); padding: 2rem; border-radius: 16px; text-align: center;">
-                    <i class="fas fa-users" style="font-size: 2.5rem; color: #16a34a; margin-bottom: 1rem;"></i>
-                    <h3 style="font-family: 'Poppins', sans-serif; color: #16a34a; margin-bottom: 0.5rem;">Público</h3>
-                    <p style="color: #5a5a6e; font-size: 1.1rem;">Membros e obreiros</p>
+                
+                <!-- Curso Avançado -->
+                <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transition: transform 0.3s ease;">
+                    <div style="background: linear-gradient(135deg, #9c27b0, #7b1fa2); color: white; padding: 1.5rem; text-align: center;">
+                        <i class="fas fa-star" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i>
+                        <h3 style="font-size: 1.5rem; margin: 0;">Curso Avançado</h3>
+                    </div>
+                    <div style="padding: 1.5rem;">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 0.75rem;">
+                                <i class="fas fa-book" style="color: #9c27b0;"></i>
+                                <span><strong>12</strong> módulos</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 0.75rem;">
+                                <i class="fas fa-calendar" style="color: #9c27b0;"></i>
+                                <span><strong>14</strong> meses de duração</span>
+                            </li>
+                            <li style="padding: 0.75rem 0; display: flex; align-items: center; gap: 0.75rem;">
+                                <i class="fas fa-certificate" style="color: #9c27b0;"></i>
+                                <span>Certificado de Conclusão</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
                 
             </div>
         </div>
     </section>
 
-    <!-- CTA -->
+    <!-- Destaque Bacharel Livre -->
     <section class="section" style="background: linear-gradient(135deg, #1e3a5f 0%, #0d2921 100%); color: white;">
+        <div class="container">
+            <div class="section-header" style="color: white;">
+                <h2 style="color: white;"><i class="fas fa-crown" style="color: #c9a227;"></i> Bacharel Livre em Teologia</h2>
+                <p style="color: rgba(255,255,255,0.8);">O curso mais completo - Reconhecido pela CGADB</p>
+            </div>
+            
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 20px; padding: 2.5rem; border: 1px solid rgba(255,255,255,0.2);">
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div style="text-align: center; padding: 1.5rem; background: rgba(201, 162, 39, 0.2); border-radius: 12px; border: 1px solid rgba(201, 162, 39, 0.3);">
+                            <i class="fas fa-book-open" style="font-size: 2rem; color: #c9a227; margin-bottom: 0.5rem;"></i>
+                            <h4 style="font-size: 2rem; margin: 0; color: #c9a227;">39</h4>
+                            <p style="opacity: 0.9; font-size: 0.9rem; margin: 0;">Módulos</p>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: rgba(201, 162, 39, 0.2); border-radius: 12px; border: 1px solid rgba(201, 162, 39, 0.3);">
+                            <i class="fas fa-clock" style="font-size: 2rem; color: #c9a227; margin-bottom: 0.5rem;"></i>
+                            <h4 style="font-size: 2rem; margin: 0; color: #c9a227;">3.060</h4>
+                            <p style="opacity: 0.9; font-size: 0.9rem; margin: 0;">Horas</p>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: rgba(201, 162, 39, 0.2); border-radius: 12px; border: 1px solid rgba(201, 162, 39, 0.3);">
+                            <i class="fas fa-calendar-alt" style="font-size: 2rem; color: #c9a227; margin-bottom: 0.5rem;"></i>
+                            <h4 style="font-size: 2rem; margin: 0; color: #c9a227;">13</h4>
+                            <p style="opacity: 0.9; font-size: 0.9rem; margin: 0;">Meses</p>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.95;">
+                            O <strong>Bacharel Livre em Teologia</strong> é o curso mais completo oferecido pelo CETADEB. 
+                            Com <strong>39 módulos</strong> e <strong>3.060 horas</strong> de estudo, em apenas <strong>13 meses</strong> você terá 
+                            uma formação teológica sólida e reconhecida pela Convenção Geral das Assembleias de Deus no Brasil.
+                        </p>
+                    </div>
+                    
+                    <h4 style="text-align: center; margin-bottom: 1.5rem; color: #c9a227;"><i class="fas fa-check-circle"></i> Vantagens do Bacharel Livre</h4>
+                    
+                    <div class="bacharel-vantagens">
+                        <div style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                            <i class="fas fa-video" style="color: #c9a227; margin-top: 0.25rem;"></i>
+                            <div>
+                                <strong>Videoaulas</strong>
+                                <p style="opacity: 0.8; font-size: 0.9rem; margin: 0.25rem 0 0 0;">Acesso às aulas em vídeo para melhor aprendizado</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                            <i class="fas fa-key" style="color: #c9a227; margin-top: 0.25rem;"></i>
+                            <div>
+                                <strong>Credencial do Aluno</strong>
+                                <p style="opacity: 0.8; font-size: 0.9rem; margin: 0.25rem 0 0 0;">Credencial para identificação durante o curso</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                            <i class="fas fa-file-alt" style="color: #c9a227; margin-top: 0.25rem;"></i>
+                            <div>
+                                <strong>Certificado Rápido</strong>
+                                <p style="opacity: 0.8; font-size: 0.9rem; margin: 0.25rem 0 0 0;">Emissão em até 60 dias após conclusão</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                            <i class="fas fa-sync-alt" style="color: #c9a227; margin-top: 0.25rem;"></i>
+                            <div>
+                                <strong>Conteúdo Atualizado</strong>
+                                <p style="opacity: 0.8; font-size: 0.9rem; margin: 0.25rem 0 0 0;">Material revisado a cada 2 anos</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por que estudar conosco -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-question-circle" style="color: #1e3a5f;"></i> Por que estudar no CETADEB?</h2>
+                <p>Diferenciais que fazem a diferença</p>
+            </div>
+            
+            <div class="cetadeb-diferenciais">
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-left: 4px solid #c9a227;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #c9a227, #b8930f); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-trophy" style="color: white; font-size: 1.25rem;"></i>
+                        </div>
+                        <h3 style="color: #1e3a5f; font-size: 1.1rem; margin: 0;">Melhor Escola de Teologia</h3>
+                    </div>
+                    <p style="color: #5a5a6e; line-height: 1.7;">
+                        Reconhecida como a melhor escola de teologia das Assembleias de Deus no Brasil pela qualidade do ensino.
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-left: 4px solid #2e7d32;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #4caf50, #388e3c); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-check-double" style="color: white; font-size: 1.25rem;"></i>
+                        </div>
+                        <h3 style="color: #1e3a5f; font-size: 1.1rem; margin: 0;">Reconhecimento CGADB</h3>
+                    </div>
+                    <p style="color: #5a5a6e; line-height: 1.7;">
+                        Certificado reconhecido pela Convenção Geral das Assembleias de Deus no Brasil, com validade nacional.
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-left: 4px solid #1565c0;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #2196f3, #1976d2); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-laptop" style="color: white; font-size: 1.25rem;"></i>
+                        </div>
+                        <h3 style="color: #1e3a5f; font-size: 1.1rem; margin: 0;">Metodologia Moderna</h3>
+                    </div>
+                    <p style="color: #5a5a6e; line-height: 1.7;">
+                        Material didático de qualidade com videoaulas e recursos digitais para complementar os estudos.
+                    </p>
+                </div>
+                
+                <div style="background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border-left: 4px solid #e65100;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff9800, #f57c00); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-users-cog" style="color: white; font-size: 1.25rem;"></i>
+                        </div>
+                        <h3 style="color: #1e3a5f; font-size: 1.1rem; margin: 0;">Acompanhamento Local</h3>
+                    </div>
+                    <p style="color: #5a5a6e; line-height: 1.7;">
+                        Estudando em nosso núcleo você terá acompanhamento pastoral e suporte da nossa equipe.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA de Matrícula -->
+    <section class="section" style="background: linear-gradient(135deg, #c9a227 0%, #b8930f 100%); color: white;">
         <div class="container" style="text-align: center;">
-            <h2 style="font-family: 'Poppins', sans-serif; font-size: 2rem; margin-bottom: 1rem;">Matricule-se!</h2>
-            <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.95; max-width: 600px; margin-left: auto; margin-right: auto;">
-                Invista em sua formação ministerial. Procure a secretaria da igreja para mais informações sobre matrículas e mensalidades.
+            <h2 style="font-size: 2.2rem; margin-bottom: 1rem;">Faça sua Matrícula!</h2>
+            <p style="font-size: 1.15rem; margin-bottom: 2rem; opacity: 0.95; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Invista em sua formação ministerial. Matricule-se agora e tenha acesso a uma formação teológica de qualidade 
+                reconhecida em todo o Brasil.
             </p>
-            <a href="oracao-contato.html" style="display: inline-flex; align-items: center; gap: 0.75rem; background: #c9a227; color: white; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);" onmouseover="this.style.transform='translateY(-3px)';" onmouseout="this.style.transform='translateY(0)';">
-                <i class="fas fa-envelope"></i> Entre em Contato
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin-bottom: 2rem;">
+                <a href="http://www.cetadeb.com.br/matricula-do-aluno-nucleo/?codnucleo=06894" target="_blank" style="display: inline-flex; align-items: center; gap: 0.75rem; background: white; color: #1e3a5f; padding: 1.1rem 2.5rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.2)';">
+                    <i class="fas fa-user-plus"></i> Matricular-se Agora
+                </a>
+                <a href="https://www.cetadeb.com.br/" target="_blank" style="display: inline-flex; align-items: center; gap: 0.75rem; background: transparent; color: white; padding: 1.1rem 2.5rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; text-decoration: none; border: 2px solid white; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255,255,255,0.1)';" onmouseout="this.style.background='transparent';">
+                    <i class="fas fa-external-link-alt"></i> Conhecer o CETADEB
+                </a>
+            </div>
+            
+            <p style="font-size: 0.95rem; opacity: 0.85;">
+                <i class="fas fa-info-circle"></i> Para mais informações, entre em contato com a secretaria da igreja
+            </p>
+        </div>
+    </section>
+
+    <!-- Informações do Curso Presencial -->
+    <section class="section" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-church" style="color: #1e3a5f;"></i> Curso Presencial na ADMC SEDE</h2>
+                <p>Formação teológica de qualidade em Valparaíso de Goiás</p>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: white; padding: 2.5rem; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); text-align: center;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #1e3a5f, #0d2921); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-map-marker-alt" style="font-size: 2rem; color: white;"></i>
+                    </div>
+                    
+                    <h3 style="color: #1e3a5f; font-size: 1.5rem; margin-bottom: 1rem;">Aulas Presenciais</h3>
+                    
+                    <p style="font-size: 1.1rem; color: #5a5a6e; line-height: 1.8; margin-bottom: 1.5rem;">
+                        O curso de Teologia CETADEB é ministrado de forma <strong>presencial</strong> em nossa igreja <strong>ADMC SEDE</strong>, 
+                        sendo acessível para todo o campo e comunidade de <strong>Valparaíso de Goiás</strong> e entorno.
+                    </p>
+                    
+                    <div style="background: linear-gradient(135deg, #25d366, #128c7e); color: white; padding: 1.5rem 2rem; border-radius: 16px; margin-top: 1.5rem;">
+                        <h4 style="margin-bottom: 0.75rem;"><i class="fab fa-whatsapp"></i> Informações e Matrículas</h4>
+                        <p style="font-size: 1rem; opacity: 0.95; margin-bottom: 1rem;">Entre em contato com o responsável pelo curso:</p>
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                            <span style="font-size: 1.1rem;"><strong>Pr. Marcos</strong></span>
+                            <a href="https://wa.me/5561984671292" target="_blank" style="display: inline-flex; align-items: center; gap: 0.5rem; background: white; color: #128c7e; padding: 0.75rem 1.5rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+                                <i class="fab fa-whatsapp"></i> (61) 98467-1292
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="section">
+        <div class="container" style="text-align: center;">
+            <div class="section-header">
+                <h2><i class="fas fa-envelope" style="color: #1e3a5f;"></i> Dúvidas?</h2>
+                <p>Entre em contato conosco</p>
+            </div>
+            
+            <p style="font-size: 1.1rem; color: #5a5a6e; max-width: 600px; margin: 0 auto 2rem;">
+                Se você tem dúvidas sobre os cursos, matrículas ou quer saber mais sobre o funcionamento do núcleo, 
+                entre em contato conosco. Teremos prazer em ajudá-lo!
+            </p>
+            
+            <a href="oracao-contato.html" style="display: inline-flex; align-items: center; gap: 0.75rem; background: linear-gradient(135deg, #1e3a5f, #0d2921); color: white; padding: 1rem 2rem; border-radius: 50px; font-size: 1.1rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);" onmouseover="this.style.transform='translateY(-3px)';" onmouseout="this.style.transform='translateY(0)';">
+                <i class="fas fa-comments"></i> Fale Conosco
             </a>
         </div>
     </section>
 
     <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>ADMC</h4>
-                    <p>Assembleia de Deus Mensageiros de Cristo</p>
-                    <p>Valparaíso de Goiás - GO</p>
-                </div>
-                
-                <div class="footer-col">
-                    <h4>Links Rápidos</h4>
-                    <ul>
-                        <li><a href="sobre.html">Sobre Nós</a></li>
-                        <li><a href="ministerios.html">Ministérios</a></li>
-                        <li><a href="midia.html">Mídia</a></li>
-                        <li><a href="oracao-contato.html">Oração e Contato</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-col">
-                    <h4>Horários</h4>
-                    <ul>
-                        <li>Domingo: 09:00 e 18:00</li>
-                        <li>Terça: 19:30</li>
-                        <li>Quinta: 19:30</li>
-                        <li>Sábado: 18:00</li>
-                    </ul>
-                </div>
-                
-                <div class="footer-col">
-                    <h4>Redes Sociais</h4>
-                    <div class="social-links">
-                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
-                        <a href="https://youtube.com/@ADMCSede" target="_blank"><i class="fab fa-youtube"></i></a>
+        <div class="footer-main">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col footer-about">
+                        <div class="footer-logo">
+                            <img src="assets/img/logo.png" alt="ADMC Logo" class="footer-logo-img">
+                            <span>ADMC</span>
+                        </div>
+                        <p>Assembleia de Deus Mensageiros de Cristo - Levando esperança e transformando vidas através do Evangelho de Cristo.</p>
+                        <div class="footer-social">
+                            <a href="https://instagram.com/admcsede" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/admcsedeface" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="https://youtube.com/@ADMCSede" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Links Rápidos</h4>
+                        <ul>
+                            <li><a href="index.html">Início</a></li>
+                            <li><a href="sobre.html">Sobre Nós</a></li>
+                            <li><a href="ministerios.html">Ministérios</a></li>
+                            <li><a href="midia.html">Mídia</a></li>
+                            <li><a href="oracao-contato.html">Oração e Contato</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Horários de Culto</h4>
+                        <ul class="horarios-list">
+                            <li><i class="far fa-clock"></i> Domingo: 09h e 18h</li>
+                            <li><i class="far fa-clock"></i> Terça: 19h30</li>
+                            <li><i class="far fa-clock"></i> Quarta: 15h (Senhoras)</li>
+                            <li><i class="far fa-clock"></i> Quinta: 19h30</li>
+                            <li><i class="far fa-clock"></i> Sábado: 19h</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Contato</h4>
+                        <ul class="contact-list">
+                            <li><i class="fas fa-map-marker-alt"></i> Quadra 03, Área Especial, Lotes 7/8<br>Parque São Bernardo<br>Valparaíso de Goiás - GO</li>
+                        </ul>
                     </div>
                 </div>
             </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2025 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
                 <p>Desenvolvido com ❤️ pela Equipe de TI ADMC</p>
             </div>
         </div>
     </footer>
 
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/sara-assistant.js"></script>
 </body>
 </html>

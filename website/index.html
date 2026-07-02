@@ -48,12 +48,15 @@
                                 <a href="noe.html">NOE - Culto no Lar</a>
                                 <a href="ebd.html">EBD</a>
                                 <a href="escola-teologia.html">Escola de Teologia</a>
+                                <a href="ministerio-familia.html">Ministério de Família</a>
                             </div>
                         </li>
                         <li><a href="filiais.html">Filiais</a></li>
                         <li><a href="congresso.html">Congresso</a></li>
                         <li><a href="midia.html">Mídia</a></li>
                         <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="devocional.html">Devocional</a></li>
                         <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
                     </ul>
                 </div>
@@ -109,7 +112,7 @@
                 <p>Venha nos visitar! Você é sempre bem-vindo</p>
             </div>
             
-            <div class="cultos-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;">
+            <div class="cultos-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
                 <div class="culto-card" style="padding: 1.5rem;">
                     <div class="culto-icon" style="width: 60px; height: 60px; margin: 0 auto 1rem;">
                         <i class="fas fa-church"></i>
@@ -177,32 +180,23 @@
     <!-- Últimos Vídeos YouTube -->
     <section class="section videos-section bg-light">
         <div class="container">
+            <!-- Container da Live (aparece apenas quando há transmissão ao vivo) -->
+            <div id="live-stream-container" style="display: none; margin-bottom: 3rem; max-width: 900px; margin-left: auto; margin-right: auto;">
+                <!-- Conteúdo será inserido dinamicamente pelo JavaScript -->
+            </div>
+
             <div class="section-header">
-                <h2>Assista Nossos Cultos</h2>
+                <h2>Últimas Transmissões</h2>
                 <p>Acompanhe as mensagens e louvores da ADMC</p>
             </div>
             
-            <!-- Grid com Transmissão ao Vivo e Playlist -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
-                <!-- Transmissão ao Vivo -->
-                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
-                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
-                        <i class="fas fa-circle" style="color: #ff0000; font-size: 0.75rem; animation: pulse 2s infinite;"></i>
-                        <h3 style="margin: 0; font-size: 1.25rem;">Transmissão ao Vivo</h3>
-                    </div>
-                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px;">
-                        <iframe 
-                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-                            src="https://www.youtube.com/embed/live_stream?channel=UCBt9tDTU3DhNCHVgx9UaO1Q" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            allowfullscreen>
-                        </iframe>
-                    </div>
-                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #5a5a6e;">Assista nossos cultos ao vivo</p>
-                </div>
-                
-                <!-- Playlist de Mensagens -->
+            <!-- Container da Live (aparece apenas quando há transmissão ao vivo) -->
+            <div id="live-stream-container" style="display: none; margin-bottom: 3rem; max-width: 900px; margin-left: auto; margin-right: auto;">
+                <!-- Conteúdo será inserido dinamicamente pelo JavaScript -->
+            </div>
+
+            <!-- Playlist de Mensagens -->
+            <div style="max-width: 800px; margin: 0 auto 3rem;">
                 <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
                     <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
                         <i class="fas fa-play-circle" style="color: #ff0000; font-size: 1.25rem;"></i>
@@ -273,7 +267,7 @@
                 <p>Faça parte de um ministério e sirva ao Senhor</p>
             </div>
             
-            <div class="ministerios-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+            <div class="ministerios-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
                 <div class="ministerio-card" style="padding: 1.5rem;">
                     <div class="ministerio-icon" style="width: 60px; height: 60px; margin: 0 auto 1rem; font-size: 2rem;">
                         <i class="fas fa-male"></i>
@@ -412,10 +406,11 @@
     </section>
 
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/556132056711?text=Olá!%20Vim%20pelo%20site%20da%20ADMC" 
-       class="whatsapp-float" 
+    <!-- Sara cuida do WhatsApp agora -->
+    <!-- <a href="https://wa.me/5511911811106?text=Olá%20SARA!%20Vim%20pelo%20site%20da%20ADMC%20e%20gostaria%20de%20mais%20informações." 
+       class="whatsapp-float" style="display:none;" 
        target="_blank"
-       title="Fale conosco no WhatsApp">
+       title="Fale com SARA no WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -460,7 +455,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2025 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+                <p>&copy; 2026 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
                 <p>Desenvolvido com ❤️ pela Equipe de TI ADMC</p>
             </div>
         </div>
@@ -469,5 +464,7 @@
     <!-- Scripts -->
     <script src="assets/js/main.js"></script>
     <script src="assets/js/integrations.js"></script>
+    <script src="assets/js/youtube-live-detector.js"></script>
+    <script src="assets/js/sara-assistant.js"></script>
 </body>
 </html>

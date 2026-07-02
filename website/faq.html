@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Perguntas frequentes sobre a ADMC - Assembleia de Deus Mensageiros de Cristo. Tire suas dúvidas sobre batismo, membresia, vestimentas e mais.">
+    <title>FAQ - Perguntas Frequentes - ADMC</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .faq-category {
+            margin-bottom: 3rem;
+        }
+        .faq-category-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            color: #14538e;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #e29d2d;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafafa;
+            transition: background 0.3s ease;
+            font-weight: 600;
+            color: #333;
+        }
+        .faq-question:hover {
+            background: #f0f0f0;
+        }
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: #14538e;
+        }
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: white;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+        }
+        .faq-answer-content {
+            padding: 1.5rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        .faq-answer-content p {
+            margin-bottom: 1rem;
+        }
+        .faq-answer-content p:last-child {
+            margin-bottom: 0;
+        }
+        .faq-verse {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-left: 4px solid #e29d2d;
+            margin-top: 1rem;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+        .faq-verse cite {
+            display: block;
+            margin-top: 0.5rem;
+            font-style: normal;
+            font-weight: 600;
+            color: #14538e;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <a href="index.html" class="logo">
+                        <img src="assets/img/logo.png" alt="ADMC Logo" class="logo-img">
+                        <span class="logo-text">Assembleia de Deus<br><small style="font-size: 0.6em;">Mensageiros de Cristo</small></span>
+                    </a>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li class="dropdown">
+                            <a href="ministerios.html">Ministérios</a>
+                            <div class="dropdown-menu">
+                                <a href="uniao-masculina.html">União Masculina</a>
+                                <a href="uniao-feminina.html">União Feminina</a>
+                                <a href="samteen.html">Mocidade SamTeen</a>
+                                <a href="admc-kids.html">ADMC Kids</a>
+                                <a href="restaurados.html">Restaurados Pela Graça</a>
+                                <a href="lira-de-davi.html">Orquestra Lira de Davi</a>
+                                <a href="grupo-ritmos.html">Grupo Ritmos</a>
+                                <a href="assistencia-social.html">Assistência Social</a>
+                                <a href="missoes.html">Missões</a>
+                                <a href="noe.html">NOE - Culto no Lar</a>
+                                <a href="ebd.html">EBD</a>
+                                <a href="escola-teologia.html">Escola de Teologia</a>
+                                <a href="ministerio-familia.html">Ministério de Família</a>
+                            </div>
+                        </li>
+                        <li><a href="filiais.html">Filiais</a></li>
+                        <li><a href="congresso.html">Congresso</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="dizimos.html">Dízimos e Ofertas</a></li>
+                        <li><a href="faq.html" class="active">FAQ</a></li>
+                        <li><a href="devocional.html">Devocional</a></li>
+                        <li><a href="oracao-contato.html" class="btn-oracao">Oração e Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" style="min-height: 50vh; background: linear-gradient(135deg, #14538e 0%, #1a6eb8 50%, #14538e 100%);">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div style="font-size: 4rem; margin-bottom: 1rem;"><i class="fas fa-question-circle"></i></div>
+            <h1 class="hero-title animate-fade-in">Perguntas Frequentes</h1>
+            <p class="hero-subtitle animate-fade-in-delay">Tire suas dúvidas sobre a ADMC</p>
+            <p class="hero-verse animate-fade-in-delay-2">"Pedi, e dar-se-vos-á; buscai, e encontrareis" - Mateus 7:7</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="faq-container">
+                
+                <!-- Categoria: Membresia e Batismo -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">
+                        <i class="fas fa-users"></i> Membresia e Batismo
+                    </h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Como faço para me batizar na ADMC?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>O batismo nas águas é um passo importante na vida cristã, sendo uma ordenança bíblica que simboliza a morte para o pecado e a ressurreição para uma nova vida em Cristo.</p>
+                                <p><strong>Para se batizar na ADMC, você deve:</strong></p>
+                                <p>1. <strong>Aceitar Jesus Cristo como Senhor e Salvador</strong> - O batismo é para quem já entregou sua vida a Cristo.</p>
+                                <p>2. <strong>Participar do Curso de Batismo</strong> - Oferecemos um curso de preparação onde ensinamos os fundamentos da fé cristã, doutrinas básicas e o significado do batismo.</p>
+                                <p>3. <strong>Ter testemunho de vida transformada</strong> - Durante o curso, avaliamos o comprometimento e a mudança de vida do candidato.</p>
+                                <p>O curso geralmente tem duração de 2 a 3 meses, com encontros semanais. Após a conclusão, a data do batismo é agendada conforme o calendário da igreja.</p>
+                                <div class="faq-verse">
+                                    "Quem crer e for batizado será salvo; mas quem não crer será condenado."
+                                    <cite>— Marcos 16:16</cite>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Quanto tempo leva para ser reconhecido como membro da igreja?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>O processo de membresia na ADMC segue etapas importantes para garantir a integração e o comprometimento do novo membro:</p>
+                                <p><strong>Etapas para se tornar membro:</strong></p>
+                                <p>1. <strong>Frequência regular</strong> - Recomendamos pelo menos 3 meses de frequência assídua aos cultos para conhecer a visão e doutrina da igreja.</p>
+                                <p>2. <strong>Batismo nas águas</strong> - É necessário ser batizado para se tornar membro oficial.</p>
+                                <p>3. <strong>Curso de Integração</strong> - Após o batismo, participe do curso de integração para conhecer melhor a estrutura, ministérios e compromissos da membresia.</p>
+                                <p>4. <strong>Entrevista pastoral</strong> - Uma conversa com o pastor ou líder para confirmar sua decisão e compromisso.</p>
+                                <p>Em média, o processo completo leva de <strong>4 a 6 meses</strong>, dependendo da disponibilidade e comprometimento do candidato. Para quem vem de outra denominação com carta de transferência, o processo pode ser mais ágil.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Posso frequentar os cultos sem ser membro?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p><strong>Sim, absolutamente!</strong> A ADMC é uma igreja de portas abertas e você será sempre bem-vindo em todos os nossos cultos e eventos, independentemente de ser membro ou não.</p>
+                                <p>Cremos que cada pessoa que entra em nosso templo foi trazida por Deus, e nosso desejo é que você se sinta acolhido e abençoado.</p>
+                                <p>A membresia é um passo opcional, mas recomendado para quem deseja se comprometer mais profundamente com a comunidade, participar de ministérios e ter cobertura pastoral.</p>
+                                <div class="faq-verse">
+                                    "Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei."
+                                    <cite>— Mateus 11:28</cite>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoria: Usos e Costumes -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">
+                        <i class="fas fa-tshirt"></i> Usos e Costumes
+                    </h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Pode usar brinco na ADMC?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Na ADMC valorizamos a simplicidade e a modéstia, princípios que encontramos nas Escrituras.</p>
+                                <p>Acreditamos que a verdadeira beleza vem de dentro – do coração transformado por Deus. Por isso, incentivamos nossos membros a refletirem sobre seus valores e escolhas pessoais à luz da Palavra.</p>
+                                <p><strong>Você é sempre bem-vindo(a)!</strong> Venha como está! O mais importante é seu coração e sua busca por Deus. Nossa comunidade é acolhedora e respeitamos o processo de cada pessoa em sua caminhada de fé.</p>
+                                <div class="faq-verse">
+                                    "Não seja o adorno da esposa o que é exterior, como frisado de cabelos, adereços de ouro ou luxo de roupas, mas o homem interior do coração, no incorruptível adorno de um espírito manso e quieto, que é de grande valor diante de Deus."
+                                    <cite>— 1 Pedro 3:3-4</cite>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Pode usar maquiagem na igreja?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Na ADMC valorizamos a beleza natural que Deus nos deu. Acreditamos que podemos nos apresentar de forma cuidada e discreta.</p>
+                                <p>Não temos regras rígidas sobre maquiagem. O que incentivamos é a reflexão sobre nossos valores e a busca por expressar quem somos em Cristo de forma autêntica.</p>
+                                <p><strong>Venha como está!</strong> Você é muito bem-vinda. Nossa comunidade é acolhedora e o mais importante é sua presença e seu coração aberto para Deus.</p>
+                                <div class="faq-verse">
+                                    "Toda a glória da filha do rei está em seu interior."
+                                    <cite>— Salmos 45:13</cite>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Qual a orientação sobre vestimentas?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Na ADMC incentivamos que todos se vistam de forma respeitosa e confortável para os cultos, refletindo o cuidado que temos com o ambiente de adoração.</p>
+                                <p>Valorizamos a modéstia e o bom senso, tanto para homens quanto para mulheres. Não temos um "dress code" rígido, mas acreditamos que nossas escolhas podem refletir nossos valores.</p>
+                                <p><strong>Se você está nos visitando:</strong> Venha como está! O mais importante é você estar aqui conosco. Você será muito bem recebido(a) independentemente de como estiver vestido(a).</p>
+                                <div class="faq-verse">
+                                    "Do mesmo modo, que as mulheres se vistam de maneira modesta, com decência e prudência."
+                                    <cite>— 1 Timóteo 2:9</cite>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Categoria: Dízimos e Ofertas -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">
+                        <i class="fas fa-hand-holding-heart"></i> Dízimos e Ofertas
+                    </h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Sou obrigado a dizimar?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>O dízimo não é uma obrigação imposta pela igreja, mas um princípio bíblico de adoração e reconhecimento de que tudo pertence a Deus.</p>
+                                <p><strong>O que a Bíblia ensina:</strong> O dízimo (10% de nossa renda) é bíblico e foi praticado desde Abraão, instituído na Lei de Moisés e reafirmado por Jesus. É uma forma de honrar a Deus com nossas finanças e participar da manutenção da obra do Senhor.</p>
+                                <p><strong>Nossa posição:</strong> Ensinamos o dízimo como um privilégio e bênção, não como peso. Deus ama quem dá com alegria, não por obrigação. Cremos nas promessas de provisão para quem é fiel nessa área.</p>
+                                <p>Se você está começando na fé, não se sinta pressionado. À medida que cresce espiritualmente, entenderá o valor e a bênção de ser um dizimista fiel.</p>
+                                <div class="faq-verse">
+                                    "Trazei todos os dízimos à casa do tesouro, para que haja mantimento na minha casa, e provai-me nisto, diz o Senhor dos Exércitos, se eu não vos abrir as janelas do céu e não derramar sobre vós bênção sem medida."
+                                    <cite>— Malaquias 3:10</cite>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Como faço para contribuir online?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>A ADMC oferece diversas formas de contribuição para facilitar sua adoração através das finanças:</p>
+                                <p><strong>Opções disponíveis:</strong></p>
+                                <p>- <strong>PIX:</strong> Chave disponível na página de <a href="dizimos.html" style="color: #14538e;">Dízimos e Ofertas</a><br>
+                                - <strong>Transferência bancária:</strong> Dados bancários disponíveis no site<br>
+                                - <strong>Presencialmente:</strong> Durante os cultos, temos momento de coleta</p>
+                                <p>Acesse nossa página de <a href="dizimos.html" style="color: #14538e; font-weight: 600;">Dízimos e Ofertas</a> para todas as informações e chaves de pagamento.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoria: Cultos e Participação -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">
+                        <i class="fas fa-church"></i> Cultos e Participação
+                    </h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Quais são os horários dos cultos?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p><strong>Nossos cultos na sede:</strong></p>
+                                <p>- <strong>Domingo:</strong> 09:00 (Escola Bíblica Dominical) e 18:00 (Culto de Celebração)<br>
+                                - <strong>Terça-feira:</strong> 19:30 (Culto de Ensino)<br>
+                                - <strong>Quarta-feira:</strong> 20:00 (GSAM - Encontro dos Jovens)<br>
+                                - <strong>Quinta-feira:</strong> 20:00 (Culto da Vitória)<br>
+                                - <strong>Sexta-feira:</strong> 19:30 (Culto de Oração)<br>
+                                - <strong>Sábado:</strong> 18:00 (Culto de Libertação)</p>
+                                <p>As congregações podem ter horários diferenciados. Consulte a página de <a href="filiais.html" style="color: #14538e;">Filiais</a> para mais informações.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Como faço para participar de um ministério?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>Ficamos felizes com seu desejo de servir! A ADMC tem diversos ministérios onde você pode usar seus dons e talentos para a glória de Deus.</p>
+                                <p><strong>Passos para participar:</strong></p>
+                                <p>1. <strong>Conheça os ministérios</strong> - Visite nossa página de <a href="ministerios.html" style="color: #14538e;">Ministérios</a> para conhecer todas as opções.<br>
+                                2. <strong>Seja membro</strong> - A maioria dos ministérios requer que você seja membro batizado da igreja.<br>
+                                3. <strong>Converse com o líder</strong> - Procure o líder do ministério de seu interesse para saber sobre os requisitos e processo de integração.<br>
+                                4. <strong>Período de adaptação</strong> - Geralmente há um período de treinamento e observação antes da participação efetiva.</p>
+                                <p>Alguns ministérios, como louvor e música, podem requerer audição ou avaliação técnica além dos requisitos espirituais.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>A igreja oferece escola bíblica para crianças?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p><strong>Sim!</strong> Temos o ministério <a href="admc-kids.html" style="color: #14538e; font-weight: 600;">ADMC Kids</a>, focado no ensino bíblico e cuidado das crianças.</p>
+                                <p><strong>O que oferecemos:</strong></p>
+                                <p>- <strong>Escola Bíblica Dominical (EBD)</strong> - Aos domingos às 9h, com classes separadas por idade<br>
+                                - <strong>Culto Infantil</strong> - Durante o culto de domingo à noite, as crianças têm programação especial<br>
+                                - <strong>Eventos especiais</strong> - Acampamentos, festas temáticas e programações nas datas comemorativas</p>
+                                <p>Temos uma equipe de professores e auxiliares treinados para ensinar a Palavra de Deus de forma lúdica e adequada a cada faixa etária. Traga seus filhos!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoria: Casamento e Família -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">
+                        <i class="fas fa-heart"></i> Casamento e Família
+                    </h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Como faço para casar na igreja?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>O casamento é uma instituição divina e celebramos com alegria os matrimônios realizados segundo os princípios bíblicos.</p>
+                                <p><strong>Requisitos para casar na ADMC:</strong></p>
+                                <p>1. <strong>Ambos devem ser cristãos</strong> - A Bíblia orienta que não nos unamos em jugo desigual com incrédulos.<br>
+                                2. <strong>Pelo menos um deve ser membro</strong> - Preferencialmente ambos, mas pelo menos um dos noivos deve ser membro da ADMC.<br>
+                                3. <strong>Curso para Noivos</strong> - Participação obrigatória no curso preparatório oferecido pelo <a href="ministerio-familia.html" style="color: #14538e;">Ministério de Família</a>.<br>
+                                4. <strong>Documentação civil</strong> - O casamento religioso deve estar acompanhado do registro civil.<br>
+                                5. <strong>Testemunho de vida</strong> - O casal deve ter testemunho de vida cristã e conduta aprovada.</p>
+                                <p>O agendamento deve ser feito com antecedência mínima de 3 meses para permitir a participação no curso e organização da cerimônia.</p>
+                                <div class="faq-verse">
+                                    "Deixará o homem seu pai e sua mãe e se unirá à sua mulher, e serão dois numa só carne."
+                                    <cite>— Efésios 5:31</cite>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Como funciona a apresentação de crianças?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>A apresentação de crianças é uma cerimônia especial onde os pais dedicam seus filhos ao Senhor, seguindo o exemplo bíblico de Ana que apresentou Samuel no templo.</p>
+                                <p><strong>O que é:</strong> Não é um batismo (não batizamos crianças), mas um ato de consagração onde os pais se comprometem diante de Deus e da igreja a criar a criança nos caminhos do Senhor.</p>
+                                <p><strong>Para participar:</strong></p>
+                                <p>1. Os pais devem ser membros ou frequentadores assíduos da ADMC<br>
+                                2. Agendar com a secretaria da igreja<br>
+                                3. Participar de uma reunião preparatória com o pastor<br>
+                                4. A cerimônia é realizada no culto de domingo à noite</p>
+                                <p>Visite nossa página do <a href="ministerio-familia.html" style="color: #14538e; font-weight: 600;">Ministério de Família</a> para mais detalhes.</p>
+                                <div class="faq-verse">
+                                    "Ensina a criança no caminho em que deve andar, e, ainda quando for velho, não se desviará dele."
+                                    <cite>— Provérbios 22:6</cite>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categoria: Estrutura e Organização -->
+                <div class="faq-category">
+                    <h2 class="faq-category-title">
+                        <i class="fas fa-sitemap"></i> Estrutura e Organização
+                    </h2>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>A ADMC é filiada a alguma convenção?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p>A ADMC - Assembleia de Deus Mensageiros de Cristo é uma igreja evangélica pentecostal que segue a tradição e doutrina das Assembleias de Deus no Brasil.</p>
+                                <p>Fundada há mais de 40 anos pelo Pastor Levy, a igreja mantém os princípios pentecostais clássicos, com ênfase na atualidade do batismo no Espírito Santo com evidência de falar em línguas, santidade de vida e compromisso missionário.</p>
+                                <p>Nossa sede está em Valparaíso de Goiás, com 11 congregações espalhadas pela região e em outros estados como Minas Gerais e Bahia.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Como posso entrar em contato com a igreja?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                <p><strong>Você pode nos contatar por:</strong></p>
+                                <p>- <strong>WhatsApp:</strong> Clique no botão flutuante no canto da tela para falar com a SARA, nossa assistente virtual<br>
+                                - <strong>Página de Contato:</strong> Acesse <a href="oracao-contato.html" style="color: #14538e;">Oração e Contato</a> para enviar mensagem ou pedido de oração<br>
+                                - <strong>Redes Sociais:</strong> Siga-nos no <a href="https://instagram.com/admcsede" target="_blank" style="color: #14538e;">Instagram</a>, <a href="https://www.facebook.com/admcsedeface" target="_blank" style="color: #14538e;">Facebook</a> e <a href="https://youtube.com/@ADMCSede" target="_blank" style="color: #14538e;">YouTube</a><br>
+                                - <strong>Presencialmente:</strong> Venha nos visitar em um de nossos cultos!</p>
+                                <p>Teremos prazer em recebê-lo e tirar todas as suas dúvidas!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ainda tem dúvidas?</h2>
+                <p>Entre em contato conosco. Teremos prazer em ajudá-lo!</p>
+                <a href="oracao-contato.html" class="btn btn-light">
+                    <i class="fas fa-envelope" style="margin-right: 0.5rem;"></i> Fale Conosco
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <!-- Sara cuida do WhatsApp agora -->
+    <!-- <a href="https://wa.me/5511911811106?text=Olá%20SARA!%20Vim%20pelo%20site%20da%20ADMC%20e%20gostaria%20de%20mais%20informações." 
+       class="whatsapp-float" style="display:none;" 
+       target="_blank"
+       title="Fale com SARA no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ADMC</h4>
+                    <p>Assembleia de Deus Mensageiros de Cristo</p>
+                    <p>Valparaíso de Goiás - GO</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="sobre.html">Sobre Nós</a></li>
+                        <li><a href="ministerios.html">Ministérios</a></li>
+                        <li><a href="midia.html">Mídia</a></li>
+                        <li><a href="oracao-contato.html">Oração e Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Horários</h4>
+                    <ul>
+                        <li>Domingo: 09:00 e 18:00</li>
+                        <li>Terça: 19:30</li>
+                        <li>Quinta: 19:30</li>
+                        <li>Sábado: 18:00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="https://instagram.com/admcsede" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/admcsedeface" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://youtube.com/@ADMCSede" target="_blank"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ADMC - Assembleia de Deus Mensageiros de Cristo. Todos os direitos reservados.</p>
+                <p>Desenvolvido com ❤️ pela Equipe de TI ADMC</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all items
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+    <script src="assets/js/sara-assistant.js"></script>
+</body>
+</html>
